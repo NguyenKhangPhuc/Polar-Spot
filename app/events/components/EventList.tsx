@@ -30,10 +30,10 @@ export function EventList({
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.35 }}
-        className="bg-polar-surface border border-polar-ink/10 rounded-sm p-16 text-center space-y-4 shadow-xl flex flex-col items-center justify-center"
+        className="bg-polar-surface border border-polar-ink/20 rounded-sm p-16 text-center space-y-4 shadow-xl flex flex-col items-center justify-center"
       >
         <svg
-          className="w-10 h-10 text-polar-subtle/60 mb-1"
+          className="w-10 h-10 text-polar-subtle mb-1"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

@@ -60,10 +60,10 @@ export function GroupsTable({
   };
 
   return (
-    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+    <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
       <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[950px]">
         <thead>
-          <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
+          <tr className="border-b border-polar-ink/20 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
             <th className="p-4 text-center w-14">NO</th>
             <th className="p-4 text-center w-14">EXPAND</th>
             <th className="p-4 min-w-[200px]">GROUP NAME</th>
@@ -90,7 +90,7 @@ export function GroupsTable({
                   {/* Main Group Row */}
                   <tr
                     onClick={() => toggleExpandGroup(group.id)}
-                    className={`border-b border-polar-ink/10 last:border-0 cursor-pointer transition-colors group ${
+                    className={`border-b border-polar-ink/20 last:border-0 cursor-pointer transition-colors group ${
                       isExpanded ? "bg-polar-ink/[0.04]" : "hover:bg-polar-ink/[0.04]"
                     }`}
                   >
@@ -154,7 +154,7 @@ export function GroupsTable({
                           href={`/groups/${group.id}/grading`}
                           onClick={(e) => e.stopPropagation()}
                           title="Grade Group"
-                          className="px-2 py-1.5 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent font-bold text-[9px] uppercase tracking-wider transition-all cursor-pointer"
+                          className="px-2 py-1.5 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent font-bold text-[10px] uppercase tracking-wider transition-all cursor-pointer"
                         >
                           GRADE
                         </Link>
@@ -164,7 +164,7 @@ export function GroupsTable({
                           href={`/groups/${group.id}/feedbacks`}
                           onClick={(e) => e.stopPropagation()}
                           title="View Group Feedbacks"
-                          className="px-2 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 font-bold text-[9px] uppercase tracking-wider transition-all cursor-pointer"
+                          className="px-2 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 font-bold text-[10px] uppercase tracking-wider transition-all cursor-pointer"
                         >
                           FEEDBACKS
                         </Link>
@@ -178,7 +178,7 @@ export function GroupsTable({
                               onOpenEditModal(group);
                             }}
                             title="Edit Group Details"
-                            className="px-2 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-accent/40 text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer"
+                            className="px-2 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-accent/40 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer"
                           >
                             EDIT
                           </button>
@@ -212,12 +212,12 @@ export function GroupsTable({
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="bg-polar-sunken border-b border-polar-ink/10 overflow-hidden"
+                        className="bg-polar-sunken border-b border-polar-ink/20 overflow-hidden"
                       >
                         <td colSpan={7} className="p-5 sm:p-6">
                           <div className="flex flex-col gap-4 w-full">
                             {/* Group Roster Subsection Header */}
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-polar-ink/10 pb-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-polar-ink/20 pb-3">
                               <span className="text-[11px] font-mono font-bold text-polar-accent-text uppercase tracking-widest flex items-center gap-2">
                                 <span className="w-1.5 h-1.5 rounded-full bg-polar-accent" />
                                 GROUP MEMBERS ({memberCount})
@@ -228,7 +228,7 @@ export function GroupsTable({
                                 <Link
                                   href={`/groups/${group.id}/feedbacks`}
                                   onClick={(e) => e.stopPropagation()}
-                                  className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+                                  className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                                 >
                                   <svg className="w-3.5 h-3.5 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -241,7 +241,7 @@ export function GroupsTable({
                                 <Link
                                   href={`/groups/${group.id}/grading`}
                                   onClick={(e) => e.stopPropagation()}
-                                  className="px-2.5 py-1.5 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+                                  className="px-2.5 py-1.5 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
                                 >
                                   <svg className="w-3.5 h-3.5 text-polar-on-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
@@ -257,7 +257,7 @@ export function GroupsTable({
                                       e.stopPropagation();
                                       onOpenAddMemberModal(group);
                                     }}
-                                    className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-accent/40 text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer"
+                                    className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-accent/40 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer"
                                   >
                                     + ADD MEMBER
                                   </button>
@@ -276,7 +276,7 @@ export function GroupsTable({
                                   return (
                                     <div
                                       key={member.id}
-                                      className="bg-polar-page border border-polar-ink/10 rounded-sm p-3 flex items-center justify-between gap-3 shadow-md hover:border-polar-accent/30 transition-colors"
+                                      className="bg-polar-page border border-polar-ink/20 rounded-sm p-3 flex items-center justify-between gap-3 shadow-md hover:border-polar-accent/30 transition-colors"
                                     >
                                       <div className="flex flex-col min-w-0">
                                         <span className="text-xs font-bold text-polar-ink truncate">
@@ -295,7 +295,7 @@ export function GroupsTable({
                                                 e.stopPropagation();
                                                 onOpenEditMemberModal(member);
                                               }}
-                                              className="px-2 py-1 bg-polar-ink/10 hover:bg-polar-ink/15 text-polar-ink border border-polar-ink/15 text-[9px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer font-mono"
+                                              className="px-2 py-1 bg-polar-ink/10 hover:bg-polar-ink/15 text-polar-ink border border-polar-ink/25 text-[10px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer font-mono"
                                             >
                                               EDIT
                                             </button>
@@ -306,7 +306,7 @@ export function GroupsTable({
                                               e.stopPropagation();
                                               handleRemoveMember(group.id, member.id);
                                             }}
-                                            className="px-2 py-1 bg-red-50 border border-red-500/30 hover:bg-red-100 text-red-700 text-[9px] uppercase font-bold tracking-wider rounded-sm transition-colors cursor-pointer shrink-0 font-mono"
+                                            className="px-2 py-1 bg-red-50 border border-red-500/30 hover:bg-red-100 text-red-700 text-[10px] uppercase font-bold tracking-wider rounded-sm transition-colors cursor-pointer shrink-0 font-mono"
                                           >
                                             REMOVE
                                           </button>

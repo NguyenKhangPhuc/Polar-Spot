@@ -18,10 +18,10 @@ export default function EventLocation({ location }: EventLocationProps) {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
-      className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-hidden shadow-xl"
+      className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-hidden shadow-xl"
     >
       {/* Section Header */}
-      <div className="flex items-center gap-3 px-6 py-4 border-b border-polar-ink/10">
+      <div className="flex items-center gap-3 px-6 py-4 border-b border-polar-ink/20">
         <svg
           className="w-4 h-4 text-polar-accent-text"
           fill="none"
@@ -49,7 +49,7 @@ export default function EventLocation({ location }: EventLocationProps) {
       {/* Location Body */}
       <div className="p-6 flex flex-col gap-4">
         <div>
-          <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
+          <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
             Physical Address / Stage
           </span>
           <p className="text-sm text-polar-ink leading-relaxed">

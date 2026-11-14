@@ -48,14 +48,14 @@ export function AdminResultClient({
           className="mb-0"
         />
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/10 pb-8 mb-2 select-none">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/20 pb-8 mb-2 select-none">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent" />
             <div className="flex flex-col gap-1.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-mono">
                 Admin Evaluation Scores
               </h1>
-              <div className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
+              <div className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
                 <span>EVENT: {eventTitle.toUpperCase()}</span>
                 <span>|</span>
                 <span>AUDIT &amp; SCORING MATRIX</span>
@@ -68,7 +68,7 @@ export function AdminResultClient({
           <div className="flex items-center gap-3">
             <Link
               href={eventId ? `/events/${eventId}/result` : "/events"}
-              className="self-start md:self-auto px-4 py-2 rounded-sm bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/15 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors shadow-sm"
+              className="self-start md:self-auto px-4 py-2 rounded-sm bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/25 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors shadow-sm"
             >
               VIEW FINAL RESULTS
             </Link>
@@ -79,7 +79,7 @@ export function AdminResultClient({
       {/* Summary Stat Badges */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs select-none">
         {/* Metric 1: Total Evaluators */}
-        <div className="bg-polar-surface border border-polar-ink/10 p-5 rounded-sm flex flex-col justify-between shadow-xl">
+        <div className="bg-polar-surface border border-polar-ink/20 p-5 rounded-sm flex flex-col justify-between shadow-xl">
           <span className="text-[10px] font-bold text-polar-subtle uppercase tracking-wider">
             TOTAL EVALUATORS
           </span>
@@ -92,7 +92,7 @@ export function AdminResultClient({
         </div>
 
         {/* Metric 2: Total Groups Graded */}
-        <div className="bg-polar-surface border border-polar-ink/10 p-5 rounded-sm flex flex-col justify-between shadow-xl">
+        <div className="bg-polar-surface border border-polar-ink/20 p-5 rounded-sm flex flex-col justify-between shadow-xl">
           <span className="text-[10px] font-bold text-polar-accent-text uppercase tracking-wider">
             GROUPS EVALUATED
           </span>
@@ -105,7 +105,7 @@ export function AdminResultClient({
         </div>
 
         {/* Metric 3: Total Submissions */}
-        <div className="bg-polar-surface border border-polar-ink/10 p-5 rounded-sm flex flex-col justify-between shadow-xl">
+        <div className="bg-polar-surface border border-polar-ink/20 p-5 rounded-sm flex flex-col justify-between shadow-xl">
           <span className="text-[10px] font-bold text-polar-subtle uppercase tracking-wider">
             TOTAL EVALUATION ROWS
           </span>

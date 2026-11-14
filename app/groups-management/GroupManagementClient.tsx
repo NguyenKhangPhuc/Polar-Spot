@@ -194,7 +194,7 @@ export default function GroupManagementClient({
             <div className="w-[3px] h-3 bg-polar-accent" />
             <span>01 GROUP REGISTRY DATABASE</span>
           </div>
-          <span className="font-mono text-[9px] text-polar-subtle">
+          <span className="font-mono text-[10px] text-polar-subtle">
             TOTAL GROUPS: {filteredAndSortedGroups.length}
           </span>
         </div>

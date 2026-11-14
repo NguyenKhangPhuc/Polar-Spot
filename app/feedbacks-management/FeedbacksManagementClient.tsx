@@ -180,14 +180,14 @@ export function FeedbacksManagementClient({
         <div className="flex flex-col gap-1.5">
           <BackButton fallbackHref="/" label="BACK" className="mb-0" />
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-polar-ink/10 pb-4 mb-1 select-none">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-polar-ink/20 pb-4 mb-1 select-none">
             <div className="flex gap-3.5 items-stretch">
               <div className={`w-[3px] ${tw.bg.accentBar}`} />
               <div className="flex flex-col gap-1">
                 <h1 className="text-xl sm:text-2xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-mono">
                   FEEDBACKS MANAGEMENT
                 </h1>
-                <div className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest flex items-center gap-2">
+                <div className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest flex items-center gap-2">
                   <span>ROLE: {isAdmin ? "ADMINISTRATOR" : isJudge ? "JUDGE" : "EVALUATOR"}</span>
                   <span>{"//"}</span>
                   <span>MY SUBMITTED FEEDBACKS</span>
@@ -198,7 +198,7 @@ export function FeedbacksManagementClient({
         </div>
 
         {/* Sequential Controls & Search Panel */}
-        <div className="bg-polar-surface border border-polar-ink/10 p-4 sm:p-5 rounded-sm flex flex-col gap-3.5 shadow-xl">
+        <div className="bg-polar-surface border border-polar-ink/20 p-4 sm:p-5 rounded-sm flex flex-col gap-3.5 shadow-xl">
           {/* Top Row: Search input */}
           <div className="flex flex-col sm:flex-row items-center gap-2.5">
             <div className="relative flex-1 w-full">
@@ -220,7 +220,7 @@ export function FeedbacksManagementClient({
                   setCurrentPage(1);
                 }}
                 placeholder="Search by group name, event title, or feedback description..."
-                className="w-full bg-polar-page text-polar-ink border border-polar-ink/15 rounded-sm pl-9 pr-8 py-2 text-xs outline-none focus:border-polar-accent/50 transition-colors font-mono placeholder:text-polar-subtle/50"
+                className="w-full bg-polar-page text-polar-ink border border-polar-ink/25 rounded-sm pl-9 pr-8 py-2 text-xs outline-none focus:border-polar-accent/50 transition-colors font-mono placeholder:text-polar-subtle/50"
               />
               {searchQuery && (
                 <button
@@ -251,7 +251,7 @@ export function FeedbacksManagementClient({
           </div>
 
           {/* Sequential Filters & Sort Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-3 border-t border-polar-ink/10 text-xs font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-3 border-t border-polar-ink/20 text-xs font-mono">
             {/* Step 1: Filter based on Events */}
             <div className="flex flex-col gap-1">
               <label className="text-[8.5px] font-mono text-polar-subtle uppercase tracking-wider font-bold">
@@ -260,7 +260,7 @@ export function FeedbacksManagementClient({
               <select
                 value={selectedEventId}
                 onChange={(e) => handleEventChange(e.target.value)}
-                className="bg-polar-page text-polar-ink border border-polar-ink/15 rounded-sm py-1.5 px-2 text-xs outline-none focus:border-polar-accent/50 font-mono cursor-pointer uppercase appearance-none"
+                className="bg-polar-page text-polar-ink border border-polar-ink/25 rounded-sm py-1.5 px-2 text-xs outline-none focus:border-polar-accent/50 font-mono cursor-pointer uppercase appearance-none"
               >
                 <option value="ALL">ALL EVENTS ({uniqueEvents.length})</option>
                 {uniqueEvents.map((ev) => (
@@ -278,7 +278,7 @@ export function FeedbacksManagementClient({
                   STEP 2: FILTER BY GROUP
                 </label>
                 {selectedEventId === "ALL" && (
-                  <span className="text-[8px] text-polar-subtle font-mono uppercase tracking-tight">
+                  <span className="text-[9px] text-polar-subtle font-mono uppercase tracking-tight">
                     PICK EVENT FIRST
                   </span>
                 )}
@@ -292,8 +292,8 @@ export function FeedbacksManagementClient({
                 }}
                 className={`bg-polar-page text-polar-ink border rounded-sm py-1.5 px-2 text-xs outline-none font-mono uppercase appearance-none transition-colors ${
                   selectedEventId === "ALL"
-                    ? "border-polar-ink/10 opacity-40 cursor-not-allowed text-polar-subtle"
-                    : "border-polar-ink/15 cursor-pointer focus:border-polar-accent/50"
+                    ? "border-polar-ink/20 opacity-40 cursor-not-allowed text-polar-subtle"
+                    : "border-polar-ink/25 cursor-pointer focus:border-polar-accent/50"
                 }`}
               >
                 {selectedEventId === "ALL" ? (
@@ -322,7 +322,7 @@ export function FeedbacksManagementClient({
                   setSortOption(e.target.value as SortOption);
                   setCurrentPage(1);
                 }}
-                className="bg-polar-page text-polar-ink border border-polar-ink/15 rounded-sm py-1.5 px-2 text-xs outline-none focus:border-polar-accent/50 font-mono cursor-pointer uppercase appearance-none"
+                className="bg-polar-page text-polar-ink border border-polar-ink/25 rounded-sm py-1.5 px-2 text-xs outline-none focus:border-polar-accent/50 font-mono cursor-pointer uppercase appearance-none"
               >
                 <option value="name_asc">NAME: A - Z</option>
                 <option value="name_desc">NAME: Z - A</option>
@@ -336,7 +336,7 @@ export function FeedbacksManagementClient({
         {/* Feedbacks Listing Container */}
         <div className="space-y-3.5">
           {filteredFeedbacks.length === 0 ? (
-            <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-12 text-center space-y-3 font-mono shadow-xl">
+            <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-12 text-center space-y-3 font-mono shadow-xl">
               <p className="text-sm sm:text-base text-polar-ink font-bold font-mono uppercase tracking-wider">
                 No feedback records found matching your filters.
               </p>
@@ -371,13 +371,13 @@ export function FeedbacksManagementClient({
                 return (
                   <div
                     key={fb.id}
-                    className="group bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/10 hover:border-polar-accent/40 rounded-sm p-4 sm:p-5 space-y-3 font-mono shadow-lg hover:shadow-[0_0_20px_rgba(242,126,138,0.08)] transition-all duration-200 border-l-2 border-l-polar-accent"
+                    className="group bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/20 hover:border-polar-accent/40 rounded-sm p-4 sm:p-5 space-y-3 font-mono shadow-lg hover:shadow-[0_0_20px_rgba(242,126,138,0.08)] transition-all duration-200 border-l-2 border-l-polar-accent"
                   >
                     {/* Header: Group, Event & Meta Info */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-polar-ink/10 pb-3">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-polar-ink/20 pb-3">
                       {/* Left: Group Info */}
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/15 shrink-0 flex items-center justify-center shadow-sm">
+                        <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-sm">
                           {fb.groups?.avatar_url ? (
                             <Image
                               src={fb.groups.avatar_url}
@@ -397,7 +397,7 @@ export function FeedbacksManagementClient({
                             <h3 className="text-sm sm:text-base font-bold text-polar-ink group-hover:text-polar-accent-text tracking-tight truncate font-sans transition-colors">
                               {groupName}
                             </h3>
-                            <span className="px-2 py-0.5 rounded-sm bg-polar-page group-hover:bg-polar-accent border border-polar-accent/30 group-hover:border-polar-accent text-[9px] font-mono text-polar-accent-text group-hover:text-polar-on-accent font-bold uppercase tracking-wider transition-all">
+                            <span className="px-2 py-0.5 rounded-sm bg-polar-page group-hover:bg-polar-accent border border-polar-accent/30 group-hover:border-polar-accent text-[10px] font-mono text-polar-accent-text group-hover:text-polar-on-accent font-bold uppercase tracking-wider transition-all">
                               {eventTitle}
                             </span>
                           </div>
@@ -436,7 +436,7 @@ export function FeedbacksManagementClient({
                         {fb.group_id && (
                           <Link
                             href={`/groups/${fb.group_id}/grading`}
-                            className="px-2.5 py-1 rounded-sm bg-polar-page hover:bg-polar-ink text-polar-ink hover:text-polar-page border border-polar-ink/15 hover:border-polar-ink text-[9.5px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+                            className="px-2.5 py-1 rounded-sm bg-polar-page hover:bg-polar-ink text-polar-ink hover:text-polar-page border border-polar-ink/25 hover:border-polar-ink text-[9.5px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
                           >
                             GRADE
                           </Link>
@@ -455,7 +455,7 @@ export function FeedbacksManagementClient({
                     </div>
 
                     {/* Feedback Description Container */}
-                    <div className="bg-polar-page/80 border border-polar-ink/10 rounded-sm p-3 sm:p-3.5 space-y-1.5">
+                    <div className="bg-polar-page/80 border border-polar-ink/20 rounded-sm p-3 sm:p-3.5 space-y-1.5">
                       <div className="text-[8.5px] font-mono text-polar-accent-text uppercase tracking-wider font-bold flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-polar-accent/80" />
                         <span>EVALUATION FEEDBACK</span>

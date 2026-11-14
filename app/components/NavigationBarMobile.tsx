@@ -169,9 +169,9 @@ export default function NavigationBarMobile({
   return (
     <>
       {/* Fixed top mobile bar */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 bg-polar-surface/95 backdrop-blur-xl border-b border-polar-ink/10 h-16 select-none font-montserrat">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 bg-polar-surface/95 backdrop-blur-xl border-b border-polar-ink/20 h-16 select-none font-montserrat">
         <Link href="/" className="flex items-center gap-3">
-          <div className="relative w-10 h-10 rounded-sm bg-polar-surface p-1.5 border border-polar-line/50 flex items-center justify-center shrink-0">
+          <div className="relative w-10 h-10 rounded-sm bg-polar-surface p-1.5 border border-polar-line flex items-center justify-center shrink-0">
             <Image
               src="/whitebg_polarbear-logo.png"
               alt="Polar Bear Pitching Logo"
@@ -248,7 +248,7 @@ export default function NavigationBarMobile({
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className="fixed top-0 left-0 z-50 h-full w-[270px] bg-polar-surface/95 backdrop-blur-xl border-r border-polar-ink/10 flex flex-col py-6 px-4 shadow-2xl lg:hidden overflow-y-auto font-montserrat"
+            className="fixed top-0 left-0 z-50 h-full w-[270px] bg-polar-surface/95 backdrop-blur-xl border-r border-polar-ink/20 flex flex-col py-6 px-4 shadow-2xl lg:hidden overflow-y-auto font-montserrat"
           >
             {/* Brand Header */}
             <div className="mb-6 flex flex-col px-2 select-none">
@@ -271,7 +271,7 @@ export default function NavigationBarMobile({
             <nav className="flex flex-col gap-5 flex-grow pr-1">
               {categories.map((category) => (
                 <div key={`category-${category.category}`} className="flex flex-col gap-1.5">
-                  <span className="text-xs font-mono text-polar-subtle/60 uppercase tracking-widest px-3 select-none font-bold">
+                  <span className="text-xs font-mono text-polar-subtle uppercase tracking-widest px-3 select-none font-bold">
                     {category.category}
                   </span>
                   <div className="flex flex-col gap-1">
@@ -302,7 +302,7 @@ export default function NavigationBarMobile({
             </nav>
 
             {/* Bottom Auth Actions */}
-            <div className="flex flex-col gap-2 pt-4 border-t border-polar-ink/10 mt-auto">
+            <div className="flex flex-col gap-2 pt-4 border-t border-polar-ink/20 mt-auto">
               {user ? (
                 <button
                   onClick={() => {
@@ -331,7 +331,7 @@ export default function NavigationBarMobile({
                   <Link
                     href="/sign-up"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-bold text-polar-ink bg-polar-surface-hover border border-polar-ink/15 hover:bg-polar-line-strong hover:border-polar-accent/30 transition-all uppercase tracking-widest w-full justify-center font-montserrat"
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-bold text-polar-ink bg-polar-surface-hover border border-polar-ink/25 hover:bg-polar-line-strong hover:border-polar-accent/30 transition-all uppercase tracking-widest w-full justify-center font-montserrat"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />

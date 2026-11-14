@@ -54,7 +54,7 @@ const organizers: Organizer[] = [
 
 export default function OrganizersSection() {
   return (
-    <section className="w-full py-24 px-6 md:px-16 bg-polar-sunken border-y border-polar-line/50 relative overflow-hidden">
+    <section className="w-full py-24 px-6 md:px-16 bg-polar-sunken border-y border-polar-line relative overflow-hidden">
       {/* Background Grid Pattern */}
       <div className="absolute right-0 top-0 w-1/3 h-full bg-[linear-gradient(to_right,rgba(242,126,138,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(242,126,138,0.05)_1px,transparent_1px)] bg-[size:40px_40px] opacity-10 pointer-events-none"></div>
 
@@ -78,10 +78,10 @@ export default function OrganizersSection() {
           {organizers.map((org) => (
             <div
               key={org.id}
-              className="bg-polar-surface rounded-sm p-6 border border-polar-line/50 hover:border-polar-accent/50 transition-all duration-300 flex flex-col items-center text-center w-full sm:w-[340px] lg:w-[350px] shrink-0 group shadow-xl"
+              className="bg-polar-surface rounded-sm p-6 border border-polar-line hover:border-polar-accent/50 transition-all duration-300 flex flex-col items-center text-center w-full sm:w-[340px] lg:w-[350px] shrink-0 group shadow-xl"
             >
               {/* Clean Image Container */}
-              <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-sm bg-polar-sunken border border-polar-line/50 mb-6 group-hover:scale-105 transition-all duration-300 shadow-xl overflow-hidden shrink-0 p-1">
+              <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-sm bg-polar-sunken border border-polar-line mb-6 group-hover:scale-105 transition-all duration-300 shadow-xl overflow-hidden shrink-0 p-1">
                 <Image
                   src={org.image}
                   alt={org.name}

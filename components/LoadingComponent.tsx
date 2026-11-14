@@ -5,7 +5,7 @@ export default function LoadingComponent() {
         {/* Concentric Cyber Rings & Pulsing Core */}
         <div className="relative flex items-center justify-center w-20 h-20">
           {/* Outer subtle static ring */}
-          <div className="absolute inset-0 rounded-full border border-polar-ink/10" />
+          <div className="absolute inset-0 rounded-full border border-polar-ink/20" />
 
           {/* Outer pulsing ping wave */}
           <div className="absolute inset-0 rounded-full border border-polar-accent/20 animate-ping" />
@@ -30,7 +30,7 @@ export default function LoadingComponent() {
               POLAR SPOT
             </span>
           </div>
-          <span className="text-[8px] font-mono tracking-widest text-polar-subtle uppercase">
+          <span className="text-[9px] font-mono tracking-widest text-polar-subtle uppercase">
             INITIALIZING STREAM...
           </span>
         </div>

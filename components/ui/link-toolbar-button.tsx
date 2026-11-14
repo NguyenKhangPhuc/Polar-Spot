@@ -100,7 +100,7 @@ export function LinkToolbarButton(
                 }
               }}
               placeholder="https://example.com"
-              className="bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/15 focus:border-polar-accent/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
+              className="bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/25 focus:border-polar-accent/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
               autoFocus
             />
           </div>
@@ -119,7 +119,7 @@ export function LinkToolbarButton(
                 }
               }}
               placeholder="Link label (optional)"
-              className="bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/15 focus:border-polar-accent/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
+              className="bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/25 focus:border-polar-accent/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
             />
           </div>
           <div className="flex items-center justify-end gap-2 pt-1">

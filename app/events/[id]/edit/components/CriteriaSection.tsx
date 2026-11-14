@@ -147,10 +147,10 @@ export default function CriteriaSection({
   return (
     <div className="w-full flex flex-col gap-8 select-text font-mono">
       {/* Criteria Input Form */}
-      <form className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 flex flex-col gap-5 w-full shadow-xl relative overflow-hidden">
+      <form className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 flex flex-col gap-5 w-full shadow-xl relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent/50" />
 
-        <div className="flex items-center justify-between border-b border-polar-ink/10 pb-3 select-none">
+        <div className="flex items-center justify-between border-b border-polar-ink/20 pb-3 select-none">
           <span className="text-xs font-bold text-polar-ink uppercase tracking-wider flex items-center gap-2 font-mono">
             <span className="w-[3px] h-3 bg-polar-accent" />
             GRADING CRITERIA DEFINITION
@@ -160,7 +160,7 @@ export default function CriteriaSection({
         <div className="grid grid-cols-1 gap-5">
           {/* Criteria Name */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               CRITERIA NAME <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -169,7 +169,7 @@ export default function CriteriaSection({
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors placeholder:text-polar-subtle/40 ${
                 errors.name
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("name", { required: "Criteria Name is required" })}
             />
@@ -182,7 +182,7 @@ export default function CriteriaSection({
 
           {/* Description */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               SHORT DESCRIPTION <span className="text-polar-accent-text">*</span>
             </label>
             <textarea
@@ -191,7 +191,7 @@ export default function CriteriaSection({
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors resize-none placeholder:text-polar-subtle/40 ${
                 errors.short_description
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("short_description", { required: "Description is required" })}
             />
@@ -204,7 +204,7 @@ export default function CriteriaSection({
         </div>
 
         {/* Form Action Buttons */}
-        <div className="flex gap-3 select-none justify-end mt-2 pt-4 border-t border-polar-ink/10">
+        <div className="flex gap-3 select-none justify-end mt-2 pt-4 border-t border-polar-ink/20">
           <button
             type="button"
             onClick={handleSubmit(handleSaveCriteria)}
@@ -235,14 +235,14 @@ export default function CriteriaSection({
               <div
                 key={item.id || index}
                 onClick={() => handleChooseEventCriteria(item)}
-                className="bg-polar-surface border border-polar-ink/10 rounded-sm p-5 hover:border-polar-accent/40 hover:bg-polar-surface-hover transition-all cursor-pointer flex flex-col gap-3 min-h-[130px] relative group shadow-lg font-mono"
+                className="bg-polar-surface border border-polar-ink/20 rounded-sm p-5 hover:border-polar-accent/40 hover:bg-polar-surface-hover transition-all cursor-pointer flex flex-col gap-3 min-h-[130px] relative group shadow-lg font-mono"
               >
                 {/* Header */}
-                <div className="flex justify-between items-start border-b border-polar-ink/10 pb-2 select-none">
+                <div className="flex justify-between items-start border-b border-polar-ink/20 pb-2 select-none">
                   <span className="font-bold text-xs text-polar-ink uppercase tracking-wider truncate">
                     {item.name || "UNTITLED CRITERIA"}
                   </span>
-                  <span className="text-[8px] font-bold text-polar-accent-text uppercase tracking-widest bg-polar-page px-2 py-0.5 rounded-sm border border-polar-ink/10 shrink-0 ml-2">
+                  <span className="text-[9px] font-bold text-polar-accent-text uppercase tracking-widest bg-polar-page px-2 py-0.5 rounded-sm border border-polar-ink/20 shrink-0 ml-2">
                     CLICK TO EDIT
                   </span>
                 </div>
@@ -255,7 +255,7 @@ export default function CriteriaSection({
             ))}
           </div>
         ) : (
-          <div className="p-12 text-center text-xs font-bold text-polar-subtle uppercase tracking-wider bg-polar-surface border border-polar-ink/10 rounded-sm font-mono shadow-xl">
+          <div className="p-12 text-center text-xs font-bold text-polar-subtle uppercase tracking-wider bg-polar-surface border border-polar-ink/20 rounded-sm font-mono shadow-xl">
             NO GRADING CRITERIA DEFINED FOR THIS EVENT YET
           </div>
         )}

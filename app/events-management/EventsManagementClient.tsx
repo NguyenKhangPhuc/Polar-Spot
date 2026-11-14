@@ -119,7 +119,7 @@ export default function EventsManagementClient({
             <div className="w-[3px] h-3 bg-polar-accent" />
             <span>01 EVENT REGISTRY DATABASE</span>
           </div>
-          <span className="font-mono text-[9px] text-polar-subtle">
+          <span className="font-mono text-[10px] text-polar-subtle">
             TOTAL EVENTS: {filteredAndSortedEvents.length}
           </span>
         </div>

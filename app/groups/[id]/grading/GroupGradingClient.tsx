@@ -115,14 +115,14 @@ export default function GroupGradingClient({
         />
 
         {/* Page Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/10 pb-8 mb-2 select-none">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/20 pb-8 mb-2 select-none">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent" />
             <div className="flex flex-col gap-1.5">
               <h1 className="text-3xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-mono">
                 Group Grading
               </h1>
-              <div className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
+              <div className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
                 <span>GROUP: {groupName.toUpperCase()}</span>
                 <span>|</span>
                 <span>EVENT: {event?.title?.toUpperCase() || "POLAR BEAR PITCHING"}</span>
@@ -153,17 +153,17 @@ export default function GroupGradingClient({
           <form
             id="grading-form"
             onSubmit={handleSubmit(onSubmit)}
-            className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-6 relative overflow-hidden select-none shadow-2xl"
+            className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 flex flex-col gap-6 relative overflow-hidden select-none shadow-2xl"
           >
             {/* Top Cyan Line */}
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent" />
 
             {/* Section Header with badge */}
-            <div className="flex items-center justify-between border-b border-polar-ink/10 pb-3">
+            <div className="flex items-center justify-between border-b border-polar-ink/20 pb-3">
               <div className="text-xs font-mono font-bold text-polar-ink uppercase tracking-wider">
                 <span>Evaluation Criteria</span>
               </div>
-              <span className="px-2 py-0.5 border border-polar-accent/20 bg-polar-accent/5 text-polar-accent-text rounded-sm font-mono text-[8px] font-bold uppercase tracking-widest">
+              <span className="px-2 py-0.5 border border-polar-accent/20 bg-polar-accent/5 text-polar-accent-text rounded-sm font-mono text-[9px] font-bold uppercase tracking-widest">
                 Scale: 1 - {maxScore}
               </span>
             </div>
@@ -183,7 +183,7 @@ export default function GroupGradingClient({
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.05 }}
-                      className="flex flex-col gap-3 pb-6 border-b border-polar-ink/10 last:border-0 last:pb-0 select-text"
+                      className="flex flex-col gap-3 pb-6 border-b border-polar-ink/20 last:border-0 last:pb-0 select-text"
                     >
                       {/* Criteria Title Row */}
                       <div className="flex justify-between items-start gap-4">
@@ -205,7 +205,7 @@ export default function GroupGradingClient({
                       </div>
 
                       {/* Technical Range Slider */}
-                      <div className="flex items-center gap-4 w-full bg-polar-page border border-polar-ink/10 p-3.5 rounded-sm mt-1 select-none">
+                      <div className="flex items-center gap-4 w-full bg-polar-page border border-polar-ink/20 p-3.5 rounded-sm mt-1 select-none">
                         <input
                           type="range"
                           min="1"

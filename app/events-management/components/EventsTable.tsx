@@ -21,10 +21,10 @@ export function EventsTable({
   isAdmin = false,
 }: EventsTableProps) {
   return (
-    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+    <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
       <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[1250px]">
         <thead>
-          <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
+          <tr className="border-b border-polar-ink/20 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
             <th className="p-4 text-center w-14">NO</th>
             <th className="p-4 min-w-[220px]">EVENT TITLE</th>
             <th className="p-4 text-center w-36">STATUS</th>
@@ -69,7 +69,7 @@ export function EventsTable({
                 return (
                   <tr
                     key={event.id}
-                    className="border-b border-polar-ink/10 last:border-0 hover:bg-polar-ink/[0.04] transition-colors group"
+                    className="border-b border-polar-ink/20 last:border-0 hover:bg-polar-ink/[0.04] transition-colors group"
                   >
                     {/* Index */}
                     <td className="p-4 text-center font-bold text-polar-subtle">
@@ -138,7 +138,7 @@ export function EventsTable({
                         {/* View Event Details */}
                         <Link
                           href={`/events/${event.id}`}
-                          className="px-2.5 py-1.5 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent font-bold text-[9px] uppercase tracking-wider transition-all"
+                          className="px-2.5 py-1.5 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent font-bold text-[10px] uppercase tracking-wider transition-all"
                           title="View Details"
                         >
                           VIEW
@@ -147,7 +147,7 @@ export function EventsTable({
                         {/* View Event Pitching Groups */}
                         <Link
                           href={`/events/${event.id}/groups`}
-                          className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-muted hover:text-polar-accent-text border border-polar-ink/15 hover:border-polar-accent/40 text-[9px] font-bold uppercase tracking-wider transition-all"
+                          className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-muted hover:text-polar-accent-text border border-polar-ink/25 hover:border-polar-accent/40 text-[10px] font-bold uppercase tracking-wider transition-all"
                           title="View Groups"
                         >
                           GROUPS
@@ -156,7 +156,7 @@ export function EventsTable({
                         {/* View Event Result */}
                         <Link
                           href={`/events/${event.id}/result`}
-                          className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 hover:border-polar-accent text-[9px] font-bold uppercase tracking-wider transition-all"
+                          className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 hover:border-polar-accent text-[10px] font-bold uppercase tracking-wider transition-all"
                           title="View Event Result"
                         >
                           RESULT
@@ -166,7 +166,7 @@ export function EventsTable({
                         {isAdmin && (
                           <Link
                             href={`/events/${event.id}/admin/scores`}
-                            className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 hover:border-polar-accent text-[9px] font-bold uppercase tracking-wider transition-all"
+                            className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 hover:border-polar-accent text-[10px] font-bold uppercase tracking-wider transition-all"
                             title="View Admin Scores"
                           >
                             SCORES
@@ -177,7 +177,7 @@ export function EventsTable({
                         {isAdmin && (
                           <Link
                             href={`/events/${event.id}/edit`}
-                            className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-accent/40 text-[9px] font-bold uppercase tracking-wider transition-all"
+                            className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-accent/40 text-[10px] font-bold uppercase tracking-wider transition-all"
                             title="Edit Event"
                           >
                             EDIT

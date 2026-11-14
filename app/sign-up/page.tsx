@@ -91,11 +91,11 @@ const Home = () => {
         {/* Auth Form Container Card */}
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 shadow-2xl flex flex-col gap-5 w-full"
+          className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 shadow-2xl flex flex-col gap-5 w-full"
         >
           {/* Header Title & Brand Logo */}
-          <div className="flex flex-col items-center text-center gap-3 border-b border-polar-ink/10 pb-5">
-            <div className="w-12 h-12 rounded-sm bg-polar-page border border-polar-ink/15 p-2 flex items-center justify-center shadow-lg">
+          <div className="flex flex-col items-center text-center gap-3 border-b border-polar-ink/20 pb-5">
+            <div className="w-12 h-12 rounded-sm bg-polar-page border border-polar-ink/25 p-2 flex items-center justify-center shadow-lg">
               <Image
                 src="/whitebg_polarbear-logo.png"
                 alt="Polar Bear Pitching Logo"
@@ -115,11 +115,11 @@ const Home = () => {
 
           {/* Full Name Input */}
           <div className="flex flex-col">
-            <label className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
+            <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
               <span>FULL NAME</span>
               <span className="text-polar-accent-text">*</span>
             </label>
-            <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/10 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
+            <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/20 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
               <span className="pl-3.5 text-polar-subtle flex items-center shrink-0">
                 <svg className="w-4 h-4 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -135,7 +135,7 @@ const Home = () => {
               />
             </div>
             {errors.fullName && (
-              <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+              <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
                 {errors.fullName.message}
               </p>
             )}
@@ -143,11 +143,11 @@ const Home = () => {
 
           {/* Email Address Input */}
           <div className="flex flex-col">
-            <label className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
+            <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
               <span>EMAIL ADDRESS</span>
               <span className="text-polar-accent-text">*</span>
             </label>
-            <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/10 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
+            <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/20 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
               <span className="pl-3.5 text-polar-subtle flex items-center shrink-0">
                 <svg className="w-4 h-4 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -167,7 +167,7 @@ const Home = () => {
               />
             </div>
             {errors.email && (
-              <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+              <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
                 {errors.email.message}
               </p>
             )}
@@ -175,11 +175,11 @@ const Home = () => {
 
           {/* Password Input */}
           <div className="flex flex-col">
-            <label className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
+            <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
               <span>PASSWORD</span>
               <span className="text-polar-accent-text">*</span>
             </label>
-            <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/10 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
+            <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/20 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
               <span className="pl-3.5 text-polar-subtle flex items-center shrink-0">
                 <svg className="w-4 h-4 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -216,7 +216,7 @@ const Home = () => {
               </button>
             </div>
             {errors.password && (
-              <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+              <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
                 {errors.password.message}
               </p>
             )}
@@ -227,7 +227,7 @@ const Home = () => {
             <label className="flex items-center gap-2 text-polar-subtle cursor-pointer select-none">
               <input
                 type="checkbox"
-                className="h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/15 rounded-sm"
+                className="h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/25 rounded-sm"
               />
               <span>Remember me</span>
             </label>
@@ -245,7 +245,7 @@ const Home = () => {
               <input
                 type="checkbox"
                 id="isTermAccepted"
-                className="mt-0.5 h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/15 rounded-sm shrink-0"
+                className="mt-0.5 h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/25 rounded-sm shrink-0"
                 {...register("isTermAccepted", {
                   required: "You must accept the Terms and Privacy Policy to continue",
                 })}
@@ -275,7 +275,7 @@ const Home = () => {
             </div>
 
             {errors.isTermAccepted && (
-              <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+              <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
                 {errors.isTermAccepted.message}
               </p>
             )}
@@ -303,7 +303,7 @@ const Home = () => {
           {/* Divider */}
           <div className="flex items-center gap-4 my-1">
             <div className="flex-1 h-px bg-polar-ink/10" />
-            <span className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest">
+            <span className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest">
               OR
             </span>
             <div className="flex-1 h-px bg-polar-ink/10" />
@@ -322,7 +322,7 @@ const Home = () => {
                 </svg>
                 <span className="whitespace-nowrap">SIGN UP WITH GOOGLE</span>
               </div>
-              <span className="shrink-0 text-[8px] font-mono text-polar-accent-text bg-polar-accent/10 border border-polar-accent/30 px-2 py-0.5 rounded-sm uppercase tracking-widest font-bold">
+              <span className="shrink-0 text-[9px] font-mono text-polar-accent-text bg-polar-accent/10 border border-polar-accent/30 px-2 py-0.5 rounded-sm uppercase tracking-widest font-bold">
                 RECOMMENDED
               </span>
             </button>
@@ -331,7 +331,7 @@ const Home = () => {
             <button
               type="button"
               onClick={handleLoginWithGithub}
-              className="w-full flex items-center justify-center gap-3 bg-polar-page border border-polar-ink/15 text-polar-ink hover:border-polar-accent/50 font-mono font-bold text-xs uppercase tracking-wider py-3.5 rounded-sm transition-all cursor-pointer shadow-md"
+              className="w-full flex items-center justify-center gap-3 bg-polar-page border border-polar-ink/25 text-polar-ink hover:border-polar-accent/50 font-mono font-bold text-xs uppercase tracking-wider py-3.5 rounded-sm transition-all cursor-pointer shadow-md"
             >
               <svg className="w-5 h-5 fill-current text-polar-ink" viewBox="0 0 24 24">
                 <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />

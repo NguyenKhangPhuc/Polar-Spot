@@ -33,7 +33,7 @@ export default function UserFilters({
   hasActiveFilters,
 }: UserFiltersProps) {
   return (
-    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-5 select-none shadow-xl">
+    <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 flex flex-col gap-5 select-none shadow-xl">
       {/* Search Bar */}
       <div className="flex flex-col gap-1.5 w-full">
         <span className="text-[7.5px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
@@ -46,7 +46,7 @@ export default function UserFilters({
             placeholder="Search by full name or email address..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs pl-10 pr-3 py-3 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full placeholder:text-polar-subtle/50"
+            className="bg-polar-page text-polar-ink border border-polar-ink/20 font-mono text-xs pl-10 pr-3 py-3 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full placeholder:text-polar-subtle/50"
           />
           <svg
             className="w-4 h-4 absolute left-3 text-polar-accent-text pointer-events-none"
@@ -75,7 +75,7 @@ export default function UserFilters({
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
+              className="bg-polar-page text-polar-ink border border-polar-ink/20 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
             >
               <option value="all">ALL SYSTEM ROLES</option>
               <option value={PROFILE_ROLE.STUDENT}>STUDENT</option>
@@ -107,7 +107,7 @@ export default function UserFilters({
             <select
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-              className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
+              className="bg-polar-page text-polar-ink border border-polar-ink/20 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
             >
               <option value="name_asc">NAME A TO Z (ASCENDING)</option>
               <option value="name_desc">NAME Z TO A (DESCENDING)</option>
@@ -143,7 +143,7 @@ export default function UserFilters({
               RESET
             </button>
           ) : (
-            <div className="w-full py-3 text-center text-[10px] font-mono text-polar-subtle/50 uppercase tracking-widest">
+            <div className="w-full py-3 text-center text-[10px] font-mono text-polar-subtle uppercase tracking-widest">
               [DEFAULT]
             </div>
           )}

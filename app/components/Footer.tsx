@@ -36,7 +36,7 @@ export default function Footer() {
                 <span className="font-extrabold text-base tracking-wider uppercase text-polar-on-navy font-mono group-hover:text-polar-accent transition-colors">
                   POLAR SPOT
                 </span>
-                <span className="text-[9px] font-mono text-polar-on-navy-muted uppercase tracking-widest">
+                <span className="text-[10px] font-mono text-polar-on-navy-muted uppercase tracking-widest">
                   Event Platform • Oulu, Finland
                 </span>
               </div>

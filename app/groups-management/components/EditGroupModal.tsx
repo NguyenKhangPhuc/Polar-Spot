@@ -115,10 +115,10 @@ export function EditGroupModal({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="relative my-auto w-full max-w-xl bg-polar-surface border border-polar-ink/15 rounded-sm p-6 sm:p-8 space-y-6 shadow-2xl text-polar-ink font-mono text-xs"
+            className="relative my-auto w-full max-w-xl bg-polar-surface border border-polar-ink/25 rounded-sm p-6 sm:p-8 space-y-6 shadow-2xl text-polar-ink font-mono text-xs"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-polar-ink/15 pb-4">
+            <div className="flex items-center justify-between border-b border-polar-ink/25 pb-4">
               <div className="flex flex-col">
                 <h2 className="text-xl sm:text-2xl font-black text-polar-ink uppercase tracking-tight font-sans">
                   EDIT GROUP DETAILS
@@ -158,7 +158,7 @@ export function EditGroupModal({
                   className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                     errors.group_name
                       ? "border-red-500/70 focus:border-red-500"
-                      : "border-polar-ink/15 focus:border-polar-accent/60"
+                      : "border-polar-ink/25 focus:border-polar-accent/60"
                   }`}
                 />
                 {errors.group_name && (
@@ -180,7 +180,7 @@ export function EditGroupModal({
                   className={`bg-polar-page text-polar-ink border text-xs p-3.5 rounded-sm w-full outline-none transition-colors uppercase cursor-pointer ${
                     errors.event_id
                       ? "border-red-500/70 focus:border-red-500"
-                      : "border-polar-ink/15 focus:border-polar-accent/60"
+                      : "border-polar-ink/25 focus:border-polar-accent/60"
                   }`}
                 >
                   <option value="" className="bg-polar-page text-polar-subtle">-- SELECT TARGET EVENT --</option>
@@ -209,7 +209,7 @@ export function EditGroupModal({
                   className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                     errors.youtube_link
                       ? "border-red-500/70 focus:border-red-500"
-                      : "border-polar-ink/15 focus:border-polar-accent/60"
+                      : "border-polar-ink/25 focus:border-polar-accent/60"
                   }`}
                 />
                 {errors.youtube_link && (
@@ -233,7 +233,7 @@ export function EditGroupModal({
                   className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors resize-none ${
                     errors.short_description
                       ? "border-red-500/70 focus:border-red-500"
-                      : "border-polar-ink/15 focus:border-polar-accent/60"
+                      : "border-polar-ink/25 focus:border-polar-accent/60"
                   }`}
                 />
                 {errors.short_description && (
@@ -244,11 +244,11 @@ export function EditGroupModal({
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-polar-ink/15">
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-polar-ink/25">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 rounded-sm text-xs font-bold text-polar-subtle hover:text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 uppercase transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-sm text-xs font-bold text-polar-subtle hover:text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 uppercase transition-colors cursor-pointer"
                 >
                   CANCEL
                 </button>

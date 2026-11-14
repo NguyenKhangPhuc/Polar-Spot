@@ -35,7 +35,7 @@ export function Loader() {
 
         {/* Cyber Neon Ring Spinner */}
         <div className="relative w-12 h-12 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full border-2 border-polar-ink/10" />
+          <div className="absolute inset-0 rounded-full border-2 border-polar-ink/20" />
           <div className="w-12 h-12 rounded-full border-2 border-transparent border-t-polar-accent border-r-polar-accent/40 animate-spin shadow-[0_0_16px_rgba(242,126,138,0.35)]" />
           <div className="w-2 h-2 rounded-sm bg-polar-accent shadow-[0_0_8px_var(--polar-accent)]" />
         </div>
@@ -45,15 +45,15 @@ export function Loader() {
           <p className="text-xs font-bold text-polar-ink uppercase tracking-widest font-mono">
             PROCESSING...
           </p>
-          <p className="text-[9px] text-polar-subtle uppercase tracking-wider font-mono">
+          <p className="text-[10px] text-polar-subtle uppercase tracking-wider font-mono">
             PLEASE WAIT A MOMENT
           </p>
         </div>
 
         {/* System Activity Indicator */}
-        <div className="flex items-center gap-2 pt-1 border-t border-polar-ink/10 w-full justify-center">
+        <div className="flex items-center gap-2 pt-1 border-t border-polar-ink/20 w-full justify-center">
           <span className="w-1.5 h-1.5 rounded-full bg-polar-accent animate-pulse" />
-          <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+          <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
             SYSTEM OPERATION ACTIVE
           </span>
         </div>

@@ -165,9 +165,9 @@ export default function NavigationBarClient({
   return (
     <aside className="hidden lg:flex lg:flex-col fixed top-0 left-0 bottom-0 w-73 bg-polar-surface/95 backdrop-blur-xl border-r border-polar-line z-40 p-6 overflow-y-auto font-montserrat select-none">
       {/* Brand Logo & Name */}
-      <div className="mb-8 flex flex-col justify-start pb-6 border-b border-polar-ink/10">
+      <div className="mb-8 flex flex-col justify-start pb-6 border-b border-polar-ink/20">
         <Link href="/" className="flex items-center gap-3.5 group">
-          <div className="relative w-11 h-11 rounded-sm bg-polar-surface p-1.5 border border-polar-line/50 flex items-center justify-center shrink-0 group-hover:border-polar-accent/50 transition-colors shadow-sm">
+          <div className="relative w-11 h-11 rounded-sm bg-polar-surface p-1.5 border border-polar-line flex items-center justify-center shrink-0 group-hover:border-polar-accent/50 transition-colors shadow-sm">
             <Image
               src="/whitebg_polarbear-logo.png"
               alt="Polar Bear Pitching Logo"
@@ -192,7 +192,7 @@ export default function NavigationBarClient({
       <nav className="flex flex-col gap-6 flex-1">
         {categories.map((category) => (
           <div key={`category-${category.category}`} className="flex flex-col gap-2">
-            <div className="text-xs font-mono text-polar-subtle/60 uppercase tracking-widest px-4 select-none font-bold">
+            <div className="text-xs font-mono text-polar-subtle uppercase tracking-widest px-4 select-none font-bold">
               {category.category}
             </div>
             <div className="flex flex-col gap-1.5">
@@ -222,7 +222,7 @@ export default function NavigationBarClient({
       </nav>
 
       {/* Auth Navigation Action Section */}
-      <div className="mt-auto pt-6 border-t border-polar-ink/10 flex flex-col gap-4">
+      <div className="mt-auto pt-6 border-t border-polar-ink/20 flex flex-col gap-4">
         {user ? (
           <button
             onClick={handleLogout}
@@ -247,7 +247,7 @@ export default function NavigationBarClient({
             </Link>
             <Link
               href="/sign-up"
-              className="w-full bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:bg-polar-line-strong hover:border-polar-accent/30 px-4 py-2.5 rounded-sm font-bold text-xs transition-all uppercase tracking-widest flex items-center justify-center gap-2 text-center font-montserrat"
+              className="w-full bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:bg-polar-line-strong hover:border-polar-accent/30 px-4 py-2.5 rounded-sm font-bold text-xs transition-all uppercase tracking-widest flex items-center justify-center gap-2 text-center font-montserrat"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />

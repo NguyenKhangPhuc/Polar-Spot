@@ -137,7 +137,7 @@ export function UserManagementClient({
         <BackButton fallbackHref="/" label="BACK" className="mb-0" />
 
         {/* Page Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/10 pb-8 mb-2 select-none">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/20 pb-8 mb-2 select-none">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent" />
             <div className="flex flex-col gap-1.5">
@@ -178,7 +178,7 @@ export function UserManagementClient({
             <div className="w-[3px] h-3 bg-polar-accent" />
             <span>01 MEMBER REGISTRY DATABASE</span>
           </div>
-          <span className="font-mono text-[9px] text-polar-subtle">
+          <span className="font-mono text-[10px] text-polar-subtle">
             TOTAL MEMBERS: {filteredAndSortedUsers.length}
           </span>
         </div>

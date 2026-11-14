@@ -123,7 +123,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
           <div className="flex gap-4 items-center">
             <div className={`w-[3px] self-stretch ${tw.bg.accentBar}`} />
             <div
-              className={`relative w-12 h-12 ${tw.radius.avatar} overflow-hidden ${tw.bg.main} border border-polar-ink/15 shrink-0 flex items-center justify-center shadow-md`}
+              className={`relative w-12 h-12 ${tw.radius.avatar} overflow-hidden ${tw.bg.main} border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md`}
             >
               {group?.avatar_url ? (
                 <Image
@@ -148,7 +148,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
                 Group Feedbacks
               </h1>
               <div
-                className={`text-[9px] font-mono ${tw.text.subMuted} uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text`}
+                className={`text-[10px] font-mono ${tw.text.subMuted} uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text`}
               >
                 <span>GROUP: {groupName.toUpperCase()}</span>
                 <span>|</span>
@@ -255,7 +255,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
                       duration: 0.3,
                       delay: Math.min(index * 0.04, 0.25),
                     }}
-                    className={`${tw.bg.surfacePanel} ${tw.border.accentLeft} ${tw.radius.card} p-5 sm:p-6 space-y-4 font-mono hover:border-polar-ink/15 transition-colors`}
+                    className={`${tw.bg.surfacePanel} ${tw.border.accentLeft} ${tw.radius.card} p-5 sm:p-6 space-y-4 font-mono hover:border-polar-ink/25 transition-colors`}
                   >
                     {/* Feedback Header */}
                     <div
@@ -274,7 +274,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
                             {displayName}
                           </h4>
                           <span
-                            className={`text-[9px] font-mono ${tw.text.subMuted} uppercase tracking-wider block`}
+                            className={`text-[10px] font-mono ${tw.text.subMuted} uppercase tracking-wider block`}
                           >
                             FEEDBACK SENDER
                           </span>

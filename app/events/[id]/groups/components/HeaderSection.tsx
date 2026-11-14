@@ -21,7 +21,7 @@ export function HeaderSection({ event }: HeaderSectionProps) {
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
-      className="space-y-4 border-b border-polar-ink/15 pb-6 w-full"
+      className="space-y-4 border-b border-polar-ink/25 pb-6 w-full"
     >
       {/* Back Button Navigation */}
       <div className="flex items-center justify-between gap-3">

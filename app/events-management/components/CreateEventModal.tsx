@@ -122,10 +122,10 @@ export function CreateEventModal({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="relative my-auto w-full max-w-7xl bg-polar-surface border border-polar-ink/15 rounded-sm p-6 sm:p-8 space-y-6 shadow-2xl max-h-[85vh] overflow-y-auto text-polar-ink"
+            className="relative my-auto w-full max-w-7xl bg-polar-surface border border-polar-ink/25 rounded-sm p-6 sm:p-8 space-y-6 shadow-2xl max-h-[85vh] overflow-y-auto text-polar-ink"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-polar-ink/15 pb-4">
+            <div className="flex items-center justify-between border-b border-polar-ink/25 pb-4">
               <div className="flex flex-col">
                 <h2 className="text-xl sm:text-2xl font-black text-polar-ink uppercase tracking-tight font-sans">
                   CREATE NEW EVENT
@@ -167,7 +167,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                       errors.title
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.title && (
@@ -191,7 +191,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors resize-none ${
                       errors.short_description
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.short_description && (
@@ -208,7 +208,7 @@ export function CreateEventModal({
                   </label>
                   <select
                     {...register("status")}
-                    className="bg-polar-page text-polar-ink border border-polar-ink/15 text-xs p-3.5 rounded-sm w-full outline-none focus:border-polar-accent/60 transition-colors uppercase cursor-pointer"
+                    className="bg-polar-page text-polar-ink border border-polar-ink/25 text-xs p-3.5 rounded-sm w-full outline-none focus:border-polar-accent/60 transition-colors uppercase cursor-pointer"
                   >
                     {Object.entries(EVENT_STATUS).map(([key, val]) => (
                       <option key={key} value={val} className="bg-polar-page text-polar-ink">
@@ -233,7 +233,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                       errors.member_per_groups
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.member_per_groups && (
@@ -257,7 +257,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                       errors.location
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.location && (
@@ -283,7 +283,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                       errors.max_score
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.max_score && (
@@ -306,7 +306,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink border text-xs p-3 rounded-sm w-full outline-none transition-colors ${
                       errors.start_date
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.start_date && (
@@ -329,7 +329,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink border text-xs p-3 rounded-sm w-full outline-none transition-colors ${
                       errors.end_date
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.end_date && (
@@ -352,7 +352,7 @@ export function CreateEventModal({
                     className={`bg-polar-page text-polar-ink border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                       errors.organized_date
                         ? "border-red-500/70 focus:border-red-500"
-                        : "border-polar-ink/15 focus:border-polar-accent/60"
+                        : "border-polar-ink/25 focus:border-polar-accent/60"
                     }`}
                   />
                   {errors.organized_date && (
@@ -364,7 +364,7 @@ export function CreateEventModal({
               </div>
 
               {/* Full-Width Section: Plate Rich Text Editor for Content */}
-              <div className="flex flex-col gap-2 pt-2 border-t border-polar-ink/10">
+              <div className="flex flex-col gap-2 pt-2 border-t border-polar-ink/20">
                 <div className="flex items-center justify-between pb-1 select-none">
                   <span className="text-xs font-bold text-polar-ink uppercase tracking-wider flex items-center gap-2 font-mono">
                     <span className="w-[3px] h-3 bg-polar-accent" />
@@ -398,11 +398,11 @@ export function CreateEventModal({
               </div>
 
               {/* Form Action Buttons */}
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-polar-ink/15">
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-polar-ink/25">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 rounded-sm text-xs font-mono font-bold text-polar-subtle hover:text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 uppercase transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-sm text-xs font-mono font-bold text-polar-subtle hover:text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 uppercase transition-colors cursor-pointer"
                 >
                   CANCEL
                 </button>

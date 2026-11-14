@@ -150,14 +150,14 @@ export function EventResultClient({
           className="mb-0"
         />
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/10 pb-8 mb-2 select-none">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/20 pb-8 mb-2 select-none">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent" />
             <div className="flex flex-col gap-1.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-mono">
                 Final Score Evaluation
               </h1>
-              <div className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
+              <div className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
                 <span>EVENT: {eventTitle.toUpperCase()}</span>
                 <span>|</span>
                 <span>TEAMS: {totalGroupsCount}</span>
@@ -170,7 +170,7 @@ export function EventResultClient({
           <div className="flex items-center gap-3">
             <Link
               href={event ? `/events/${event.id}` : "/events"}
-              className="self-start md:self-auto px-4 py-2 rounded-sm bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/15 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors shadow-sm"
+              className="self-start md:self-auto px-4 py-2 rounded-sm bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/25 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors shadow-sm"
             >
               VIEW EVENT OVERVIEW
             </Link>
@@ -181,7 +181,7 @@ export function EventResultClient({
       {/* Summary Stat Badges */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs select-none">
         {/* Metric 1: Total Groups */}
-        <div className="bg-polar-surface border border-polar-ink/10 p-5 rounded-sm flex flex-col justify-between shadow-xl">
+        <div className="bg-polar-surface border border-polar-ink/20 p-5 rounded-sm flex flex-col justify-between shadow-xl">
           <span className="text-[10px] font-bold text-polar-subtle uppercase tracking-wider">
             TOTAL EVALUATED TEAMS
           </span>
@@ -192,7 +192,7 @@ export function EventResultClient({
         </div>
 
         {/* Metric 2: Highest Average Score */}
-        <div className="bg-polar-surface border border-polar-ink/10 p-5 rounded-sm flex flex-col justify-between shadow-xl">
+        <div className="bg-polar-surface border border-polar-ink/20 p-5 rounded-sm flex flex-col justify-between shadow-xl">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-polar-accent-text uppercase tracking-wider">
               TOP SCORE (AVERAGE)
@@ -208,7 +208,7 @@ export function EventResultClient({
         </div>
 
         {/* Metric 3: User Evaluated Teams */}
-        <div className="bg-polar-surface border border-polar-ink/10 p-5 rounded-sm flex flex-col justify-between shadow-xl sm:col-span-2 lg:col-span-1">
+        <div className="bg-polar-surface border border-polar-ink/20 p-5 rounded-sm flex flex-col justify-between shadow-xl sm:col-span-2 lg:col-span-1">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-polar-subtle uppercase tracking-wider">
               YOUR EVALUATIONS
@@ -225,7 +225,7 @@ export function EventResultClient({
       </div>
 
       {/* Controls: Search and Sort */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-polar-surface p-4 rounded-sm border border-polar-ink/10 shadow-md font-mono text-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-polar-surface p-4 rounded-sm border border-polar-ink/20 shadow-md font-mono text-xs">
         {/* Search Bar */}
         <div className="relative flex items-center flex-1">
           <input
@@ -233,7 +233,7 @@ export function EventResultClient({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search group by name..."
-            className="w-full bg-polar-page text-polar-ink border border-polar-ink/10 rounded-sm pl-10 pr-4 py-2.5 text-xs outline-none focus:border-polar-accent/50 transition-colors font-mono placeholder:text-polar-subtle/50"
+            className="w-full bg-polar-page text-polar-ink border border-polar-ink/20 rounded-sm pl-10 pr-4 py-2.5 text-xs outline-none focus:border-polar-accent/50 transition-colors font-mono placeholder:text-polar-subtle/50"
           />
           <svg
             className="w-4 h-4 absolute left-3 text-polar-accent-text pointer-events-none"
@@ -259,7 +259,7 @@ export function EventResultClient({
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value as SortOption)}
-              className="bg-polar-page text-polar-ink border border-polar-ink/10 rounded-sm p-2.5 pr-8 text-xs font-bold font-mono outline-none uppercase cursor-pointer focus:border-polar-accent/50 appearance-none"
+              className="bg-polar-page text-polar-ink border border-polar-ink/20 rounded-sm p-2.5 pr-8 text-xs font-bold font-mono outline-none uppercase cursor-pointer focus:border-polar-accent/50 appearance-none"
             >
               <option value="score_desc">FINAL SCORE (AVG: HIGH TO LOW)</option>
               <option value="score_asc">FINAL SCORE (AVG: LOW TO HIGH)</option>

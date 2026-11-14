@@ -35,11 +35,11 @@ export function GroupRow({
   return (
     <div
       onClick={() => onSelectGroup(group)}
-      className="bg-polar-surface border border-polar-ink/10 hover:border-polar-accent/40 hover:bg-polar-surface-hover rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl transition-all cursor-pointer group select-none relative"
+      className="bg-polar-surface border border-polar-ink/20 hover:border-polar-accent/40 hover:bg-polar-surface-hover rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl transition-all cursor-pointer group select-none relative"
     >
       {/* Left: Avatar, Group Name & Meta */}
       <div className="flex items-center gap-3.5 min-w-0 md:w-1/3">
-        <div className="relative w-10 h-10 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/15 shrink-0 flex items-center justify-center shadow-md">
+        <div className="relative w-10 h-10 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md">
           {group.avatar_url ? (
             <Image
               src={group.avatar_url}
@@ -58,7 +58,7 @@ export function GroupRow({
           <h3 className="text-sm sm:text-base font-bold text-polar-ink group-hover:text-polar-accent-text tracking-tight truncate transition-colors font-sans">
             {group.group_name || "Unnamed Group"}
           </h3>
-          <div className="flex items-center gap-2 mt-0.5 font-mono text-[9px] text-polar-subtle">
+          <div className="flex items-center gap-2 mt-0.5 font-mono text-[10px] text-polar-subtle">
             <span>{createdDateStr}</span>
             <span>•</span>
             <span className="text-polar-accent-text font-bold">
@@ -97,7 +97,7 @@ export function GroupRow({
               e.stopPropagation();
               onOpenGiveFeedback(group);
             }}
-            className="px-3 py-2 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center whitespace-nowrap"
+            className="px-3 py-2 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center whitespace-nowrap"
           >
             FEEDBACK
           </button>

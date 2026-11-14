@@ -17,10 +17,10 @@ export default function UserTable({
   handleRoleChange,
 }: UserTableProps) {
   return (
-    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+    <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
       <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[750px]">
         <thead>
-          <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
+          <tr className="border-b border-polar-ink/20 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
             <th className="p-4 font-bold text-center w-14">NO</th>
             <th className="p-4 font-bold min-w-[180px]">FULL NAME</th>
             <th className="p-4 font-bold min-w-[200px]">EMAIL ADDRESS</th>
@@ -46,7 +46,7 @@ export default function UserTable({
                 return (
                   <tr
                     key={user.id}
-                    className="border-b border-polar-ink/10 last:border-0 hover:bg-polar-ink/[0.04] transition-colors"
+                    className="border-b border-polar-ink/20 last:border-0 hover:bg-polar-ink/[0.04] transition-colors"
                   >
                     {/* Index */}
                     <td className="p-4 text-center font-bold text-polar-subtle">
@@ -74,7 +74,7 @@ export default function UserTable({
                         <select
                           value={userRole}
                           onChange={(e) => handleRoleChange(user.id, e.target.value)}
-                          className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-[9px] p-2 pr-6 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer text-center uppercase font-bold"
+                          className="bg-polar-page text-polar-ink border border-polar-ink/20 font-mono text-[10px] p-2 pr-6 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer text-center uppercase font-bold"
                         >
                           <option value={PROFILE_ROLE.STUDENT}>STUDENT</option>
                           <option value={PROFILE_ROLE.JUDGES}>JUDGE</option>

@@ -118,10 +118,10 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
     <form onSubmit={handleSubmit(handleUpdateEventInfo)} className="w-full flex flex-col gap-8 select-text font-mono">
       
       {/* SECTION 1: CORE IDENTITY */}
-      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+      <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent/50" />
 
-        <div className="flex items-center justify-between border-b border-polar-ink/10 pb-3 select-none">
+        <div className="flex items-center justify-between border-b border-polar-ink/20 pb-3 select-none">
           <span className="text-xs font-bold text-polar-ink uppercase tracking-wider flex items-center gap-2 font-mono">
             <span className="w-[3px] h-3 bg-polar-accent" />
             CORE IDENTITY &amp; CAPACITY
@@ -131,7 +131,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Event Title */}
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               EVENT TITLE <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -140,7 +140,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors placeholder:text-polar-subtle/40 ${
                 errors.title
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("title", { required: "Event title is required" })}
             />
@@ -153,7 +153,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
 
           {/* Short Description Textarea */}
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               SHORT DESCRIPTION <span className="text-polar-accent-text">*</span>
             </label>
             <textarea
@@ -162,7 +162,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors resize-none placeholder:text-polar-subtle/40 ${
                 errors.short_description
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("short_description", { required: "Short description is required" })}
             />
@@ -175,7 +175,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
 
           {/* Max Group Members */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               MEMBERS PER GROUP <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -185,7 +185,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors placeholder:text-polar-subtle/40 ${
                 errors.member_per_groups
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("member_per_groups", {
                 required: "Members per group is required",
@@ -202,7 +202,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
 
           {/* Max Score */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               MAX SCORE <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -212,7 +212,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors placeholder:text-polar-subtle/40 ${
                 errors.max_score
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("max_score", {
                 required: "Max score is required",
@@ -229,7 +229,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
 
           {/* Location */}
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               LOCATION / NODE <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -238,7 +238,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors placeholder:text-polar-subtle/40 ${
                 errors.location
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("location", { required: "Location is required" })}
             />
@@ -252,10 +252,10 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
       </div>
 
       {/* SECTION 2: TEMPORAL LOGISTICS */}
-      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+      <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent/50" />
 
-        <div className="flex items-center justify-between border-b border-polar-ink/10 pb-3 select-none">
+        <div className="flex items-center justify-between border-b border-polar-ink/20 pb-3 select-none">
           <span className="text-xs font-bold text-polar-ink uppercase tracking-wider flex items-center gap-2 font-mono">
             <span className="w-[3px] h-3 bg-polar-accent" />
             TEMPORAL LOGISTICS
@@ -265,7 +265,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Start Date */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               START DATE <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -273,7 +273,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors ${
                 errors.start_date
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("start_date", { required: "Start date is required" })}
             />
@@ -286,7 +286,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
 
           {/* End Date */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               END DATE <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -294,7 +294,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors ${
                 errors.end_date
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("end_date", { required: "End date is required" })}
             />
@@ -307,7 +307,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
 
           {/* Organized DateTime */}
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <label className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+            <label className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
               ORGANIZATION TIMESTAMP (DATE &amp; TIME) <span className="text-polar-accent-text">*</span>
             </label>
             <input
@@ -315,7 +315,7 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
               className={`bg-polar-page text-polar-ink border font-mono text-xs p-3 rounded-sm w-full outline-none transition-colors ${
                 errors.organized_date
                   ? "border-red-500/70 focus:border-red-500"
-                  : "border-polar-ink/10 focus:border-polar-accent/50"
+                  : "border-polar-ink/20 focus:border-polar-accent/50"
               }`}
               {...register("organized_date", { required: "Organized Date & Time is required" })}
             />
@@ -329,10 +329,10 @@ export default function BasicInfoSection({ event, page }: BasicInfoSectionProps)
       </div>
 
       {/* SECTION 3: RICH TEXT SPECIFICATION */}
-      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 space-y-4 shadow-xl relative overflow-hidden">
+      <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 space-y-4 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent/50" />
 
-        <div className="flex items-center justify-between border-b border-polar-ink/10 pb-3 select-none">
+        <div className="flex items-center justify-between border-b border-polar-ink/20 pb-3 select-none">
           <span className="text-xs font-bold text-polar-ink uppercase tracking-wider flex items-center gap-2 font-mono">
             <span className="w-[3px] h-3 bg-polar-accent" />
             FULL SPECIFICATION (RICH TEXT DETAILS) <span className="text-polar-accent-text">*</span>

@@ -40,7 +40,7 @@ export default function AboutPage() {
         </div>
 
         {/* Page Header Banner */}
-        <div className="border-b border-polar-ink/10 pb-10">
+        <div className="border-b border-polar-ink/20 pb-10">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent shrink-0" />
             <div className="flex flex-col gap-2">
@@ -66,7 +66,7 @@ export default function AboutPage() {
             </span>
           </div>
 
-          <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-10 shadow-xl space-y-6">
+          <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-10 shadow-xl space-y-6">
             <h2 className="text-xl sm:text-2xl font-bold text-polar-ink font-montserrat">
               Managing and Keeping Event Data Visible for Visitors
             </h2>
@@ -76,7 +76,7 @@ export default function AboutPage() {
 
             {/* 3 Purpose Highlights Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-              <div className="bg-polar-page border border-polar-ink/10 p-6 rounded-sm flex flex-col gap-3">
+              <div className="bg-polar-page border border-polar-ink/20 p-6 rounded-sm flex flex-col gap-3">
                 <span className="text-xs font-mono font-bold text-polar-accent-text tracking-wider uppercase">
                   Event Hosting
                 </span>
@@ -85,7 +85,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="bg-polar-page border border-polar-ink/10 p-6 rounded-sm flex flex-col gap-3">
+              <div className="bg-polar-page border border-polar-ink/20 p-6 rounded-sm flex flex-col gap-3">
                 <span className="text-xs font-mono font-bold text-polar-accent-text tracking-wider uppercase">
                   Team Data Visibility
                 </span>
@@ -94,7 +94,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="bg-polar-page border border-polar-ink/10 p-6 rounded-sm flex flex-col gap-3">
+              <div className="bg-polar-page border border-polar-ink/20 p-6 rounded-sm flex flex-col gap-3">
                 <span className="text-xs font-mono font-bold text-polar-accent-text tracking-wider uppercase">
                   Feedback &amp; Evaluation
                 </span>
@@ -115,8 +115,8 @@ export default function AboutPage() {
             </span>
           </div>
 
-          <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-10 shadow-xl space-y-8">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-polar-ink/10">
+          <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-10 shadow-xl space-y-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-polar-ink/20">
               <div className="space-y-2 max-w-2xl">
                 <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
                   City of Oulu Public Enterprise
@@ -146,7 +146,7 @@ export default function AboutPage() {
 
             {/* Strategic Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="p-5 rounded-sm bg-polar-page border border-polar-ink/10 space-y-2">
+              <div className="p-5 rounded-sm bg-polar-page border border-polar-ink/20 space-y-2">
                 <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-wider font-bold block">
                   ROLE ON POLAR-SPOT
                 </span>
@@ -156,7 +156,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-sm bg-polar-page border border-polar-ink/10 space-y-2">
+              <div className="p-5 rounded-sm bg-polar-page border border-polar-ink/20 space-y-2">
                 <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-wider font-bold block">
                   REGIONAL MISSION
                 </span>
@@ -166,7 +166,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-sm bg-polar-page border border-polar-ink/10 space-y-2 sm:col-span-2 lg:col-span-1">
+              <div className="p-5 rounded-sm bg-polar-page border border-polar-ink/20 space-y-2 sm:col-span-2 lg:col-span-1">
                 <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-wider font-bold block">
                   ANNUAL EVENT
                 </span>
@@ -186,9 +186,9 @@ export default function AboutPage() {
                 {keyOrganizers.map((org) => (
                   <div
                     key={org.name}
-                    className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 flex items-center gap-4 hover:border-polar-accent/40 transition-colors"
+                    className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 flex items-center gap-4 hover:border-polar-accent/40 transition-colors"
                   >
-                    <div className="relative w-14 h-14 rounded-sm bg-polar-sunken border border-polar-ink/15 shrink-0 overflow-hidden">
+                    <div className="relative w-14 h-14 rounded-sm bg-polar-sunken border border-polar-ink/25 shrink-0 overflow-hidden">
                       <Image
                         src={org.image}
                         alt={org.name}
@@ -227,8 +227,8 @@ export default function AboutPage() {
             </span>
           </div>
 
-          <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 shadow-xl space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-polar-ink/10">
+          <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 shadow-xl space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-polar-ink/20">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono text-polar-accent-text uppercase tracking-wider font-bold block">
                   Main Developer
@@ -265,13 +265,13 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Contact Card 1: Headquarters */}
-            <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-xl space-y-6">
+            <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-xl space-y-6">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-polar-accent-text uppercase tracking-wider font-bold">
                     LOCATION
                   </span>
-                  <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest">
+                  <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest">
                     FINLAND
                   </span>
                 </div>
@@ -287,32 +287,32 @@ export default function AboutPage() {
             </div>
 
             {/* Contact Card 2: Channels */}
-            <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-xl space-y-6">
+            <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-xl space-y-6">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-polar-accent-text uppercase tracking-wider font-bold">
                     COMMUNICATION
                   </span>
-                  <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest">
+                  <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest">
                     DIRECT
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-polar-ink">General Inquiries</h3>
                 <div className="text-xs text-polar-muted space-y-2 font-mono">
                   <div>
-                    <span className="block text-[9px] text-polar-subtle uppercase tracking-widest">EMAIL:</span>
+                    <span className="block text-[10px] text-polar-subtle uppercase tracking-widest">EMAIL:</span>
                     <a href="mailto:info@businessoulu.com" className="text-polar-accent-text hover:underline">
                       info@businessoulu.com
                     </a>
                   </div>
                   <div>
-                    <span className="block text-[9px] text-polar-subtle uppercase tracking-widest">BUSINESS SERVICES:</span>
+                    <span className="block text-[10px] text-polar-subtle uppercase tracking-widest">BUSINESS SERVICES:</span>
                     <a href="mailto:elinkeinopalvelut@businessoulu.com" className="text-polar-accent-text hover:underline">
                       elinkeinopalvelut@businessoulu.com
                     </a>
                   </div>
                   <div>
-                    <span className="block text-[9px] text-polar-subtle uppercase tracking-widest">TELEPHONE:</span>
+                    <span className="block text-[10px] text-polar-subtle uppercase tracking-widest">TELEPHONE:</span>
                     <span className="text-polar-ink">+358 8 558 55810</span>
                   </div>
                 </div>
@@ -320,13 +320,13 @@ export default function AboutPage() {
             </div>
 
             {/* Contact Card 3: Portals */}
-            <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-xl space-y-6">
+            <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-xl space-y-6">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono text-polar-accent-text uppercase tracking-wider font-bold">
                     RESOURCES
                   </span>
-                  <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest">
+                  <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest">
                     EXTERNAL
                   </span>
                 </div>
@@ -336,7 +336,7 @@ export default function AboutPage() {
                     href="https://www.businessoulu.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-sm bg-polar-page border border-polar-ink/10 hover:border-polar-accent/40 text-xs font-mono text-polar-ink hover:text-polar-accent-text transition-colors flex items-center justify-between"
+                    className="p-3 rounded-sm bg-polar-page border border-polar-ink/20 hover:border-polar-accent/40 text-xs font-mono text-polar-ink hover:text-polar-accent-text transition-colors flex items-center justify-between"
                   >
                     <span>BusinessOulu Portal</span>
                     <svg className="w-3.5 h-3.5 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -347,7 +347,7 @@ export default function AboutPage() {
                     href="https://polarbearpitching.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-sm bg-polar-page border border-polar-ink/10 hover:border-polar-accent/40 text-xs font-mono text-polar-ink hover:text-polar-accent-text transition-colors flex items-center justify-between"
+                    className="p-3 rounded-sm bg-polar-page border border-polar-ink/20 hover:border-polar-accent/40 text-xs font-mono text-polar-ink hover:text-polar-accent-text transition-colors flex items-center justify-between"
                   >
                     <span>Polar Bear Pitching</span>
                     <svg className="w-3.5 h-3.5 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -361,7 +361,7 @@ export default function AboutPage() {
         </section>
 
         {/* Bottom Legal / Protocol Navigation */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-polar-ink/10 text-xs font-mono">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-polar-ink/20 text-xs font-mono">
           <span className="text-polar-subtle uppercase tracking-wider">
             Polar-Spot // Managed by BusinessOulu
           </span>

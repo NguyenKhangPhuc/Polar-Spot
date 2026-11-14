@@ -221,7 +221,7 @@ export function EventsClient({ events }: EventsClientProps) {
           className="lg:col-span-9 flex flex-col"
         >
           {/* Header Metadata and Sorting Controls */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-polar-ink/10">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-polar-ink/20">
             <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-wider">
               Results: {processedEvents.length} Entries Found
             </span>

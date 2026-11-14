@@ -147,7 +147,7 @@ export default function TermsAndConditionsPage() {
         </div>
 
         {/* Page Header Banner */}
-        <div className="border-b border-polar-ink/10 pb-10">
+        <div className="border-b border-polar-ink/20 pb-10">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent shrink-0" />
             <div className="flex flex-col gap-2">
@@ -169,7 +169,7 @@ export default function TermsAndConditionsPage() {
           {termsSections.map((section) => (
             <section
               key={section.index}
-              className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 shadow-xl space-y-4 hover:border-polar-ink/15 transition-colors"
+              className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 shadow-xl space-y-4 hover:border-polar-ink/25 transition-colors"
             >
               <div className="flex items-center gap-3">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-polar-accent-text tabular-nums">
@@ -179,7 +179,7 @@ export default function TermsAndConditionsPage() {
                   {section.title}
                 </h2>
               </div>
-              <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/10 pt-4">
+              <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/20 pt-4">
                 {section.content}
               </div>
             </section>
@@ -195,13 +195,13 @@ export default function TermsAndConditionsPage() {
                 Contact &amp; Inquiries
               </h2>
             </div>
-            <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/10 pt-4 space-y-3">
+            <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/20 pt-4 space-y-3">
               <p>
                 If you have questions regarding these Terms and Conditions or the platform policies, please contact the managing team:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 font-mono text-xs">
-                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
-                  <span className="text-[9px] text-polar-subtle uppercase tracking-wider block">
+                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
+                  <span className="text-[10px] text-polar-subtle uppercase tracking-wider block">
                     Managing Organizer
                   </span>
                   <p className="font-bold text-polar-ink">BusinessOulu</p>
@@ -215,8 +215,8 @@ export default function TermsAndConditionsPage() {
                   </a>
                 </div>
 
-                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
-                  <span className="text-[9px] text-polar-subtle uppercase tracking-wider block">
+                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
+                  <span className="text-[10px] text-polar-subtle uppercase tracking-wider block">
                     Platform Developer
                   </span>
                   <p className="font-bold text-polar-ink">Phuc Nguyen</p>
@@ -235,7 +235,7 @@ export default function TermsAndConditionsPage() {
         </div>
 
         {/* Bottom Cross-links Navigation */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-polar-ink/10 text-xs font-mono">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-polar-ink/20 text-xs font-mono">
           <span className="text-polar-subtle uppercase tracking-wider">
             Polar-Spot // BusinessOulu Event Platform
           </span>

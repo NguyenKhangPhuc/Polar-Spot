@@ -139,7 +139,7 @@ const richtextThemeClasses = cn(
   // Base typography
   "text-polar-muted font-sans text-sm md:text-base leading-relaxed selection:bg-polar-accent/20 selection:text-polar-accent-text",
   // Headings
-  "[&_h1]:font-montserrat [&_h1]:font-bold [&_h1]:text-2xl [&_h1]:md:text-3xl [&_h1]:text-polar-ink [&_h1]:tracking-tight [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:pb-2 [&_h1]:border-b [&_h1]:border-polar-ink/15 [&_h1:first-child]:mt-0",
+  "[&_h1]:font-montserrat [&_h1]:font-bold [&_h1]:text-2xl [&_h1]:md:text-3xl [&_h1]:text-polar-ink [&_h1]:tracking-tight [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:pb-2 [&_h1]:border-b [&_h1]:border-polar-ink/25 [&_h1:first-child]:mt-0",
   "[&_h2]:font-montserrat [&_h2]:font-bold [&_h2]:text-xl [&_h2]:md:text-2xl [&_h2]:text-polar-ink [&_h2]:tracking-tight [&_h2]:mt-5 [&_h2]:mb-2.5 [&_h2:first-child]:mt-0",
   "[&_h3]:font-montserrat [&_h3]:font-semibold [&_h3]:text-lg [&_h3]:md:text-xl [&_h3]:text-polar-accent-text [&_h3]:tracking-tight [&_h3]:mt-4 [&_h3]:mb-2 [&_h3:first-child]:mt-0",
   "[&_h4]:font-montserrat [&_h4]:font-semibold [&_h4]:text-base [&_h4]:text-polar-ink [&_h4]:mt-3 [&_h4]:mb-1.5 [&_h4:first-child]:mt-0",
@@ -155,9 +155,9 @@ const richtextThemeClasses = cn(
   // Links
   "[&_a]:text-polar-accent-text [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-polar-accent/50 hover:[&_a]:decoration-polar-accent hover:[&_a]:text-[var(--polar-accent-hover)] [&_a]:transition-colors",
   // Inline Code
-  "[&:not(pre)_code]:font-mono [&:not(pre)_code]:text-xs [&:not(pre)_code]:text-polar-accent-text [&:not(pre)_code]:bg-polar-sunken [&:not(pre)_code]:border [&:not(pre)_code]:border-polar-ink/15 [&:not(pre)_code]:px-1.5 [&:not(pre)_code]:py-0.5 [&:not(pre)_code]:rounded-sm",
+  "[&:not(pre)_code]:font-mono [&:not(pre)_code]:text-xs [&:not(pre)_code]:text-polar-accent-text [&:not(pre)_code]:bg-polar-sunken [&:not(pre)_code]:border [&:not(pre)_code]:border-polar-ink/25 [&:not(pre)_code]:px-1.5 [&:not(pre)_code]:py-0.5 [&:not(pre)_code]:rounded-sm",
   // Code Blocks
-  "[&_pre]:bg-polar-sunken [&_pre]:border [&_pre]:border-polar-ink/15 [&_pre]:p-4 [&_pre]:rounded-sm [&_pre]:overflow-x-auto [&_pre]:my-4 [&_pre]:text-xs [&_pre]:font-mono [&_pre]:text-polar-accent-text",
+  "[&_pre]:bg-polar-sunken [&_pre]:border [&_pre]:border-polar-ink/25 [&_pre]:p-4 [&_pre]:rounded-sm [&_pre]:overflow-x-auto [&_pre]:my-4 [&_pre]:text-xs [&_pre]:font-mono [&_pre]:text-polar-accent-text",
   "[&_pre_code]:bg-transparent [&_pre_code]:border-0 [&_pre_code]:p-0 [&_pre_code]:text-polar-accent-text",
   // Blockquotes
   "[&_blockquote]:border-l-2 [&_blockquote]:border-polar-accent [&_blockquote]:bg-polar-accent/5 [&_blockquote]:text-polar-muted [&_blockquote]:italic [&_blockquote]:pl-4 [&_blockquote]:pr-3 [&_blockquote]:py-2.5 [&_blockquote]:my-3.5 [&_blockquote]:rounded-r-sm",
@@ -168,11 +168,11 @@ const richtextThemeClasses = cn(
   "[&_[style*='text-align:_center']_ol]:list-inside [&_[style*='text-align:_center']_ul]:list-inside [&_[style*='text-align:_right']_ol]:list-inside [&_[style*='text-align:_right']_ul]:list-inside",
   "[&_li]:text-sm [&_li]:leading-relaxed",
   // Dividers
-  "[&_hr]:border-0 [&_hr]:border-t [&_hr]:border-polar-ink/15 [&_hr]:my-6",
+  "[&_hr]:border-0 [&_hr]:border-t [&_hr]:border-polar-ink/25 [&_hr]:my-6",
   // Tables
-  "[&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_table]:border [&_table]:border-polar-ink/15 [&_table]:text-sm",
-  "[&_th]:bg-polar-sunken [&_th]:border [&_th]:border-polar-ink/15 [&_th]:px-3.5 [&_th]:py-2 [&_th]:text-left [&_th]:text-xs [&_th]:font-mono [&_th]:uppercase [&_th]:tracking-wider [&_th]:text-polar-accent-text",
-  "[&_td]:border [&_td]:border-polar-ink/10 [&_td]:px-3.5 [&_td]:py-2 [&_td]:text-polar-muted"
+  "[&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_table]:border [&_table]:border-polar-ink/25 [&_table]:text-sm",
+  "[&_th]:bg-polar-sunken [&_th]:border [&_th]:border-polar-ink/25 [&_th]:px-3.5 [&_th]:py-2 [&_th]:text-left [&_th]:text-xs [&_th]:font-mono [&_th]:uppercase [&_th]:tracking-wider [&_th]:text-polar-accent-text",
+  "[&_td]:border [&_td]:border-polar-ink/20 [&_td]:px-3.5 [&_td]:py-2 [&_td]:text-polar-muted"
 );
 
 export function RichTextEditor({
@@ -208,8 +208,8 @@ export function RichTextEditor({
       className={cn(
         "flex flex-col overflow-hidden transition-all duration-200",
         readOnly
-          ? "bg-polar-page border border-polar-ink/10 rounded-sm p-4 md:p-6 text-polar-ink"
-          : "border border-polar-ink/15 rounded-sm bg-polar-page text-polar-ink focus-within:border-polar-accent/50 cursor-text",
+          ? "bg-polar-page border border-polar-ink/20 rounded-sm p-4 md:p-6 text-polar-ink"
+          : "border border-polar-ink/25 rounded-sm bg-polar-page text-polar-ink focus-within:border-polar-accent/50 cursor-text",
         className
       )}
     >

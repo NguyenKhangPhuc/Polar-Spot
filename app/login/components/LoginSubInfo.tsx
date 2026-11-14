@@ -17,7 +17,7 @@ const LoginSubInfoSection = ({ register, errors }: LoginSubInfoSectionProps) => 
         <label className="flex items-center gap-2 text-polar-subtle cursor-pointer select-none">
           <input
             type="checkbox"
-            className="h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/15 rounded-sm"
+            className="h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/25 rounded-sm"
           />
           <span>Remember me</span>
         </label>
@@ -35,7 +35,7 @@ const LoginSubInfoSection = ({ register, errors }: LoginSubInfoSectionProps) => 
           <input
             type="checkbox"
             id="isTermAccepted"
-            className="mt-0.5 h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/15 rounded-sm shrink-0"
+            className="mt-0.5 h-3.5 w-3.5 cursor-pointer accent-polar-accent bg-polar-page border border-polar-ink/25 rounded-sm shrink-0"
             {...register("isTermAccepted", {
               required: "You must accept the Terms and Privacy Policy to continue",
             })}
@@ -65,7 +65,7 @@ const LoginSubInfoSection = ({ register, errors }: LoginSubInfoSectionProps) => 
         </div>
 
         {errors.isTermAccepted && (
-          <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+          <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
             {errors.isTermAccepted.message}
           </p>
         )}

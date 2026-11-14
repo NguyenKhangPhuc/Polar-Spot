@@ -48,7 +48,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right Half: Image Holder */}
-        <div className="relative w-full max-w-xl aspect-[4/3] min-h-[320px] rounded-sm overflow-hidden bg-polar-surface border border-polar-line/50 flex items-center justify-center p-6 shadow-2xl group mx-auto lg:ml-auto">
+        <div className="relative w-full max-w-xl aspect-[4/3] min-h-[320px] rounded-sm overflow-hidden bg-polar-surface border border-polar-line flex items-center justify-center p-6 shadow-2xl group mx-auto lg:ml-auto">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(242,126,138,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(242,126,138,0.03)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
           <Image
             src="/whitebg_polarbear-logo.png"

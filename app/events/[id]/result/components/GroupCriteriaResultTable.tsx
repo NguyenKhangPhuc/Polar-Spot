@@ -43,10 +43,10 @@ export function GroupCriteriaResultTable({
       </div>
 
       {/* Scrollable Table Container */}
-      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+      <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
         <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[750px]">
           <thead>
-            <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
+            <tr className="border-b border-polar-ink/20 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
               <th className="p-4 font-bold text-center w-14">NO</th>
               <th className="p-4 font-bold min-w-[180px]">GROUP NAME</th>
               {uniqueCriteriaList.map((crit) => (
@@ -58,7 +58,7 @@ export function GroupCriteriaResultTable({
                     <span className="block font-bold text-polar-subtle text-[8.5px] uppercase tracking-wider text-center" title={crit.name}>
                       {crit.name.toUpperCase()}
                     </span>
-                    <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
+                    <span className="block text-[7.5px] font-medium text-polar-subtle mt-0.5 text-center uppercase tracking-widest">
                       AVG SCORE
                     </span>
                   </div>
@@ -69,7 +69,7 @@ export function GroupCriteriaResultTable({
                   <span className="block font-bold text-polar-subtle text-[8.5px] uppercase tracking-wider text-center">
                     GRADERS
                   </span>
-                  <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
+                  <span className="block text-[7.5px] font-medium text-polar-subtle mt-0.5 text-center uppercase tracking-widest">
                     COUNT
                   </span>
                 </div>
@@ -79,7 +79,7 @@ export function GroupCriteriaResultTable({
                   <span className="block font-bold text-polar-accent-text text-[8.5px] uppercase tracking-wider text-center">
                     YOUR SCORE
                   </span>
-                  <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
+                  <span className="block text-[7.5px] font-medium text-polar-subtle mt-0.5 text-center uppercase tracking-widest">
                     YOUR AVERAGE
                   </span>
                 </div>
@@ -138,7 +138,7 @@ export function GroupCriteriaResultTable({
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.2, delay: index * 0.02 }}
                       onClick={() => router.push(`/groups/${score.group_id}/grading`)}
-                      className="border-b border-polar-ink/10 last:border-0 hover:bg-polar-ink/[0.04] transition-colors cursor-pointer group select-none"
+                      className="border-b border-polar-ink/20 last:border-0 hover:bg-polar-ink/[0.04] transition-colors cursor-pointer group select-none"
                     >
                       {/* Index / NO */}
                       <td className="p-4 text-center font-bold text-polar-subtle">
@@ -174,13 +174,13 @@ export function GroupCriteriaResultTable({
                               </span>
 
                               {/* Logged-in User Evaluation Grade Badge */}
-                              <span className="text-[8px] font-mono tracking-wider uppercase">
+                              <span className="text-[9px] font-mono tracking-wider uppercase">
                                 {userGrade !== undefined && userGrade !== null ? (
-                                  <span className="inline-block px-1.5 py-0.5 rounded-sm bg-polar-page text-polar-accent-text border border-polar-ink/10 font-bold">
+                                  <span className="inline-block px-1.5 py-0.5 rounded-sm bg-polar-page text-polar-accent-text border border-polar-ink/20 font-bold">
                                     YOURS: {formatScore(userGrade, 2)}
                                   </span>
                                 ) : (
-                                  <span className="text-polar-subtle/50 font-medium text-[8px]">
+                                  <span className="text-polar-subtle font-medium text-[9px]">
                                     NOT GRADED
                                   </span>
                                 )}
@@ -205,11 +205,11 @@ export function GroupCriteriaResultTable({
                       {/* Logged-in User Final Score */}
                       <td className="p-4 text-center whitespace-nowrap font-bold">
                         {userFinalScore !== null ? (
-                          <span className="inline-block px-2.5 py-1 rounded-sm bg-polar-page border border-polar-accent/30 text-polar-accent-text font-bold text-[9px] shadow-sm">
+                          <span className="inline-block px-2.5 py-1 rounded-sm bg-polar-page border border-polar-accent/30 text-polar-accent-text font-bold text-[10px] shadow-sm">
                             {formatScore(userFinalScore, 2)}
                           </span>
                         ) : (
-                          <span className="text-polar-subtle/50 font-medium text-[8px] uppercase tracking-wider">
+                          <span className="text-polar-subtle font-medium text-[9px] uppercase tracking-wider">
                             NOT GRADED
                           </span>
                         )}
@@ -217,7 +217,7 @@ export function GroupCriteriaResultTable({
 
                       {/* Overall Average Final Score */}
                       <td className="p-4 text-center w-36 whitespace-nowrap font-bold">
-                        <span className="inline-block px-3 py-1 rounded-sm bg-polar-page border border-polar-ink/10 text-polar-accent-text font-bold text-[9px] shadow-sm">
+                        <span className="inline-block px-3 py-1 rounded-sm bg-polar-page border border-polar-ink/20 text-polar-accent-text font-bold text-[10px] shadow-sm">
                           {formatScore(score.final_avg_score, 2)}
                         </span>
                       </td>

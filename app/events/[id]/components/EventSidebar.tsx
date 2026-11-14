@@ -49,8 +49,8 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
       className="lg:col-span-5 flex flex-col gap-6 sticky top-8"
     >
       {/* Detail Specification Panel */}
-      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-hidden shadow-xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-polar-ink/10">
+      <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-hidden shadow-xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-polar-ink/20">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-polar-ink">
             Detail Specification
           </span>
@@ -77,9 +77,9 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
 
         <div className="p-6 flex flex-col gap-5">
           {/* Status & Capacity Row */}
-          <div className="grid grid-cols-2 gap-4 pb-4 border-b border-polar-ink/10">
+          <div className="grid grid-cols-2 gap-4 pb-4 border-b border-polar-ink/20">
             <div>
-              <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
+              <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                 Status
               </span>
               <span
@@ -91,7 +91,7 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
               </span>
             </div>
             <div>
-              <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
+              <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                 Max Capacity
               </span>
               <span className="text-[11px] font-mono font-bold text-polar-accent-text">
@@ -104,18 +104,18 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
 
           {/* Execution Timeline */}
           <div>
-            <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-3">
+            <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-wider block mb-3">
               Execution Timeline
             </span>
             <div className="flex flex-col gap-2">
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-polar-subtle">START:</span>
+                <span className="text-[10px] font-mono text-polar-subtle">START:</span>
                 <span className="text-[10px] font-mono text-polar-muted">
                   {fmtDate(event.start_date)}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-polar-subtle">END:</span>
+                <span className="text-[10px] font-mono text-polar-subtle">END:</span>
                 <span className="text-[10px] font-mono text-polar-muted">
                   {fmtDate(event.end_date)}
                 </span>
@@ -124,19 +124,19 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
           </div>
 
           {/* Organized Date and Time */}
-          <div className="pt-4 border-t border-polar-ink/10">
-            <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-3">
+          <div className="pt-4 border-t border-polar-ink/20">
+            <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-wider block mb-3">
               Organized Datetime
             </span>
             <div className="flex flex-col gap-2">
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-polar-subtle">DATE:</span>
+                <span className="text-[10px] font-mono text-polar-subtle">DATE:</span>
                 <span className="text-[10px] font-mono text-polar-muted">
                   {fmtDate(event.organized_date)}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-polar-subtle">TIME:</span>
+                <span className="text-[10px] font-mono text-polar-subtle">TIME:</span>
                 <span className="text-[10px] font-mono text-polar-muted">
                   {fmtTime(event.organized_date)}
                 </span>
@@ -176,7 +176,7 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
             <>
               <Link
                 href={`/events/${event.id}/admin/scores`}
-                className="w-full py-3 bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/15 hover:border-polar-accent/30 text-polar-muted hover:text-polar-accent-text font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
+                className="w-full py-3 bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/25 hover:border-polar-accent/30 text-polar-muted hover:text-polar-accent-text font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
               >
                 <svg
                   className="w-3.5 h-3.5 text-polar-accent-text"
@@ -196,7 +196,7 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
 
               <Link
                 href={`/events/${event.id}/edit`}
-                className="w-full py-3 bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/15 hover:border-polar-accent/30 text-polar-muted hover:text-polar-accent-text font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
+                className="w-full py-3 bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/25 hover:border-polar-accent/30 text-polar-muted hover:text-polar-accent-text font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
               >
                 <svg
                   className="w-3.5 h-3.5 text-polar-accent-text"

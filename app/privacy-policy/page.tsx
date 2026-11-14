@@ -23,7 +23,7 @@ const policySections: PolicySection[] = [
         <p>
           BusinessOulu (City of Oulu Public Enterprise) acts as the Data Controller for personal data processed within the Polar-Spot platform.
         </p>
-        <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 font-mono text-xs text-polar-muted space-y-0.5">
+        <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 font-mono text-xs text-polar-muted space-y-0.5">
           <p className="text-polar-ink font-bold">BusinessOulu / BusinessAsema</p>
           <p>Visiting Address: Uusikatu 52, FI-90100 Oulu, Finland</p>
           <p>Postal Address: P.O. Box 22, FI-90015 Oulun kaupunki</p>
@@ -181,19 +181,19 @@ const policySections: PolicySection[] = [
           As a data subject under GDPR, you are entitled to exercise the following statutory rights:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
+          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
             <span className="text-xs font-bold text-polar-ink block">Right of Access</span>
             <p className="text-xs text-polar-muted">Request a copy of personal data maintained about your profile.</p>
           </div>
-          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
+          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
             <span className="text-xs font-bold text-polar-ink block">Right to Rectification</span>
             <p className="text-xs text-polar-muted">Request correction of inaccurate or incomplete profile records.</p>
           </div>
-          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
+          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
             <span className="text-xs font-bold text-polar-ink block">Right to Erasure</span>
             <p className="text-xs text-polar-muted">Request deletion of your account and personal identifiers (&quot;Right to be Forgotten&quot;).</p>
           </div>
-          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
+          <div className="p-3.5 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
             <span className="text-xs font-bold text-polar-ink block">Right to Restriction</span>
             <p className="text-xs text-polar-muted">Object to or request restriction of specific processing actions.</p>
           </div>
@@ -213,7 +213,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Page Header Banner */}
-        <div className="border-b border-polar-ink/10 pb-10">
+        <div className="border-b border-polar-ink/20 pb-10">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent shrink-0" />
             <div className="flex flex-col gap-2">
@@ -235,7 +235,7 @@ export default function PrivacyPolicyPage() {
           {policySections.map((section) => (
             <section
               key={section.index}
-              className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 shadow-xl space-y-4 hover:border-polar-ink/15 transition-colors"
+              className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 shadow-xl space-y-4 hover:border-polar-ink/25 transition-colors"
             >
               <div className="flex items-center gap-3">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-polar-accent-text tabular-nums">
@@ -245,7 +245,7 @@ export default function PrivacyPolicyPage() {
                   {section.title}
                 </h2>
               </div>
-              <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/10 pt-4">
+              <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/20 pt-4">
                 {section.content}
               </div>
             </section>
@@ -261,13 +261,13 @@ export default function PrivacyPolicyPage() {
                 Privacy Inquiries &amp; GDPR Rights
               </h2>
             </div>
-            <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/10 pt-4 space-y-3">
+            <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/20 pt-4 space-y-3">
               <p>
                 To exercise your rights under GDPR or if you have questions regarding data privacy on Polar-Spot, please contact the controller:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 font-mono text-xs">
-                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
-                  <span className="text-[9px] text-polar-subtle uppercase tracking-wider block">
+                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
+                  <span className="text-[10px] text-polar-subtle uppercase tracking-wider block">
                     Data Controller
                   </span>
                   <p className="font-bold text-polar-ink">BusinessOulu</p>
@@ -281,8 +281,8 @@ export default function PrivacyPolicyPage() {
                   </a>
                 </div>
 
-                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
-                  <span className="text-[9px] text-polar-subtle uppercase tracking-wider block">
+                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
+                  <span className="text-[10px] text-polar-subtle uppercase tracking-wider block">
                     Technical Support
                   </span>
                   <p className="font-bold text-polar-ink">Phuc Nguyen</p>
@@ -301,7 +301,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Bottom Cross-links Navigation */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-polar-ink/10 text-xs font-mono">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-polar-ink/20 text-xs font-mono">
           <span className="text-polar-subtle uppercase tracking-wider">
             Polar-Spot // GDPR Compliance
           </span>

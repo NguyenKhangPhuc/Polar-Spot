@@ -48,7 +48,7 @@ export default async function EditEventPage({ params }: EditEventPageProps) {
           <div className="pt-2 flex justify-center">
             <Link
               href="/events-management"
-              className="inline-block px-5 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover border border-polar-ink/15 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors cursor-pointer"
+              className="inline-block px-5 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover border border-polar-ink/25 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors cursor-pointer"
             >
               RETURN TO EVENTS MANAGEMENT
             </Link>

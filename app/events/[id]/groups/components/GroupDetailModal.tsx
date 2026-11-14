@@ -48,13 +48,13 @@ export function GroupDetailModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative my-auto w-full max-w-4xl bg-polar-surface border border-polar-ink/15 rounded-sm p-6 sm:p-8 space-y-6 shadow-2xl text-polar-ink font-mono text-xs z-10 max-h-[90vh] overflow-y-auto"
+            className="relative my-auto w-full max-w-4xl bg-polar-surface border border-polar-ink/25 rounded-sm p-6 sm:p-8 space-y-6 shadow-2xl text-polar-ink font-mono text-xs z-10 max-h-[90vh] overflow-y-auto"
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-polar-ink/15 pb-5 gap-4">
+            <div className="flex items-start justify-between border-b border-polar-ink/25 pb-5 gap-4">
               <div className="space-y-2.5 min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-mono font-bold text-polar-accent-text uppercase tracking-widest flex items-center gap-1.5">
+                  <span className="text-[10px] font-mono font-bold text-polar-accent-text uppercase tracking-widest flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-polar-accent" />
                     REGISTERED STARTUP TEAM
                   </span>
@@ -90,7 +90,7 @@ export function GroupDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="text-polar-subtle hover:text-polar-ink p-1.5 rounded-none bg-polar-page border border-polar-ink/15 hover:border-polar-ink/20 cursor-pointer transition-colors shrink-0"
+                className="text-polar-subtle hover:text-polar-ink p-1.5 rounded-none bg-polar-page border border-polar-ink/25 hover:border-polar-ink/20 cursor-pointer transition-colors shrink-0"
                 aria-label="Close modal"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -102,7 +102,7 @@ export function GroupDetailModal({
             {/* YouTube Video Section */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
+                <span className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
                   <span className="w-1 h-3 bg-polar-accent" />
                   PITCH VIDEO PRESENTATION
                 </span>
@@ -111,7 +111,7 @@ export function GroupDetailModal({
                     href={group.youtube_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[9px] text-polar-accent-text hover:underline uppercase tracking-wider flex items-center gap-1 cursor-pointer font-bold"
+                    className="text-[10px] text-polar-accent-text hover:underline uppercase tracking-wider flex items-center gap-1 cursor-pointer font-bold"
                   >
                     <span>OPEN ON YOUTUBE</span>
                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -127,14 +127,14 @@ export function GroupDetailModal({
             </div>
 
             {/* Team Members Roster */}
-            <div className="space-y-3 pt-2 border-t border-polar-ink/15">
-              <span className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
+            <div className="space-y-3 pt-2 border-t border-polar-ink/25">
+              <span className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
                 <span className="w-1 h-3 bg-polar-accent" />
                 TEAM MEMBERS ROSTER ({members.length})
               </span>
 
               {members.length === 0 ? (
-                <div className="bg-polar-page border border-polar-ink/10 rounded-sm p-4 text-center text-polar-subtle text-xs font-mono italic">
+                <div className="bg-polar-page border border-polar-ink/20 rounded-sm p-4 text-center text-polar-subtle text-xs font-mono italic">
                   No member profiles registered in this group yet.
                 </div>
               ) : (
@@ -146,7 +146,7 @@ export function GroupDetailModal({
                     return (
                       <div
                         key={member.id}
-                        className="bg-polar-page border border-polar-ink/10 rounded-sm p-3.5 flex items-center gap-3 shadow-sm hover:border-polar-accent/30 transition-colors"
+                        className="bg-polar-page border border-polar-ink/20 rounded-sm p-3.5 flex items-center gap-3 shadow-sm hover:border-polar-accent/30 transition-colors"
                       >
                         <div className="w-8 h-8 rounded-sm bg-polar-sunken border border-polar-accent/40 text-polar-accent-text font-bold text-xs flex items-center justify-center shrink-0 font-mono">
                           {displayName.charAt(0).toUpperCase()}
@@ -167,7 +167,7 @@ export function GroupDetailModal({
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="pt-4 border-t border-polar-ink/15 flex items-center justify-between flex-wrap gap-3">
+            <div className="pt-4 border-t border-polar-ink/25 flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2 flex-wrap">
                 {/* Grade Group Link (Admin/Judge) */}
                 {canGrade && (
@@ -204,7 +204,7 @@ export function GroupDetailModal({
                       onClose();
                       onOpenGiveFeedback(group);
                     }}
-                    className="px-4 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5"
                   >
                     <svg className="w-3.5 h-3.5 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
@@ -217,7 +217,7 @@ export function GroupDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-sm text-xs font-bold text-polar-subtle hover:text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 uppercase transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-sm text-xs font-bold text-polar-subtle hover:text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 uppercase transition-colors cursor-pointer"
               >
                 CLOSE
               </button>

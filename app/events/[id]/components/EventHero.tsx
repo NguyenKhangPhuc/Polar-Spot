@@ -31,7 +31,7 @@ export default function EventHero({ event, posterUrl }: EventHeroProps) {
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="relative w-full min-h-[340px] md:min-h-[400px] overflow-hidden rounded-sm border border-polar-ink/10 mb-10 flex flex-col justify-end bg-polar-sunken shadow-xl group"
+      className="relative w-full min-h-[340px] md:min-h-[400px] overflow-hidden rounded-sm border border-polar-ink/20 mb-10 flex flex-col justify-end bg-polar-sunken shadow-xl group"
     >
       {/* Background Poster Cover & Centered Image */}
       {posterUrl ? (
@@ -69,10 +69,10 @@ export default function EventHero({ event, posterUrl }: EventHeroProps) {
         {/* Status & Meta Badges */}
         <div className="flex flex-wrap items-center gap-2.5">
           <div
-            className={`inline-flex items-center gap-2 font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-bold rounded-sm border backdrop-blur-md ${
+            className={`inline-flex items-center gap-2 font-mono text-[10px] px-2.5 py-1 tracking-widest uppercase font-bold rounded-sm border backdrop-blur-md ${
               isOngoing
                 ? "bg-polar-accent/10 border-polar-accent/30 text-polar-accent-text"
-                : "bg-polar-ink/10 border-polar-ink/15 text-polar-subtle"
+                : "bg-polar-ink/10 border-polar-ink/25 text-polar-subtle"
             }`}
           >
             <span
@@ -84,13 +84,13 @@ export default function EventHero({ event, posterUrl }: EventHeroProps) {
           </div>
 
           {event.member_per_groups && (
-            <span className="font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-bold rounded-sm border bg-polar-page/80 border-polar-ink/15 text-polar-accent-text backdrop-blur-md">
+            <span className="font-mono text-[10px] px-2.5 py-1 tracking-widest uppercase font-bold rounded-sm border bg-polar-page/80 border-polar-ink/25 text-polar-accent-text backdrop-blur-md">
               MAX {event.member_per_groups} MEMBERS / GROUP
             </span>
           )}
 
           {event.location && (
-            <span className="font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-semibold rounded-sm border bg-polar-page/80 border-polar-ink/15 text-polar-muted backdrop-blur-md truncate max-w-[220px]">
+            <span className="font-mono text-[10px] px-2.5 py-1 tracking-widest uppercase font-semibold rounded-sm border bg-polar-page/80 border-polar-ink/25 text-polar-muted backdrop-blur-md truncate max-w-[220px]">
               {event.location}
             </span>
           )}

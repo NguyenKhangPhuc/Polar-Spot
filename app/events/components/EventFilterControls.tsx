@@ -38,9 +38,9 @@ export function EventFilterControls({
       transition={{ duration: 0.6, delay: 0.1 }}
       className="w-full flex flex-col gap-6"
     >
-      <div className="bg-polar-surface border border-polar-ink/10 p-6 rounded-sm flex flex-col gap-6 shadow-xl">
+      <div className="bg-polar-surface border border-polar-ink/20 p-6 rounded-sm flex flex-col gap-6 shadow-xl">
         {/* Header */}
-        <div className="flex justify-between items-center pb-4 border-b border-polar-ink/10">
+        <div className="flex justify-between items-center pb-4 border-b border-polar-ink/20">
           <span className="text-xs font-bold uppercase tracking-widest text-polar-ink">
             Filters
           </span>
@@ -64,7 +64,7 @@ export function EventFilterControls({
           <label className="text-[10px] font-mono uppercase tracking-widest text-polar-subtle mb-2 block">
             Search
           </label>
-          <div className="relative flex items-center bg-polar-page border border-polar-ink/15 rounded-sm focus-within:border-polar-accent transition-colors">
+          <div className="relative flex items-center bg-polar-page border border-polar-ink/25 rounded-sm focus-within:border-polar-accent transition-colors">
             <span className="pl-3 text-polar-accent-text flex items-center shrink-0">
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -127,7 +127,7 @@ export function EventFilterControls({
           <select
             value={selectedSchedule}
             onChange={(e) => onScheduleChange(e.target.value)}
-            className="w-full bg-polar-page border border-polar-ink/15 rounded-sm text-polar-ink py-2 px-3 text-xs font-mono focus:border-polar-accent focus:ring-0 cursor-pointer"
+            className="w-full bg-polar-page border border-polar-ink/25 rounded-sm text-polar-ink py-2 px-3 text-xs font-mono focus:border-polar-accent focus:ring-0 cursor-pointer"
           >
             <option value="all" className="bg-polar-surface">All Dates</option>
             <option value="week" className="bg-polar-surface">This Week</option>

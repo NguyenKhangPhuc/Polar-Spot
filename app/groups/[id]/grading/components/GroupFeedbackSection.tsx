@@ -80,14 +80,14 @@ export default function GroupFeedbackSection({
   };
 
   return (
-    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-6 relative overflow-hidden select-none shadow-2xl">
+    <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 flex flex-col gap-6 relative overflow-hidden select-none shadow-2xl">
       {/* Top Cyan Line */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent" />
 
       {/* Section Header */}
-      <div className="flex items-center justify-between border-b border-polar-ink/10 pb-3">
+      <div className="flex items-center justify-between border-b border-polar-ink/20 pb-3">
         <div className="flex flex-col gap-0.5">
-          <span className="text-[9px] font-mono font-bold text-polar-accent-text uppercase tracking-widest">
+          <span className="text-[10px] font-mono font-bold text-polar-accent-text uppercase tracking-widest">
             QUALITATIVE EVALUATION
           </span>
           <h2 className="text-xs font-mono font-bold text-polar-ink uppercase tracking-wider">
@@ -96,10 +96,10 @@ export default function GroupFeedbackSection({
         </div>
 
         <span
-          className={`px-2 py-0.5 border rounded-sm font-mono text-[8px] font-bold uppercase tracking-widest ${
+          className={`px-2 py-0.5 border rounded-sm font-mono text-[9px] font-bold uppercase tracking-widest ${
             currentFeedback
               ? "border-polar-accent/30 bg-polar-accent/10 text-polar-accent-text"
-              : "border-polar-ink/15 bg-polar-page text-polar-subtle"
+              : "border-polar-ink/25 bg-polar-page text-polar-subtle"
           }`}
         >
           {currentFeedback ? "FEEDBACK SAVED" : "NO FEEDBACK YET"}
@@ -128,7 +128,7 @@ export default function GroupFeedbackSection({
           </label>
           <div className="relative flex items-center w-full">
             <select
-              className="w-full bg-polar-page text-polar-ink border border-polar-ink/15 rounded-sm text-xs p-3 pr-8 outline-none focus:border-polar-accent/50 font-mono cursor-pointer appearance-none transition-colors"
+              className="w-full bg-polar-page text-polar-ink border border-polar-ink/25 rounded-sm text-xs p-3 pr-8 outline-none focus:border-polar-accent/50 font-mono cursor-pointer appearance-none transition-colors"
               {...register("display_name", {
                 required: "Display name is required",
               })}
@@ -161,7 +161,7 @@ export default function GroupFeedbackSection({
           <textarea
             rows={5}
             placeholder={`Enter constructive feedback, critique, or advice for ${groupName}...`}
-            className="w-full bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/15 rounded-sm text-xs p-3.5 outline-none focus:border-polar-accent/50 font-sans resize-none transition-colors"
+            className="w-full bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/25 rounded-sm text-xs p-3.5 outline-none focus:border-polar-accent/50 font-sans resize-none transition-colors"
             {...register("description", {
               required: "Feedback description is required",
             })}
@@ -174,7 +174,7 @@ export default function GroupFeedbackSection({
         </div>
 
         {/* Submit Button Row */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-polar-ink/10">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-polar-ink/20">
           <span className="text-[10px] font-mono text-polar-subtle">
             Feedback will be saved directly for {groupName}.
           </span>

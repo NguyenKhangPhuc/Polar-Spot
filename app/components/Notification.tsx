@@ -62,7 +62,7 @@ export function Notification() {
 
             {/* Notification Text Content */}
             <div className="flex flex-col gap-0.5 flex-1 min-w-0 pr-2">
-              <span className="font-mono text-[8px] font-bold text-polar-subtle uppercase tracking-widest leading-none">
+              <span className="font-mono text-[9px] font-bold text-polar-subtle uppercase tracking-widest leading-none">
                 SYSTEM NOTIFICATION
               </span>
               <p className="font-mono text-xs text-polar-ink leading-relaxed break-words select-text font-medium">
@@ -75,7 +75,7 @@ export function Notification() {
               type="button"
               onClick={handleDismiss}
               title="Dismiss Notification"
-              className="flex shrink-0 items-center justify-center w-6 h-6 rounded-sm border border-polar-ink/10 hover:border-red-500/30 bg-polar-ink/[0.04] hover:bg-red-500/10 text-polar-subtle hover:text-red-600 transition-all cursor-pointer"
+              className="flex shrink-0 items-center justify-center w-6 h-6 rounded-sm border border-polar-ink/20 hover:border-red-500/30 bg-polar-ink/[0.04] hover:bg-red-500/10 text-polar-subtle hover:text-red-600 transition-all cursor-pointer"
             >
               <svg
                 className="w-3.5 h-3.5"

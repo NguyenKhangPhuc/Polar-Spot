@@ -135,14 +135,14 @@ export default function EditEventClient({ event, criteria }: EditEventClientProp
           className="mb-0"
         />
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/10 pb-8 mb-2 select-none">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/20 pb-8 mb-2 select-none">
           <div className="flex gap-4 items-stretch">
             <div className="w-[3px] bg-polar-accent" />
             <div className="flex flex-col gap-1.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-mono">
                 Edit Event Specification
               </h1>
-              <div className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
+              <div className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest flex flex-wrap gap-x-4 gap-y-1 select-text">
                 <span>EVENT: {eventTitle.toUpperCase()}</span>
                 <span>|</span>
                 <span>EVENT ID: {event.id.slice(0, 8)}...</span>
@@ -155,7 +155,7 @@ export default function EditEventClient({ event, criteria }: EditEventClientProp
           <div className="flex items-center gap-3">
             <Link
               href={`/events/${event.id}`}
-              className="self-start md:self-auto px-4 py-2 rounded-sm bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/15 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors shadow-sm"
+              className="self-start md:self-auto px-4 py-2 rounded-sm bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/25 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors shadow-sm"
             >
               VIEW EVENT DETAILS
             </Link>
@@ -172,11 +172,11 @@ export default function EditEventClient({ event, criteria }: EditEventClientProp
             <span>EVENT POSTER IMAGE</span>
           </div>
 
-          <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-4 sm:p-5 flex flex-col items-center justify-center shadow-xl relative overflow-hidden">
+          <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-4 sm:p-5 flex flex-col items-center justify-center shadow-xl relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent/50" />
 
             {/* Square Crop Box Container */}
-            <div className="relative w-full aspect-square border-2 border-dashed border-polar-ink/15 hover:border-polar-accent/50 transition-colors bg-polar-page flex items-center justify-center cursor-pointer rounded-sm overflow-hidden group">
+            <div className="relative w-full aspect-square border-2 border-dashed border-polar-ink/25 hover:border-polar-accent/50 transition-colors bg-polar-page flex items-center justify-center cursor-pointer rounded-sm overflow-hidden group">
               {previewUrl ? (
                 <>
                   <Image
@@ -262,7 +262,7 @@ export default function EditEventClient({ event, criteria }: EditEventClientProp
         {/* Right Column: Dashboard Navigation and Configuration Panels */}
         <div className="lg:col-span-8 flex flex-col gap-6">
           {/* Tab Navigation Row */}
-          <div className="flex items-center gap-2 bg-polar-page p-1.5 rounded-sm border border-polar-ink/10 select-none w-full shadow-lg font-mono text-xs">
+          <div className="flex items-center gap-2 bg-polar-page p-1.5 rounded-sm border border-polar-ink/20 select-none w-full shadow-lg font-mono text-xs">
             {(["basic", "criteria"] as ConfigPage[]).map((tab) => {
               const isActive = currentPage === tab;
               return (

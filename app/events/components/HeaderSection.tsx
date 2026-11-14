@@ -25,7 +25,7 @@ export default function HeaderSection({ totalFound }: HeaderSectionProps) {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="bg-polar-surface border border-polar-ink/10 p-8 md:p-10 relative overflow-hidden rounded-sm shadow-xl"
+        className="bg-polar-surface border border-polar-ink/20 p-8 md:p-10 relative overflow-hidden rounded-sm shadow-xl"
       >
         {/* Decorative Background Tech / Snowflake Icon */}
         <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden sm:block pointer-events-none opacity-10 text-polar-accent-text">

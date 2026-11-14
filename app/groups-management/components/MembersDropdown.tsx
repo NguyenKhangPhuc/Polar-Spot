@@ -60,7 +60,7 @@ export function MembersDropdown({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-sm bg-polar-page border border-polar-ink/15 text-xs font-bold text-polar-ink hover:border-polar-accent/40 transition-colors cursor-pointer"
+        className="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-sm bg-polar-page border border-polar-ink/25 text-xs font-bold text-polar-ink hover:border-polar-accent/40 transition-colors cursor-pointer"
       >
         <span>
           {members.length} {members.length === 1 ? "MEMBER" : "MEMBERS"}
@@ -90,7 +90,7 @@ export function MembersDropdown({
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute right-0 mt-2 w-72 bg-polar-surface border border-polar-ink/15 rounded-sm shadow-2xl z-30 p-2 space-y-1.5 max-h-60 overflow-y-auto">
+          <div className="absolute right-0 mt-2 w-72 bg-polar-surface border border-polar-ink/25 rounded-sm shadow-2xl z-30 p-2 space-y-1.5 max-h-60 overflow-y-auto">
             {members.length > 0 ? (
               members.map((member) => {
                 const displayName =
@@ -100,7 +100,7 @@ export function MembersDropdown({
                 return (
                   <div
                     key={member.id}
-                    className="flex items-center justify-between gap-2 p-2 rounded-sm bg-polar-page hover:bg-polar-ink/10 border border-polar-ink/15 transition-colors"
+                    className="flex items-center justify-between gap-2 p-2 rounded-sm bg-polar-page hover:bg-polar-ink/10 border border-polar-ink/25 transition-colors"
                   >
                     <div className="flex flex-col truncate min-w-0">
                       <span className="text-xs font-bold text-polar-ink truncate">

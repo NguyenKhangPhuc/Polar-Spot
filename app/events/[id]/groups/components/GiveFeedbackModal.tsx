@@ -104,12 +104,12 @@ export function GiveFeedbackModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative bg-polar-surface border border-polar-ink/15 rounded-sm p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6 z-10 font-mono text-xs text-polar-ink"
+            className="relative bg-polar-surface border border-polar-ink/25 rounded-sm p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6 z-10 font-mono text-xs text-polar-ink"
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-polar-ink/15 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-polar-ink/25 pb-4">
               <div>
-                <span className="text-[9px] font-mono font-bold text-polar-accent-text uppercase tracking-widest block">
+                <span className="text-[10px] font-mono font-bold text-polar-accent-text uppercase tracking-widest block">
                   {initialFeedback ? "UPDATE GROUP FEEDBACK" : "SUBMIT GROUP FEEDBACK"}
                 </span>
                 <h3 className="text-xl font-black text-polar-ink tracking-tight uppercase mt-0.5 font-sans">
@@ -120,7 +120,7 @@ export function GiveFeedbackModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-sm bg-polar-page text-polar-subtle hover:text-polar-ink border border-polar-ink/15 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-sm bg-polar-page text-polar-subtle hover:text-polar-ink border border-polar-ink/25 transition-colors cursor-pointer shrink-0"
                 aria-label="Close modal"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -139,7 +139,7 @@ export function GiveFeedbackModal({
                 </label>
                 <div className="relative flex items-center w-full">
                   <select
-                    className="w-full bg-polar-page text-polar-ink border border-polar-ink/15 rounded-sm text-xs p-3 pr-8 outline-none focus:border-polar-accent/50 font-mono cursor-pointer appearance-none transition-colors"
+                    className="w-full bg-polar-page text-polar-ink border border-polar-ink/25 rounded-sm text-xs p-3 pr-8 outline-none focus:border-polar-accent/50 font-mono cursor-pointer appearance-none transition-colors"
                     {...register("display_name", {
                       required: "Display name is required",
                     })}
@@ -172,7 +172,7 @@ export function GiveFeedbackModal({
                 <textarea
                   rows={4}
                   placeholder="Enter detailed feedback or suggestions for this startup group..."
-                  className="w-full bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/15 rounded-sm text-xs p-3.5 outline-none focus:border-polar-accent/50 font-sans resize-none transition-colors"
+                  className="w-full bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/25 rounded-sm text-xs p-3.5 outline-none focus:border-polar-accent/50 font-sans resize-none transition-colors"
                   {...register("description", {
                     required: "Feedback description is required",
                   })}
@@ -185,11 +185,11 @@ export function GiveFeedbackModal({
               </div>
 
               {/* Action Buttons Row */}
-              <div className="flex items-center gap-3 pt-3 border-t border-polar-ink/15">
+              <div className="flex items-center gap-3 pt-3 border-t border-polar-ink/25">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full py-2.5 bg-polar-page hover:bg-polar-surface-hover text-polar-subtle hover:text-polar-ink font-mono font-bold text-xs uppercase tracking-wider rounded-sm border border-polar-ink/15 transition-colors cursor-pointer"
+                  className="w-full py-2.5 bg-polar-page hover:bg-polar-surface-hover text-polar-subtle hover:text-polar-ink font-mono font-bold text-xs uppercase tracking-wider rounded-sm border border-polar-ink/25 transition-colors cursor-pointer"
                 >
                   CANCEL
                 </button>

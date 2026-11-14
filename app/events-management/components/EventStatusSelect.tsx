@@ -61,10 +61,10 @@ export function EventStatusSelect({
   if (disabled) {
     return (
       <span
-        className={`inline-flex items-center px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-wider border font-mono select-none ${
+        className={`inline-flex items-center px-2.5 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-wider border font-mono select-none ${
           isOngoing
             ? "bg-polar-accent/10 text-polar-accent-text border-polar-accent/30"
-            : "bg-polar-ink/10 text-polar-subtle border-polar-ink/15"
+            : "bg-polar-ink/10 text-polar-subtle border-polar-ink/25"
         }`}
       >
         {selectedStatus.toUpperCase()}
@@ -78,10 +78,10 @@ export function EventStatusSelect({
         value={selectedStatus}
         onChange={handleChangeStatus}
         disabled={isUpdating || disabled}
-        className={`px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-wider outline-none cursor-pointer transition-colors border appearance-none pr-6 ${
+        className={`px-2.5 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-wider outline-none cursor-pointer transition-colors border appearance-none pr-6 ${
           isOngoing
             ? "bg-polar-accent/10 text-polar-accent-text border-polar-accent/30"
-            : "bg-polar-ink/10 text-polar-subtle border-polar-ink/15 hover:bg-polar-ink/15"
+            : "bg-polar-ink/10 text-polar-subtle border-polar-ink/25 hover:bg-polar-ink/15"
         } ${isUpdating ? "opacity-50 cursor-wait" : ""}`}
       >
         {Object.entries(EVENT_STATUS).map(([key, val]) => (

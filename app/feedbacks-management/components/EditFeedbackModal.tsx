@@ -109,7 +109,7 @@ export function EditFeedbackModal({
                   <h3 className={`text-lg sm:text-xl font-extrabold ${tw.text.primary} tracking-tight uppercase font-mono`}>
                     Edit Group Feedback
                   </h3>
-                  <div className={`text-[9px] font-mono ${tw.text.subMuted} uppercase tracking-wider flex items-center gap-2 mt-0.5`}>
+                  <div className={`text-[10px] font-mono ${tw.text.subMuted} uppercase tracking-wider flex items-center gap-2 mt-0.5`}>
                     <span className={tw.text.accent}>{groupName}</span>
                     <span>{"//"}</span>
                     <span>{eventTitle}</span>
@@ -189,7 +189,7 @@ export function EditFeedbackModal({
                   type="button"
                   onClick={onClose}
                   disabled={isSubmitting}
-                  className={`px-4 py-2.5 ${tw.radius.button} text-xs font-mono text-polar-subtle hover:text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 transition-colors uppercase tracking-wider font-bold cursor-pointer disabled:opacity-50`}
+                  className={`px-4 py-2.5 ${tw.radius.button} text-xs font-mono text-polar-subtle hover:text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 transition-colors uppercase tracking-wider font-bold cursor-pointer disabled:opacity-50`}
                 >
                   CANCEL
                 </button>

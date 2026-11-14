@@ -55,11 +55,11 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 shadow-2xl flex flex-col gap-5 w-full"
+      className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 sm:p-8 shadow-2xl flex flex-col gap-5 w-full"
     >
       {/* Header Title & Brand Logo */}
-      <div className="flex flex-col items-center text-center gap-3 border-b border-polar-ink/10 pb-5">
-        <div className="w-12 h-12 rounded-sm bg-polar-page border border-polar-ink/15 p-2 flex items-center justify-center shadow-lg">
+      <div className="flex flex-col items-center text-center gap-3 border-b border-polar-ink/20 pb-5">
+        <div className="w-12 h-12 rounded-sm bg-polar-page border border-polar-ink/25 p-2 flex items-center justify-center shadow-lg">
           <Image
             src="/whitebg_polarbear-logo.png"
             alt="Polar Bear Pitching Logo"
@@ -79,12 +79,12 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
 
       {/* Disabled Email Input */}
       <div className="flex flex-col">
-        <label className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
+        <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
           <span>TARGET EMAIL</span>
           <span className="text-polar-subtle font-bold font-mono">(LOCKED)</span>
         </label>
-        <div className="relative flex items-center w-full bg-polar-page/60 border border-polar-ink/10 rounded-sm text-polar-subtle">
-          <span className="pl-3.5 text-polar-subtle/50 flex items-center shrink-0">
+        <div className="relative flex items-center w-full bg-polar-page/60 border border-polar-ink/20 rounded-sm text-polar-subtle">
+          <span className="pl-3.5 text-polar-subtle flex items-center shrink-0">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
@@ -104,7 +104,7 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
           />
         </div>
         {errors.email && (
-          <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+          <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
             {errors.email.message}
           </p>
         )}
@@ -112,11 +112,11 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
 
       {/* Received OTP Input */}
       <div className="flex flex-col">
-        <label className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
+        <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
           <span>RECEIVED OTP CODE</span>
           <span className="text-polar-accent-text">*</span>
         </label>
-        <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/10 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
+        <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/20 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
           <span className="pl-3.5 text-polar-subtle flex items-center shrink-0">
             <svg className="w-4 h-4 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
@@ -132,7 +132,7 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
           />
         </div>
         {errors.otp && (
-          <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+          <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
             {errors.otp.message}
           </p>
         )}
@@ -140,11 +140,11 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
 
       {/* New Password Input */}
       <div className="flex flex-col">
-        <label className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
+        <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
           <span>NEW PASSWORD</span>
           <span className="text-polar-accent-text">*</span>
         </label>
-        <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/10 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
+        <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/20 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
           <span className="pl-3.5 text-polar-subtle flex items-center shrink-0">
             <svg className="w-4 h-4 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -181,7 +181,7 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
           </button>
         </div>
         {errors.newPassword && (
-          <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+          <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
             {errors.newPassword.message}
           </p>
         )}
@@ -189,11 +189,11 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
 
       {/* Confirm New Password Input */}
       <div className="flex flex-col">
-        <label className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
+        <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest mb-1.5 flex items-center justify-between select-none">
           <span>CONFIRM NEW PASSWORD</span>
           <span className="text-polar-accent-text">*</span>
         </label>
-        <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/10 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
+        <div className="relative flex items-center w-full bg-polar-page border border-polar-ink/20 rounded-sm focus-within:border-polar-accent/50 transition-all text-polar-ink">
           <span className="pl-3.5 text-polar-subtle flex items-center shrink-0">
             <svg className="w-4 h-4 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -235,7 +235,7 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
           </button>
         </div>
         {errors.confirmedNewPassword && (
-          <p className="text-red-600 text-[9px] font-mono font-medium mt-1 uppercase tracking-wider">
+          <p className="text-red-600 text-[10px] font-mono font-medium mt-1 uppercase tracking-wider">
             {errors.confirmedNewPassword.message}
           </p>
         )}

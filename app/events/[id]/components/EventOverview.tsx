@@ -58,10 +58,10 @@ export default function EventOverview({ content, eventId, isAdmin }: EventOvervi
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-hidden shadow-xl"
+      className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-hidden shadow-xl"
     >
       {/* Section Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-polar-ink/10">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-polar-ink/20">
         <div className="flex items-center gap-3">
           <svg
             className="w-4 h-4 text-polar-accent-text"
@@ -85,7 +85,7 @@ export default function EventOverview({ content, eventId, isAdmin }: EventOvervi
         {isAdmin && eventId && (
           <Link
             href={`/events/${eventId}/edit`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-polar-page hover:bg-polar-accent/10 border border-polar-ink/15 hover:border-polar-accent/40 text-[11px] font-mono font-bold text-polar-muted hover:text-polar-accent-text uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-polar-page hover:bg-polar-accent/10 border border-polar-ink/25 hover:border-polar-accent/40 text-[11px] font-mono font-bold text-polar-muted hover:text-polar-accent-text uppercase tracking-wider transition-all cursor-pointer shadow-sm"
           >
             <svg
               className="w-3.5 h-3.5 text-polar-accent-text"
@@ -111,12 +111,12 @@ export default function EventOverview({ content, eventId, isAdmin }: EventOvervi
           <RichTextEditor
             value={content}
             readOnly={true}
-            className="min-h-[260px] bg-polar-page border border-polar-ink/10 text-polar-ink p-5 md:p-6 rounded-sm shadow-inner"
+            className="min-h-[260px] bg-polar-page border border-polar-ink/20 text-polar-ink p-5 md:p-6 rounded-sm shadow-inner"
           />
         ) : (
-          <div className="min-h-[200px] flex flex-col items-center justify-center bg-polar-page border border-polar-ink/10 rounded-sm p-8 text-center">
+          <div className="min-h-[200px] flex flex-col items-center justify-center bg-polar-page border border-polar-ink/20 rounded-sm p-8 text-center">
             <svg
-              className="w-8 h-8 text-polar-subtle/40 mb-3"
+              className="w-8 h-8 text-polar-subtle mb-3"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

@@ -54,23 +54,23 @@ export function GradingSummaryPanel({
       : "0.00";
 
   return (
-    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-5 relative overflow-hidden select-none font-mono text-xs shadow-2xl">
+    <div className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 flex flex-col gap-5 relative overflow-hidden select-none font-mono text-xs shadow-2xl">
       {/* Top Cyber Cyan Accent Bar */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent" />
 
       {/* Header Title & Badge */}
-      <div className="flex items-center justify-between gap-2 border-b border-polar-ink/10 pb-3">
-        <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
+      <div className="flex items-center justify-between gap-2 border-b border-polar-ink/20 pb-3">
+        <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
           Grading Telemetry
         </span>
-        <span className="px-2.5 py-0.5 border border-polar-accent/30 bg-polar-accent/5 text-polar-accent-text rounded-sm font-mono text-[9px] font-bold uppercase tracking-wider truncate max-w-[170px]">
+        <span className="px-2.5 py-0.5 border border-polar-accent/30 bg-polar-accent/5 text-polar-accent-text rounded-sm font-mono text-[10px] font-bold uppercase tracking-wider truncate max-w-[170px]">
           {groupName || "Group Evaluation"}
         </span>
       </div>
 
       {/* Criteria Breakdown List */}
-      <div className="flex flex-col gap-2.5 border-t border-polar-ink/10 pt-4">
-        <div className="flex items-center justify-between text-[9px] font-mono text-polar-subtle uppercase tracking-widest">
+      <div className="flex flex-col gap-2.5 border-t border-polar-ink/20 pt-4">
+        <div className="flex items-center justify-between text-[10px] font-mono text-polar-subtle uppercase tracking-widest">
           <span>Criteria Breakdown</span>
           <span>
             {ratedCount}/{criteriaList.length} RATED
@@ -101,7 +101,7 @@ export function GradingSummaryPanel({
                   <span className="shrink-0 text-right select-text font-bold whitespace-nowrap">
                     <span className="text-polar-ink">{formatScore(score, 2)}</span>
                     <span className="text-polar-subtle">/{maxScore}</span>
-                    <span className="text-polar-accent-text ml-2 font-mono text-[9px]">
+                    <span className="text-polar-accent-text ml-2 font-mono text-[10px]">
                       ({percentageOfMax}%)
                     </span>
                   </span>
@@ -113,7 +113,7 @@ export function GradingSummaryPanel({
       </div>
 
       {/* Score Telemetric Read-out */}
-      <div className="flex flex-col items-center justify-center py-6 bg-polar-page border border-polar-ink/10 rounded-sm select-text mt-1 relative overflow-hidden">
+      <div className="flex flex-col items-center justify-center py-6 bg-polar-page border border-polar-ink/20 rounded-sm select-text mt-1 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(242,126,138,0.02)_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none" />
 
         <motion.span
@@ -124,16 +124,16 @@ export function GradingSummaryPanel({
         >
           {averageScore}
         </motion.span>
-        <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest mt-1 select-none z-10">
+        <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-widest mt-1 select-none z-10">
           Average Grade / {maxScore}
         </span>
-        <span className="text-[8px] font-mono text-polar-accent-text/80 uppercase tracking-widest mt-0.5 select-none z-10">
+        <span className="text-[9px] font-mono text-polar-accent-text/80 uppercase tracking-widest mt-0.5 select-none z-10">
           Total: {formatScore(totalSumPoints, 2)} / {formatScore(maxPossiblePoints, 2)} ({overallPercentage}%)
         </span>
       </div>
 
       {/* Verification Notice */}
-      <p className="text-[10px] font-mono text-polar-subtle leading-relaxed border-t border-polar-ink/10 pt-4">
+      <p className="text-[10px] font-mono text-polar-subtle leading-relaxed border-t border-polar-ink/20 pt-4">
         Verify all grading criteria sliders are properly calibrated. Submitting
         points syncs grades immediately to the Polar Bear Pitching system database.
       </p>

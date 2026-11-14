@@ -35,14 +35,14 @@ export function GroupCard({
   return (
     <div
       onClick={() => onSelectGroup(group)}
-      className="bg-polar-surface border border-polar-ink/10 hover:border-polar-accent/40 hover:bg-polar-surface-hover rounded-sm p-6 flex flex-col justify-between gap-5 shadow-xl transition-all cursor-pointer group select-none relative"
+      className="bg-polar-surface border border-polar-accent/30 hover:border-polar-accent/60 hover:bg-polar-surface-hover rounded-sm p-6 flex flex-col justify-between gap-5 shadow-md shadow-polar-ink/10 hover:shadow-lg hover:shadow-polar-accent/20 transition-all cursor-pointer group select-none relative"
     >
       {/* Top Header & Overview */}
       <div className="space-y-4">
         {/* Avatar, Title & Member Counter Badge */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="relative w-11 h-11 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/15 shrink-0 flex items-center justify-center shadow-md">
+            <div className="relative w-11 h-11 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md">
               {group.avatar_url ? (
                 <Image
                   src={group.avatar_url}
@@ -61,13 +61,13 @@ export function GroupCard({
               <h3 className="text-base sm:text-lg font-bold text-polar-ink group-hover:text-polar-accent-text tracking-tight leading-snug truncate transition-colors font-sans">
                 {group.group_name || "Unnamed Group"}
               </h3>
-              <span className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-wider block mt-0.5">
+              <span className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-wider block mt-0.5">
                 REGISTERED STARTUP TEAM
               </span>
             </div>
           </div>
 
-          <span className="px-2.5 py-1 rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider bg-polar-page text-polar-accent-text border border-polar-accent/30 shrink-0">
+          <span className="px-2.5 py-1 rounded-sm text-[10px] font-mono font-bold uppercase tracking-wider bg-polar-page text-polar-accent-text border border-polar-accent/30 shrink-0">
             {members.length} {members.length === 1 ? "MEMBER" : "MEMBERS"}
           </span>
         </div>
@@ -76,32 +76,32 @@ export function GroupCard({
         {group.short_description ? (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-24 overflow-y-auto pr-2 bg-polar-page p-3.5 rounded-sm border border-polar-ink/10"
+            className="max-h-24 overflow-y-auto pr-2 bg-polar-page p-3.5 rounded-sm border border-polar-ink/20"
           >
             <p className="text-xs text-polar-muted leading-relaxed font-sans select-text whitespace-pre-line">
               {group.short_description}
             </p>
           </div>
         ) : (
-          <p className="text-xs text-polar-subtle italic bg-polar-page p-3 rounded-sm border border-polar-ink/10">
+          <p className="text-xs text-polar-subtle italic bg-polar-page p-3 rounded-sm border border-polar-ink/20">
             No pitch description provided.
           </p>
         )}
 
         {/* Created Date Bar (NO group id) */}
-        <div className="flex items-center justify-between text-[10px] font-mono text-polar-subtle pt-1 border-t border-polar-ink/10">
+        <div className="flex items-center justify-between text-[10px] font-mono text-polar-subtle pt-1 border-t border-polar-ink/20">
           <span>
             CREATED: <strong className="text-polar-ink font-bold">{createdDateStr}</strong>
           </span>
-          <span className="text-[9px] text-polar-accent-text font-bold tracking-wider opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+          <span className="text-[10px] text-polar-accent-text font-bold tracking-wider opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
             VIEW DETAILS &amp; VIDEO &rarr;
           </span>
         </div>
       </div>
 
       {/* Roster of Members */}
-      <div className="pt-3 border-t border-polar-ink/10 space-y-2.5 font-mono">
-        <span className="text-[9px] font-bold text-polar-accent-text uppercase tracking-wider block flex items-center gap-1.5">
+      <div className="pt-3 border-t border-polar-ink/20 space-y-2.5 font-mono">
+        <span className="text-[10px] font-bold text-polar-accent-text uppercase tracking-wider block flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-polar-accent" />
           TEAM MEMBERS ({members.length})
         </span>
@@ -119,7 +119,7 @@ export function GroupCard({
               return (
                 <div
                   key={m.id}
-                  className="flex items-center gap-2.5 bg-polar-page border border-polar-ink/10 rounded-sm p-2 transition-colors"
+                  className="flex items-center gap-2.5 bg-polar-page border border-polar-ink/20 rounded-sm p-2 transition-colors"
                 >
                   <div className="w-6 h-6 rounded-sm bg-polar-sunken border border-polar-accent/30 text-polar-accent-text font-bold text-[10px] flex items-center justify-center shrink-0">
                     {fullName.charAt(0).toUpperCase()}
@@ -147,7 +147,7 @@ export function GroupCard({
 
       {/* Action Buttons Section */}
       {(canGrade || canGiveFeedback) && (
-        <div className="pt-3 border-t border-polar-ink/10 space-y-2 font-mono">
+        <div className="pt-3 border-t border-polar-ink/20 space-y-2 font-mono">
           {/* Row 1: Grade Group (Admin/Judge) + Give Feedback */}
           {canGrade && canGiveFeedback ? (
             <div className="grid grid-cols-2 gap-2.5">
@@ -168,7 +168,7 @@ export function GroupCard({
                   e.stopPropagation();
                   onOpenGiveFeedback(group);
                 }}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center"
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center"
               >
                 <svg className="w-3.5 h-3.5 text-polar-accent-text shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
@@ -194,7 +194,7 @@ export function GroupCard({
                 e.stopPropagation();
                 onOpenGiveFeedback(group);
               }}
-              className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center"
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-ink/20 font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center"
             >
               <svg className="w-3.5 h-3.5 text-polar-accent-text shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
