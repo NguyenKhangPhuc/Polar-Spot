@@ -34,16 +34,16 @@ export default async function SingleEventPage({ params }: SingleEventPageProps) 
 
   if (error || !event) {
     return (
-      <div className="w-full min-h-screen bg-[#151312] text-[#e8e1df] font-montserrat py-20 px-6 flex flex-col items-center justify-center select-none">
-        <div className="bg-[#1d1b1a] border border-red-500/30 rounded-sm p-8 sm:p-12 max-w-lg w-full text-center space-y-6 shadow-2xl">
-          <div className="w-14 h-14 rounded-sm bg-red-950/40 border border-red-500/40 text-red-400 flex items-center justify-center mx-auto text-xl font-mono font-black shadow-lg">
+      <div className="w-full min-h-screen bg-polar-page text-polar-ink font-montserrat py-20 px-6 flex flex-col items-center justify-center select-none">
+        <div className="bg-polar-surface border border-red-500/30 rounded-sm p-8 sm:p-12 max-w-lg w-full text-center space-y-6 shadow-2xl">
+          <div className="w-14 h-14 rounded-sm bg-red-50 border border-red-500/40 text-red-600 flex items-center justify-center mx-auto text-xl font-mono font-black shadow-lg">
             !
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-extrabold text-[#e8e1df] tracking-tight">
+            <h2 className="text-2xl font-extrabold text-polar-ink tracking-tight">
               Event Not Found
             </h2>
-            <p className="text-xs text-[#b9cbc2] leading-relaxed font-mono">
+            <p className="text-xs text-polar-muted leading-relaxed font-mono">
               {error || "The event record you requested could not be located in the database."}
             </p>
           </div>

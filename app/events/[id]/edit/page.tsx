@@ -32,23 +32,23 @@ export default async function EditEventPage({ params }: EditEventPageProps) {
   // Render error state if event not found or fetch fails
   if (eventRes.error || !eventRes.data) {
     return (
-      <div className="w-full min-h-screen bg-[#151312] text-[#e8e1df] font-mono py-24 px-6 md:px-16 flex flex-col items-center justify-center select-none">
-        <div className="bg-[#1d1b1a] border border-red-500/30 rounded-sm p-8 sm:p-12 max-w-lg w-full text-center space-y-6 shadow-2xl">
-          <div className="w-14 h-14 rounded-sm bg-red-950/40 border border-red-500/40 text-red-400 flex items-center justify-center mx-auto text-xl font-mono font-black shadow-lg">
+      <div className="w-full min-h-screen bg-polar-page text-polar-ink font-mono py-24 px-6 md:px-16 flex flex-col items-center justify-center select-none">
+        <div className="bg-polar-surface border border-red-500/30 rounded-sm p-8 sm:p-12 max-w-lg w-full text-center space-y-6 shadow-2xl">
+          <div className="w-14 h-14 rounded-sm bg-red-50 border border-red-500/40 text-red-600 flex items-center justify-center mx-auto text-xl font-mono font-black shadow-lg">
             !
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-extrabold text-[#e8e1df] tracking-tight uppercase">
+            <h2 className="text-2xl font-extrabold text-polar-ink tracking-tight uppercase">
               Event Record Not Found
             </h2>
-            <p className="text-xs text-[#b9cbc2] leading-relaxed font-mono">
+            <p className="text-xs text-polar-muted leading-relaxed font-mono">
               {eventRes.error || "Unable to locate event details matching the requested identifier."}
             </p>
           </div>
           <div className="pt-2 flex justify-center">
             <Link
               href="/events-management"
-              className="inline-block px-5 py-2.5 rounded-sm bg-[#151312] hover:bg-[#252220] border border-white/10 text-xs font-bold font-mono text-[#e8e1df] uppercase tracking-wider transition-colors cursor-pointer"
+              className="inline-block px-5 py-2.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover border border-polar-ink/15 text-xs font-bold font-mono text-polar-ink uppercase tracking-wider transition-colors cursor-pointer"
             >
               RETURN TO EVENTS MANAGEMENT
             </Link>
@@ -59,7 +59,7 @@ export default async function EditEventPage({ params }: EditEventPageProps) {
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#151312] text-[#e8e1df] font-mono px-6 md:px-16 py-24 select-none">
+    <div className="w-full min-h-screen bg-polar-page text-polar-ink font-mono px-6 md:px-16 py-24 select-none">
       <div className="max-w-7xl mx-auto flex flex-col">
         <EditEventClient
           event={eventRes.data}

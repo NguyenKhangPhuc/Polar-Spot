@@ -15,16 +15,16 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className={`${tw.bg.footer} w-full py-16 px-6 md:px-16 text-[#e8e1df] select-none`}>
+    <footer className={`${tw.bg.footer} w-full py-16 px-6 md:px-16 text-polar-on-navy select-none`}>
       <div className="max-w-7xl mx-auto">
         {/* Main 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           {/* Brand & Mission Column (Spans 2 columns on tablet/desktop) */}
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 group mb-4">
-              <div className="w-10 h-10 rounded-sm bg-[#151312] border border-white/10 p-2 flex items-center justify-center shadow-lg group-hover:border-[#00ffec]/50 transition-colors">
+              <div className="w-10 h-10 rounded-sm bg-polar-surface p-2 flex items-center justify-center shadow-lg group-hover:border-polar-accent/50 transition-colors">
                 <Image
-                  src="/polarbear-logo.png"
+                  src="/whitebg_polarbear-logo.png"
                   alt="Polar Bear Pitching Logo"
                   width={28}
                   height={28}
@@ -33,16 +33,16 @@ export default function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-base tracking-wider uppercase text-[#e8e1df] font-mono group-hover:text-[#00ffec] transition-colors">
+                <span className="font-extrabold text-base tracking-wider uppercase text-polar-on-navy font-mono group-hover:text-polar-accent transition-colors">
                   POLAR SPOT
                 </span>
-                <span className="text-[9px] font-mono text-[#83958d] uppercase tracking-widest">
+                <span className="text-[9px] font-mono text-polar-on-navy-muted uppercase tracking-widest">
                   Event Platform • Oulu, Finland
                 </span>
               </div>
             </Link>
 
-            <p className="text-sm text-[#b9cbc2] opacity-75 max-w-sm mb-6 leading-relaxed font-sans">
+            <p className="text-sm text-polar-on-navy-muted max-w-sm mb-6 leading-relaxed font-sans">
               Official event management and live evaluation platform managed by BusinessOulu. Dedicated to managing and keeping event and team data visible for visitors in Oulu, Finland.
             </p>
           </div>
@@ -50,7 +50,7 @@ export default function Footer() {
           {/* Navigation Column */}
           <div>
             <h4 className={`${tw.text.footerHeading} mb-6 flex items-center gap-2`}>
-              <span className="w-[3px] h-3 bg-[#00ffec]" />
+              <span className="w-[3px] h-3 bg-polar-accent" />
               <span>Navigation</span>
             </h4>
             <ul className="space-y-4 text-sm font-sans">
@@ -70,7 +70,7 @@ export default function Footer() {
           {/* Protocol / Legal Column */}
           <div>
             <h4 className={`${tw.text.footerHeading} mb-6 flex items-center gap-2`}>
-              <span className="w-[3px] h-3 bg-[#00ffec]" />
+              <span className="w-[3px] h-3 bg-polar-accent" />
               <span>Protocol</span>
             </h4>
             <ul className="space-y-4 text-sm font-sans">
@@ -95,7 +95,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Metadata Row */}
-        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p className={tw.text.footerCopy}>
             &copy; {currentYear} POLAR SPOT // Business Oulu Event System
           </p>

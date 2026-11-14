@@ -22,17 +22,17 @@ export function GroupFilterControls({
   const isFilterActive = Boolean(searchQuery.trim()) || sortOrder !== "newest";
 
   return (
-    <div className="bg-[#1d1b1a] border border-white/5 rounded-sm p-6 flex flex-col gap-6 select-none shadow-xl w-full">
+    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-6 select-none shadow-xl w-full">
       {/* Sidebar Header Indicator */}
-      <div className="flex items-center justify-between pb-3 border-b border-white/5">
+      <div className="flex items-center justify-between pb-3 border-b border-polar-ink/10">
         <div className="flex items-center gap-2">
-          <div className="w-1.5 h-3 bg-[#00ffec]" />
-          <span className="text-xs font-mono font-bold text-[#e8e1df] uppercase tracking-wider">
+          <div className="w-1.5 h-3 bg-polar-accent" />
+          <span className="text-xs font-mono font-bold text-polar-ink uppercase tracking-wider">
             FILTER &amp; SEARCH
           </span>
         </div>
         {isFilterActive && (
-          <span className="text-[9px] font-mono text-[#00ffec] font-bold uppercase tracking-widest bg-[#00ffec]/10 px-2 py-0.5 rounded-sm border border-[#00ffec]/30">
+          <span className="text-[9px] font-mono text-polar-accent-text font-bold uppercase tracking-widest bg-polar-accent/10 px-2 py-0.5 rounded-sm border border-polar-accent/30">
             ACTIVE
           </span>
         )}
@@ -40,7 +40,7 @@ export function GroupFilterControls({
 
       {/* Search Input */}
       <div className="flex flex-col gap-1.5 w-full">
-        <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-widest font-bold">
+        <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
           SEARCH GROUPS
         </span>
         <div className="relative flex items-center w-full">
@@ -50,10 +50,10 @@ export function GroupFilterControls({
             placeholder="Search by name or pitch..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-[#151312] text-[#e8e1df] border border-white/5 font-mono text-xs pl-10 pr-3 py-3 rounded-sm outline-none focus:border-[#00ffec]/50 transition-colors w-full placeholder:text-[#83958d]/50"
+            className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs pl-10 pr-3 py-3 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full placeholder:text-polar-subtle/50"
           />
           <svg
-            className="w-4 h-4 absolute left-3 text-[#00ffec] pointer-events-none"
+            className="w-4 h-4 absolute left-3 text-polar-accent-text pointer-events-none"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -70,14 +70,14 @@ export function GroupFilterControls({
 
       {/* Sort Order Select */}
       <div className="flex flex-col gap-1.5 w-full">
-        <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-widest font-bold">
+        <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
           SORT ORDER
         </span>
         <div className="relative flex items-center w-full">
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as GroupSortOrder)}
-            className="bg-[#151312] text-[#e8e1df] border border-white/5 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-[#00ffec]/50 transition-colors w-full appearance-none cursor-pointer uppercase"
+            className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
           >
             <option value="newest">CREATED DATE: NEWEST FIRST</option>
             <option value="oldest">CREATED DATE: OLDEST FIRST</option>
@@ -85,7 +85,7 @@ export function GroupFilterControls({
             <option value="name_desc">GROUP NAME: Z TO A</option>
           </select>
           <svg
-            className="w-4 h-4 absolute right-2.5 text-[#83958d] pointer-events-none"
+            className="w-4 h-4 absolute right-2.5 text-polar-subtle pointer-events-none"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -101,17 +101,17 @@ export function GroupFilterControls({
       </div>
 
       {/* Reset Action */}
-      <div className="pt-2 border-t border-white/5">
+      <div className="pt-2 border-t border-polar-ink/10">
         {isFilterActive ? (
           <button
             type="button"
             onClick={onResetFilters}
-            className="w-full py-2.5 px-3 bg-[#151312] hover:bg-[#00ffec]/10 text-[#00ffec] border border-[#00ffec]/30 font-mono text-xs font-bold uppercase tracking-wider rounded-sm transition-colors text-center cursor-pointer"
+            className="w-full py-2.5 px-3 bg-polar-page hover:bg-polar-accent/10 text-polar-accent-text border border-polar-accent/30 font-mono text-xs font-bold uppercase tracking-wider rounded-sm transition-colors text-center cursor-pointer"
           >
             RESET ALL FILTERS
           </button>
         ) : (
-          <div className="w-full py-2 text-center text-[9px] font-mono text-[#83958d]/50 uppercase tracking-widest border border-dashed border-white/5 rounded-sm">
+          <div className="w-full py-2 text-center text-[9px] font-mono text-polar-subtle/50 uppercase tracking-widest border border-dashed border-polar-ink/10 rounded-sm">
             ALL FILTERS DEFAULT
           </div>
         )}

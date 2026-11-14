@@ -131,26 +131,26 @@ export function EventGroupsClient({
         <div className="w-full lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
           {/* Metric Bar with View Toggle */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none pb-1">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#e8e1df] uppercase tracking-wider">
-              <div className="w-[3px] h-3 bg-[#00ffec]" />
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-polar-ink uppercase tracking-wider">
+              <div className="w-[3px] h-3 bg-polar-accent" />
               <span>01 REGISTERED PITCHING GROUPS</span>
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="font-mono text-[9px] text-[#83958d]">
+              <span className="font-mono text-[9px] text-polar-subtle">
                 TOTAL GROUPS: {processedGroups.length}
               </span>
 
               {/* View Mode Toggle: Card vs Row */}
-              <div className="flex items-center bg-[#151312] border border-white/5 rounded-sm p-0.5 font-mono text-[10px]">
+              <div className="flex items-center bg-polar-page border border-polar-ink/10 rounded-sm p-0.5 font-mono text-[10px]">
                 <button
                   type="button"
                   onClick={() => setViewMode("card")}
                   title="Card View"
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-sm transition-all cursor-pointer font-bold uppercase tracking-wider ${
                     viewMode === "card"
-                      ? "bg-[#00ffec]/10 text-[#00ffec] border border-[#00ffec]/40 shadow-sm"
-                      : "text-[#83958d] hover:text-[#e8e1df] border border-transparent"
+                      ? "bg-polar-accent/10 text-polar-accent-text border border-polar-accent/40 shadow-sm"
+                      : "text-polar-subtle hover:text-polar-ink border border-transparent"
                   }`}
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -165,8 +165,8 @@ export function EventGroupsClient({
                   title="Row View"
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-sm transition-all cursor-pointer font-bold uppercase tracking-wider ${
                     viewMode === "row"
-                      ? "bg-[#00ffec]/10 text-[#00ffec] border border-[#00ffec]/40 shadow-sm"
-                      : "text-[#83958d] hover:text-[#e8e1df] border border-transparent"
+                      ? "bg-polar-accent/10 text-polar-accent-text border border-polar-accent/40 shadow-sm"
+                      : "text-polar-subtle hover:text-polar-ink border border-transparent"
                   }`}
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

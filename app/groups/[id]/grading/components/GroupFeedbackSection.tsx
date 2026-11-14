@@ -80,17 +80,17 @@ export default function GroupFeedbackSection({
   };
 
   return (
-    <div className="bg-[#1d1b1a] border border-white/5 rounded-sm p-6 flex flex-col gap-6 relative overflow-hidden select-none shadow-2xl">
+    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-6 relative overflow-hidden select-none shadow-2xl">
       {/* Top Cyan Line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#00ffec]" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent" />
 
       {/* Section Header */}
-      <div className="flex items-center justify-between border-b border-white/5 pb-3">
+      <div className="flex items-center justify-between border-b border-polar-ink/10 pb-3">
         <div className="flex flex-col gap-0.5">
-          <span className="text-[9px] font-mono font-bold text-[#00ffec] uppercase tracking-widest">
+          <span className="text-[9px] font-mono font-bold text-polar-accent-text uppercase tracking-widest">
             QUALITATIVE EVALUATION
           </span>
-          <h2 className="text-xs font-mono font-bold text-[#e8e1df] uppercase tracking-wider">
+          <h2 className="text-xs font-mono font-bold text-polar-ink uppercase tracking-wider">
             Group Feedback & Recommendations
           </h2>
         </div>
@@ -98,8 +98,8 @@ export default function GroupFeedbackSection({
         <span
           className={`px-2 py-0.5 border rounded-sm font-mono text-[8px] font-bold uppercase tracking-widest ${
             currentFeedback
-              ? "border-[#00ffec]/30 bg-[#00ffec]/10 text-[#00ffec]"
-              : "border-white/10 bg-[#151312] text-[#83958d]"
+              ? "border-polar-accent/30 bg-polar-accent/10 text-polar-accent-text"
+              : "border-polar-ink/15 bg-polar-page text-polar-subtle"
           }`}
         >
           {currentFeedback ? "FEEDBACK SAVED" : "NO FEEDBACK YET"}
@@ -107,12 +107,12 @@ export default function GroupFeedbackSection({
       </div>
 
       {currentFeedback && (
-        <div className="bg-[#151312] border border-[#00ffec]/20 p-3 rounded-sm flex items-start gap-2.5 text-[11px] font-mono text-[#b9cbc2]">
-          <svg className="w-4 h-4 text-[#00ffec] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="bg-polar-page border border-polar-accent/20 p-3 rounded-sm flex items-start gap-2.5 text-[11px] font-mono text-polar-muted">
+          <svg className="w-4 h-4 text-polar-accent-text shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <div className="flex-1">
-            <span className="text-[#00ffec] font-bold uppercase tracking-wider">Existing feedback loaded: </span>
+            <span className="text-polar-accent-text font-bold uppercase tracking-wider">Existing feedback loaded: </span>
             <span>Your previous feedback for {groupName} has been loaded below. Editing and submitting will update your review.</span>
           </div>
         </div>
@@ -122,13 +122,13 @@ export default function GroupFeedbackSection({
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5 select-text">
         {/* Display Name Input */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] font-mono font-bold text-[#83958d] uppercase tracking-wider flex items-center justify-between">
+          <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-wider flex items-center justify-between">
             <span>DISPLAY NAME</span>
-            <span className="text-[#00ffec]">*</span>
+            <span className="text-polar-accent-text">*</span>
           </label>
           <div className="relative flex items-center w-full">
             <select
-              className="w-full bg-[#151312] text-[#e8e1df] border border-white/10 rounded-sm text-xs p-3 pr-8 outline-none focus:border-[#00ffec]/50 font-mono cursor-pointer appearance-none transition-colors"
+              className="w-full bg-polar-page text-polar-ink border border-polar-ink/15 rounded-sm text-xs p-3 pr-8 outline-none focus:border-polar-accent/50 font-mono cursor-pointer appearance-none transition-colors"
               {...register("display_name", {
                 required: "Display name is required",
               })}
@@ -137,7 +137,7 @@ export default function GroupFeedbackSection({
               <option value="Anonymous">Anonymous</option>
             </select>
             <svg
-              className="w-4 h-4 absolute right-2.5 text-[#83958d] pointer-events-none"
+              className="w-4 h-4 absolute right-2.5 text-polar-subtle pointer-events-none"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -146,7 +146,7 @@ export default function GroupFeedbackSection({
             </svg>
           </div>
           {errors.display_name && (
-            <p className="text-red-400 text-xs font-mono font-medium">
+            <p className="text-red-600 text-xs font-mono font-medium">
               {errors.display_name.message}
             </p>
           )}
@@ -154,35 +154,35 @@ export default function GroupFeedbackSection({
 
         {/* Feedback Description Textarea */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] font-mono font-bold text-[#83958d] uppercase tracking-wider flex items-center justify-between">
+          <label className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-wider flex items-center justify-between">
             <span>FEEDBACK DESCRIPTION</span>
-            <span className="text-[#00ffec]">*</span>
+            <span className="text-polar-accent-text">*</span>
           </label>
           <textarea
             rows={5}
             placeholder={`Enter constructive feedback, critique, or advice for ${groupName}...`}
-            className="w-full bg-[#151312] text-[#e8e1df] placeholder-[#83958d]/50 border border-white/10 rounded-sm text-xs p-3.5 outline-none focus:border-[#00ffec]/50 font-sans resize-none transition-colors"
+            className="w-full bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/15 rounded-sm text-xs p-3.5 outline-none focus:border-polar-accent/50 font-sans resize-none transition-colors"
             {...register("description", {
               required: "Feedback description is required",
             })}
           />
           {errors.description && (
-            <p className="text-red-400 text-xs font-mono font-medium">
+            <p className="text-red-600 text-xs font-mono font-medium">
               {errors.description.message}
             </p>
           )}
         </div>
 
         {/* Submit Button Row */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-white/5">
-          <span className="text-[10px] font-mono text-[#83958d]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-polar-ink/10">
+          <span className="text-[10px] font-mono text-polar-subtle">
             Feedback will be saved directly for {groupName}.
           </span>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-auto px-6 py-2.5 bg-[#00ffec] hover:bg-[#00e6d4] text-[#00382b] font-mono font-bold text-xs uppercase tracking-wider rounded-sm transition-colors cursor-pointer shadow-md disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-2.5 bg-polar-accent hover:bg-polar-accent-hover text-polar-on-accent font-mono font-bold text-xs uppercase tracking-wider rounded-sm transition-colors cursor-pointer shadow-md disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
               <span>SAVING FEEDBACK...</span>

@@ -137,11 +137,11 @@ export function UserManagementClient({
         <BackButton fallbackHref="/" label="BACK" className="mb-0" />
 
         {/* Page Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/5 pb-8 mb-2 select-none">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/10 pb-8 mb-2 select-none">
           <div className="flex gap-4 items-stretch">
-            <div className="w-[3px] bg-[#00ffec]" />
+            <div className="w-[3px] bg-polar-accent" />
             <div className="flex flex-col gap-1.5">
-              <h1 className="text-3xl font-extrabold text-[#e8e1df] tracking-tight uppercase leading-tight font-mono">
+              <h1 className="text-3xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-mono">
                 USER MANAGEMENT
               </h1>
             </div>
@@ -174,11 +174,11 @@ export function UserManagementClient({
       <div className="flex flex-col gap-4">
         {/* Table Metrics Bar */}
         <div className="flex items-center justify-between select-none">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#e8e1df] uppercase tracking-wider">
-            <div className="w-[3px] h-3 bg-[#00ffec]" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold text-polar-ink uppercase tracking-wider">
+            <div className="w-[3px] h-3 bg-polar-accent" />
             <span>01 MEMBER REGISTRY DATABASE</span>
           </div>
-          <span className="font-mono text-[9px] text-[#83958d]">
+          <span className="font-mono text-[9px] text-polar-subtle">
             TOTAL MEMBERS: {filteredAndSortedUsers.length}
           </span>
         </div>

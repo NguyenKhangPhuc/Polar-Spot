@@ -4,7 +4,7 @@ import OrganizersSection from "./components/home/OrganizersSection";
 
 export default function Home() {
   return (
-    <div className="w-full bg-[#151312] text-[#e8e1df] font-montserrat overflow-x-hidden relative min-h-screen">
+    <div className="w-full bg-polar-page text-polar-ink font-montserrat overflow-x-hidden relative min-h-screen">
       {/* Background Falling Snowflakes Animation */}
       <SnowEffect />
 

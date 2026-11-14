@@ -123,7 +123,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
           <div className="flex gap-4 items-center">
             <div className={`w-[3px] self-stretch ${tw.bg.accentBar}`} />
             <div
-              className={`relative w-12 h-12 ${tw.radius.avatar} overflow-hidden ${tw.bg.main} border border-white/10 shrink-0 flex items-center justify-center shadow-md`}
+              className={`relative w-12 h-12 ${tw.radius.avatar} overflow-hidden ${tw.bg.main} border border-polar-ink/15 shrink-0 flex items-center justify-center shadow-md`}
             >
               {group?.avatar_url ? (
                 <Image
@@ -255,7 +255,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
                       duration: 0.3,
                       delay: Math.min(index * 0.04, 0.25),
                     }}
-                    className={`${tw.bg.surfacePanel} ${tw.border.accentLeft} ${tw.radius.card} p-5 sm:p-6 space-y-4 font-mono hover:border-white/10 transition-colors`}
+                    className={`${tw.bg.surfacePanel} ${tw.border.accentLeft} ${tw.radius.card} p-5 sm:p-6 space-y-4 font-mono hover:border-polar-ink/15 transition-colors`}
                   >
                     {/* Feedback Header */}
                     <div

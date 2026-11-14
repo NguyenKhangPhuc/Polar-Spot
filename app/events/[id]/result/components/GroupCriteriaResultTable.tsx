@@ -35,18 +35,18 @@ export function GroupCriteriaResultTable({
   return (
     <div className="flex flex-col gap-4 font-mono text-xs">
       {/* Section Header */}
-      <div className="flex items-center gap-2.5 text-xs font-mono font-bold text-[#e8e1df] uppercase tracking-widest select-none">
-        <span className="text-[#00ffec]">FINAL RESULT</span>
-        <span className="text-[10px] text-[#83958d] font-normal">
+      <div className="flex items-center gap-2.5 text-xs font-mono font-bold text-polar-ink uppercase tracking-widest select-none">
+        <span className="text-polar-accent-text">FINAL RESULT</span>
+        <span className="text-[10px] text-polar-subtle font-normal">
           ({filteredScores.length} {filteredScores.length === 1 ? "ENTRY" : "ENTRIES"})
         </span>
       </div>
 
       {/* Scrollable Table Container */}
-      <div className="bg-[#1d1b1a] border border-white/5 rounded-sm overflow-x-auto shadow-xl">
-        <table className="w-full border-collapse font-mono text-[10px] text-[#b9cbc2] text-left min-w-[750px]">
+      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+        <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[750px]">
           <thead>
-            <tr className="border-b border-white/5 bg-[#151312] text-[#83958d] select-none text-[8.5px] uppercase tracking-wider font-bold">
+            <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
               <th className="p-4 font-bold text-center w-14">NO</th>
               <th className="p-4 font-bold min-w-[180px]">GROUP NAME</th>
               {uniqueCriteriaList.map((crit) => (
@@ -55,10 +55,10 @@ export function GroupCriteriaResultTable({
                   className="p-4 text-center whitespace-nowrap min-w-[130px] align-top"
                 >
                   <div className="flex flex-col items-center justify-start text-center w-full">
-                    <span className="block font-bold text-[#83958d] text-[8.5px] uppercase tracking-wider text-center" title={crit.name}>
+                    <span className="block font-bold text-polar-subtle text-[8.5px] uppercase tracking-wider text-center" title={crit.name}>
                       {crit.name.toUpperCase()}
                     </span>
-                    <span className="block text-[7.5px] font-medium text-[#83958d]/70 mt-0.5 text-center uppercase tracking-widest">
+                    <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
                       AVG SCORE
                     </span>
                   </div>
@@ -66,30 +66,30 @@ export function GroupCriteriaResultTable({
               ))}
               <th className="p-4 font-bold text-center w-28 whitespace-nowrap align-top">
                 <div className="flex flex-col items-center justify-start text-center w-full">
-                  <span className="block font-bold text-[#83958d] text-[8.5px] uppercase tracking-wider text-center">
+                  <span className="block font-bold text-polar-subtle text-[8.5px] uppercase tracking-wider text-center">
                     GRADERS
                   </span>
-                  <span className="block text-[7.5px] font-medium text-[#83958d]/70 mt-0.5 text-center uppercase tracking-widest">
+                  <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
                     COUNT
                   </span>
                 </div>
               </th>
               <th className="p-4 font-bold text-center w-32 whitespace-nowrap align-top">
                 <div className="flex flex-col items-center justify-start text-center w-full">
-                  <span className="block font-bold text-[#00ffec] text-[8.5px] uppercase tracking-wider text-center">
+                  <span className="block font-bold text-polar-accent-text text-[8.5px] uppercase tracking-wider text-center">
                     YOUR SCORE
                   </span>
-                  <span className="block text-[7.5px] font-medium text-[#83958d]/70 mt-0.5 text-center uppercase tracking-widest">
+                  <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
                     YOUR AVERAGE
                   </span>
                 </div>
               </th>
               <th className="p-4 font-bold text-center w-36 whitespace-nowrap align-top">
                 <div className="flex flex-col items-center justify-start text-center w-full">
-                  <span className="block font-bold text-[#83958d] text-[8.5px] uppercase tracking-wider text-center">
+                  <span className="block font-bold text-polar-subtle text-[8.5px] uppercase tracking-wider text-center">
                     FINAL SCORE
                   </span>
-                  <span className="block text-[7.5px] font-medium text-[#00ffec] mt-0.5 text-center uppercase tracking-widest">
+                  <span className="block text-[7.5px] font-medium text-polar-accent-text mt-0.5 text-center uppercase tracking-widest">
                     (AVERAGE)
                   </span>
                 </div>
@@ -138,16 +138,16 @@ export function GroupCriteriaResultTable({
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.2, delay: index * 0.02 }}
                       onClick={() => router.push(`/groups/${score.group_id}/grading`)}
-                      className="border-b border-white/5 last:border-0 hover:bg-white/[0.04] transition-colors cursor-pointer group select-none"
+                      className="border-b border-polar-ink/10 last:border-0 hover:bg-polar-ink/[0.04] transition-colors cursor-pointer group select-none"
                     >
                       {/* Index / NO */}
-                      <td className="p-4 text-center font-bold text-[#83958d]">
+                      <td className="p-4 text-center font-bold text-polar-subtle">
                         {String(index + 1).padStart(3, "0")}
                       </td>
 
                       {/* Group Name Column */}
-                      <td className="p-4 text-[#e8e1df] font-bold whitespace-nowrap">
-                        <span className="group-hover:text-[#00ffec] transition-colors">
+                      <td className="p-4 text-polar-ink font-bold whitespace-nowrap">
+                        <span className="group-hover:text-polar-accent-text transition-colors">
                           {groupName}
                         </span>
                       </td>
@@ -169,18 +169,18 @@ export function GroupCriteriaResultTable({
                           >
                             <div className="flex flex-col items-center justify-center gap-1">
                               {/* Average Score */}
-                              <span className="font-bold text-[10px] text-[#e8e1df]">
+                              <span className="font-bold text-[10px] text-polar-ink">
                                 {formatScore(cell?.avg_score, 2)}
                               </span>
 
                               {/* Logged-in User Evaluation Grade Badge */}
                               <span className="text-[8px] font-mono tracking-wider uppercase">
                                 {userGrade !== undefined && userGrade !== null ? (
-                                  <span className="inline-block px-1.5 py-0.5 rounded-sm bg-[#151312] text-[#00ffec] border border-white/5 font-bold">
+                                  <span className="inline-block px-1.5 py-0.5 rounded-sm bg-polar-page text-polar-accent-text border border-polar-ink/10 font-bold">
                                     YOURS: {formatScore(userGrade, 2)}
                                   </span>
                                 ) : (
-                                  <span className="text-[#83958d]/50 font-medium text-[8px]">
+                                  <span className="text-polar-subtle/50 font-medium text-[8px]">
                                     NOT GRADED
                                   </span>
                                 )}
@@ -193,10 +193,10 @@ export function GroupCriteriaResultTable({
                       {/* Graders Count Column */}
                       <td className="p-4 text-center whitespace-nowrap">
                         <div className="flex items-center justify-center gap-1.5 font-mono">
-                          <span className="font-bold text-[10px] text-[#e8e1df]">
+                          <span className="font-bold text-[10px] text-polar-ink">
                             {gradersCount}
                           </span>
-                          <span className="text-[7.5px] font-medium text-[#83958d] uppercase tracking-wider">
+                          <span className="text-[7.5px] font-medium text-polar-subtle uppercase tracking-wider">
                             {gradersCount === 1 ? "PERSON" : "PEOPLE"}
                           </span>
                         </div>
@@ -205,11 +205,11 @@ export function GroupCriteriaResultTable({
                       {/* Logged-in User Final Score */}
                       <td className="p-4 text-center whitespace-nowrap font-bold">
                         {userFinalScore !== null ? (
-                          <span className="inline-block px-2.5 py-1 rounded-sm bg-[#151312] border border-[#00ffec]/30 text-[#00ffec] font-bold text-[9px] shadow-sm">
+                          <span className="inline-block px-2.5 py-1 rounded-sm bg-polar-page border border-polar-accent/30 text-polar-accent-text font-bold text-[9px] shadow-sm">
                             {formatScore(userFinalScore, 2)}
                           </span>
                         ) : (
-                          <span className="text-[#83958d]/50 font-medium text-[8px] uppercase tracking-wider">
+                          <span className="text-polar-subtle/50 font-medium text-[8px] uppercase tracking-wider">
                             NOT GRADED
                           </span>
                         )}
@@ -217,7 +217,7 @@ export function GroupCriteriaResultTable({
 
                       {/* Overall Average Final Score */}
                       <td className="p-4 text-center w-36 whitespace-nowrap font-bold">
-                        <span className="inline-block px-3 py-1 rounded-sm bg-[#151312] border border-white/5 text-[#00ffec] font-bold text-[9px] shadow-sm">
+                        <span className="inline-block px-3 py-1 rounded-sm bg-polar-page border border-polar-ink/10 text-polar-accent-text font-bold text-[9px] shadow-sm">
                           {formatScore(score.final_avg_score, 2)}
                         </span>
                       </td>
@@ -228,7 +228,7 @@ export function GroupCriteriaResultTable({
                 <tr>
                   <td
                     colSpan={5 + uniqueCriteriaList.length}
-                    className="p-12 text-center text-[#83958d] select-none text-xs font-mono"
+                    className="p-12 text-center text-polar-subtle select-none text-xs font-mono"
                   >
                     NO GROUP SCORE ENTRIES MATCHING ACTIVE FILTER PARAMETERS
                   </td>

@@ -169,11 +169,11 @@ export default function NavigationBarMobile({
   return (
     <>
       {/* Fixed top mobile bar */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 bg-[#151312]/95 backdrop-blur-xl border-b border-white/5 h-16 select-none font-montserrat">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 bg-polar-surface/95 backdrop-blur-xl border-b border-polar-ink/10 h-16 select-none font-montserrat">
         <Link href="/" className="flex items-center gap-3">
-          <div className="relative w-10 h-10 rounded-sm bg-[#1d1b1a] p-1.5 border border-[#3a4a44]/50 flex items-center justify-center shrink-0">
+          <div className="relative w-10 h-10 rounded-sm bg-polar-surface p-1.5 border border-polar-line/50 flex items-center justify-center shrink-0">
             <Image
-              src="/polarbear-logo.png"
+              src="/whitebg_polarbear-logo.png"
               alt="Polar Bear Pitching Logo"
               width={28}
               height={28}
@@ -181,7 +181,7 @@ export default function NavigationBarMobile({
               className="object-contain"
             />
           </div>
-          <span className="text-lg font-bold text-[#e8e1df] font-montserrat tracking-tight">
+          <span className="text-lg font-bold text-polar-ink font-montserrat tracking-tight">
             POLAR SPOT
           </span>
         </Link>
@@ -190,7 +190,7 @@ export default function NavigationBarMobile({
         <button
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
-          className="relative w-9 h-9 flex items-center justify-center rounded-sm hover:bg-[#00ffec]/5 transition-colors cursor-pointer select-none text-[#83958d] hover:text-[#00ffec]"
+          className="relative w-9 h-9 flex items-center justify-center rounded-sm hover:bg-polar-accent/5 transition-colors cursor-pointer select-none text-polar-subtle hover:text-polar-accent-text"
         >
           <AnimatePresence mode="wait" initial={false}>
             {isOpen ? (
@@ -202,7 +202,7 @@ export default function NavigationBarMobile({
                 transition={{ duration: 0.18 }}
                 className="flex items-center justify-center"
               >
-                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-polar-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </motion.span>
@@ -248,22 +248,22 @@ export default function NavigationBarMobile({
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className="fixed top-0 left-0 z-50 h-full w-[270px] bg-[#151312]/95 backdrop-blur-xl border-r border-white/5 flex flex-col py-6 px-4 shadow-2xl lg:hidden overflow-y-auto font-montserrat"
+            className="fixed top-0 left-0 z-50 h-full w-[270px] bg-polar-surface/95 backdrop-blur-xl border-r border-polar-ink/10 flex flex-col py-6 px-4 shadow-2xl lg:hidden overflow-y-auto font-montserrat"
           >
             {/* Brand Header */}
             <div className="mb-6 flex flex-col px-2 select-none">
               <Link
                 href="/"
                 onClick={() => setIsOpen(false)}
-                className="text-xl font-bold tracking-tight text-[#00ffec] font-montserrat"
+                className="text-xl font-bold tracking-tight text-polar-accent-text font-montserrat"
               >
                 POLAR SPOT
               </Link>
             </div>
 
             {/* Auth Status Badge */}
-            <div className="flex items-center gap-2 px-2 mb-6 text-[10px] font-mono text-[#83958d] select-none">
-              <div className={`w-1.5 h-1.5 rounded-full animate-pulse ${user ? "bg-[#00ffec]" : "bg-red-500"}`} />
+            <div className="flex items-center gap-2 px-2 mb-6 text-[10px] font-mono text-polar-subtle select-none">
+              <div className={`w-1.5 h-1.5 rounded-full animate-pulse ${user ? "bg-polar-accent" : "bg-red-500"}`} />
               <span>{authLabel}</span>
             </div>
 
@@ -271,7 +271,7 @@ export default function NavigationBarMobile({
             <nav className="flex flex-col gap-5 flex-grow pr-1">
               {categories.map((category) => (
                 <div key={`category-${category.category}`} className="flex flex-col gap-1.5">
-                  <span className="text-xs font-mono text-[#83958d]/60 uppercase tracking-widest px-3 select-none font-bold">
+                  <span className="text-xs font-mono text-polar-subtle/60 uppercase tracking-widest px-3 select-none font-bold">
                     {category.category}
                   </span>
                   <div className="flex flex-col gap-1">
@@ -284,12 +284,12 @@ export default function NavigationBarMobile({
                           href={item.link}
                           onClick={() => setIsOpen(false)}
                           className={`flex items-center gap-3.5 px-3.5 py-3 rounded-sm transition-all font-semibold text-[15px] group ${isActive
-                            ? "text-[#00ffec] bg-[#00ffec]/5 border-r-2 border-[#00ffec]"
-                            : "text-[#b9cbc2] hover:text-[#00ffec] hover:bg-[#00ffec]/5"
+                            ? "text-polar-accent-text bg-polar-accent/5 border-r-2 border-polar-accent"
+                            : "text-polar-muted hover:text-polar-accent-text hover:bg-polar-accent/5"
                             }`}
                         >
                           <Icon
-                            className={`w-5 h-5 shrink-0 transition-transform group-hover:scale-110 ${isActive ? "text-[#00ffec]" : "text-[#83958d] group-hover:text-[#00ffec]"
+                            className={`w-5 h-5 shrink-0 transition-transform group-hover:scale-110 ${isActive ? "text-polar-accent-text" : "text-polar-subtle group-hover:text-polar-accent-text"
                               }`}
                           />
                           <span>{item.title}</span>
@@ -302,14 +302,14 @@ export default function NavigationBarMobile({
             </nav>
 
             {/* Bottom Auth Actions */}
-            <div className="flex flex-col gap-2 pt-4 border-t border-white/5 mt-auto">
+            <div className="flex flex-col gap-2 pt-4 border-t border-polar-ink/10 mt-auto">
               {user ? (
                 <button
                   onClick={() => {
                     setIsOpen(false);
                     handleLogout();
                   }}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-semibold text-red-400 bg-red-500/10 hover:bg-red-500 hover:text-white border border-red-500/20 transition-all uppercase tracking-widest cursor-pointer w-full justify-center font-montserrat"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-semibold text-red-600 bg-red-500/10 hover:bg-red-500 hover:text-white border border-red-500/20 transition-all uppercase tracking-widest cursor-pointer w-full justify-center font-montserrat"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -321,7 +321,7 @@ export default function NavigationBarMobile({
                   <Link
                     href="/login"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-bold text-[#00382b] bg-[#00ffec] hover:brightness-110 transition-all uppercase tracking-widest w-full justify-center font-montserrat shadow-md shadow-[#00ffec]/15"
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-bold text-polar-on-accent bg-polar-accent hover:brightness-110 transition-all uppercase tracking-widest w-full justify-center font-montserrat shadow-md shadow-polar-accent/15"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -331,7 +331,7 @@ export default function NavigationBarMobile({
                   <Link
                     href="/sign-up"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-bold text-[#e8e1df] bg-[#373433] border border-white/10 hover:bg-[#474443] hover:border-[#00ffec]/30 transition-all uppercase tracking-widest w-full justify-center font-montserrat"
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-bold text-polar-ink bg-polar-surface-hover border border-polar-ink/15 hover:bg-polar-line-strong hover:border-polar-accent/30 transition-all uppercase tracking-widest w-full justify-center font-montserrat"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />

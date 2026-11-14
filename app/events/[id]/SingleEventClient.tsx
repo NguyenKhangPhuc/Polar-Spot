@@ -40,7 +40,7 @@ export function SingleEventClient({ event, isAdmin, isJudge }: SingleEventClient
   const posterUrl = getPosterUrl(event.poster_path);
 
   return (
-    <div className="w-full min-h-screen bg-[#151312] text-[#e8e1df] font-montserrat overflow-x-hidden py-24 px-6 md:px-16 select-none">
+    <div className="w-full min-h-screen bg-polar-page text-polar-ink font-montserrat overflow-x-hidden py-24 px-6 md:px-16 select-none">
       <div className="max-w-7xl mx-auto flex flex-col gap-6">
         {/* Top Back Navigation */}
         <BackButton fallbackHref="/events" label="BACK" />

@@ -49,13 +49,13 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
       className="lg:col-span-5 flex flex-col gap-6 sticky top-8"
     >
       {/* Detail Specification Panel */}
-      <div className="bg-[#1d1b1a] border border-white/5 rounded-sm overflow-hidden shadow-xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#e8e1df]">
+      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-hidden shadow-xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-polar-ink/10">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-polar-ink">
             Detail Specification
           </span>
           <svg
-            className="w-4 h-4 text-[#00ffec]"
+            className="w-4 h-4 text-polar-accent-text"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -77,24 +77,24 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
 
         <div className="p-6 flex flex-col gap-5">
           {/* Status & Capacity Row */}
-          <div className="grid grid-cols-2 gap-4 pb-4 border-b border-white/5">
+          <div className="grid grid-cols-2 gap-4 pb-4 border-b border-polar-ink/10">
             <div>
-              <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-1">
+              <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                 Status
               </span>
               <span
                 className={`text-[11px] font-mono font-bold ${
-                  isOngoing ? "text-[#00ffec]" : "text-[#83958d]"
+                  isOngoing ? "text-polar-accent-text" : "text-polar-subtle"
                 }`}
               >
                 {event.status?.toUpperCase() ?? "N/A"}
               </span>
             </div>
             <div>
-              <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-1">
+              <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                 Max Capacity
               </span>
-              <span className="text-[11px] font-mono font-bold text-[#00ffec]">
+              <span className="text-[11px] font-mono font-bold text-polar-accent-text">
                 {event.member_per_groups
                   ? `${event.member_per_groups} members / group`
                   : "N/A"}
@@ -104,19 +104,19 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
 
           {/* Execution Timeline */}
           <div>
-            <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-3">
+            <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-3">
               Execution Timeline
             </span>
             <div className="flex flex-col gap-2">
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-[#83958d]">START:</span>
-                <span className="text-[10px] font-mono text-[#b9cbc2]">
+                <span className="text-[9px] font-mono text-polar-subtle">START:</span>
+                <span className="text-[10px] font-mono text-polar-muted">
                   {fmtDate(event.start_date)}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-[#83958d]">END:</span>
-                <span className="text-[10px] font-mono text-[#b9cbc2]">
+                <span className="text-[9px] font-mono text-polar-subtle">END:</span>
+                <span className="text-[10px] font-mono text-polar-muted">
                   {fmtDate(event.end_date)}
                 </span>
               </div>
@@ -124,20 +124,20 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
           </div>
 
           {/* Organized Date and Time */}
-          <div className="pt-4 border-t border-white/5">
-            <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-3">
+          <div className="pt-4 border-t border-polar-ink/10">
+            <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-3">
               Organized Datetime
             </span>
             <div className="flex flex-col gap-2">
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-[#83958d]">DATE:</span>
-                <span className="text-[10px] font-mono text-[#b9cbc2]">
+                <span className="text-[9px] font-mono text-polar-subtle">DATE:</span>
+                <span className="text-[10px] font-mono text-polar-muted">
                   {fmtDate(event.organized_date)}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[9px] font-mono text-[#83958d]">TIME:</span>
-                <span className="text-[10px] font-mono text-[#b9cbc2]">
+                <span className="text-[9px] font-mono text-polar-subtle">TIME:</span>
+                <span className="text-[10px] font-mono text-polar-muted">
                   {fmtTime(event.organized_date)}
                 </span>
               </div>
@@ -152,7 +152,7 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
           {/* Primary Action Button: View Pitching Groups (Judge & Admin) */}
           <Link
             href={`/events/${event.id}/groups`}
-            className="w-full py-3 bg-[#00ffec] hover:brightness-110 text-[#00382b] font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none shadow-[0_0_15px_rgba(0,255,236,0.15)] flex items-center justify-center gap-2"
+            className="w-full py-3 bg-polar-accent hover:brightness-110 text-polar-on-accent font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none shadow-[0_0_15px_rgba(242,126,138,0.15)] flex items-center justify-center gap-2"
           >
             <span>VIEW PITCHING GROUPS</span>
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -163,10 +163,10 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
           {/* Results Action Button: Evaluation Results (Judge & Admin) */}
           <Link
             href={`/events/${event.id}/result`}
-            className="w-full py-3 bg-[#1d1b1a] hover:bg-[#252220] border border-[#00ffec]/40 hover:border-[#00ffec] text-[#00ffec] font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
+            className="w-full py-3 bg-polar-surface hover:bg-polar-surface-hover border border-polar-accent/40 hover:border-polar-accent text-polar-accent-text font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
           >
             <span>EVALUATION RESULTS</span>
-            <svg className="w-3.5 h-3.5 text-[#00ffec]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-3.5 h-3.5 text-polar-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 012-2h2a2 2 0 012 2v6m-6 0h10" />
             </svg>
           </Link>
@@ -176,10 +176,10 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
             <>
               <Link
                 href={`/events/${event.id}/admin/scores`}
-                className="w-full py-3 bg-[#1d1b1a] hover:bg-[#252220] border border-white/10 hover:border-[#00ffec]/30 text-[#b9cbc2] hover:text-[#00ffec] font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
+                className="w-full py-3 bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/15 hover:border-polar-accent/30 text-polar-muted hover:text-polar-accent-text font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
               >
                 <svg
-                  className="w-3.5 h-3.5 text-[#00ffec]"
+                  className="w-3.5 h-3.5 text-polar-accent-text"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -196,10 +196,10 @@ export default function EventSidebar({ event, isAdmin, isJudge }: EventSidebarPr
 
               <Link
                 href={`/events/${event.id}/edit`}
-                className="w-full py-3 bg-[#1d1b1a] hover:bg-[#252220] border border-white/10 hover:border-[#00ffec]/30 text-[#b9cbc2] hover:text-[#00ffec] font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
+                className="w-full py-3 bg-polar-surface hover:bg-polar-surface-hover border border-polar-ink/15 hover:border-polar-accent/30 text-polar-muted hover:text-polar-accent-text font-bold text-xs uppercase tracking-widest text-center transition-all duration-300 rounded-none flex items-center justify-center gap-2"
               >
                 <svg
-                  className="w-3.5 h-3.5 text-[#00ffec]"
+                  className="w-3.5 h-3.5 text-polar-accent-text"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"

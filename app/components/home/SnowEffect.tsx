@@ -38,7 +38,7 @@ export default function SnowEffect() {
       {snowflakes.map((flake) => (
         <div
           key={flake.id}
-          className="snowflake absolute rounded-full bg-[#00ffec]/90 shadow-[0_0_12px_rgba(0,255,236,0.95)]"
+          className="snowflake absolute rounded-full bg-polar-accent/90 shadow-[0_0_12px_rgba(242,126,138,0.95)]"
           style={{
             left: `${flake.left}%`,
             width: `${flake.size}px`,

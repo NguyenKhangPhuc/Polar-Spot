@@ -8,43 +8,43 @@
 @custom-variant dark (&:is(.dark *));
 
 @layer utilities {
-  /* Warm Dark background (#151312) matching ITEE SPOT */
+  /* Page background (light, matches the logo's white background) */
   .polar-snow-bg {
-    background-color: #151312;
+    background-color: var(--polar-page);
     background-attachment: fixed;
     position: relative;
     overflow-x: hidden;
   }
 
-  /* Fullscreen dark overlay background matching screen-bg */
+  /* Fullscreen overlay background */
   .screen-bg {
-    background-color: rgba(21, 19, 18, 0.85);
+    background-color: rgb(244 248 250 / 0.85);
   }
 
-  /* Refined Slate Frost Card with Emerald Accent */
+  /* Frosted card with pink accent on hover */
   .frost-card {
-    background: rgba(29, 27, 26, 0.95);
+    background: rgb(255 255 255 / 0.95);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(58, 74, 68, 0.5);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--polar-line);
+    box-shadow: 0 8px 32px 0 rgb(0 38 58 / 0.12);
     border-radius: 0.125rem;
   }
 
   .frost-card:hover {
-    background: rgba(37, 34, 32, 0.98);
-    border-color: rgba(0, 255, 236, 0.5);
-    box-shadow: 0 12px 36px 0 rgba(0, 255, 236, 0.15);
+    background: #ffffff;
+    border-color: rgb(242 126 138 / 0.6);
+    box-shadow: 0 12px 36px 0 rgb(242 126 138 / 0.2);
   }
 
-  /* Navigation bar warm dark styling */
+  /* Navigation bar */
   .frost-nav {
-    background: #100e0d;
-    border-color: rgba(58, 74, 68, 0.5);
+    background: var(--polar-navy);
+    border-color: rgb(255 255 255 / 0.1);
   }
 }
 
-/* Uiverse Star Rating Component Styling adapted for Cyber-Frost Theme */
+/* Uiverse Star Rating Component Styling adapted for Polar Theme */
 .radio {
   display: flex;
   justify-content: center;
@@ -68,7 +68,7 @@
 }
 
 .radio > label > svg {
-  fill: #334155;
+  fill: var(--polar-line);
   transition: fill 0.3s ease, filter 0.3s ease;
 }
 
@@ -78,7 +78,7 @@
   position: absolute;
   width: 6px;
   height: 6px;
-  background-color: #38bdf8;
+  background-color: var(--polar-accent);
   border-radius: 50%;
   opacity: 0;
   transform: scale(0);
@@ -113,15 +113,15 @@
 
 .radio > label:hover > svg,
 .radio > label:hover ~ label > svg {
-  fill: #38bdf8;
-  filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.9));
+  fill: var(--polar-accent);
+  filter: drop-shadow(0 0 15px rgba(242, 126, 138, 0.9));
   animation: star-shimmer 1s ease infinite alternate;
 }
 
 .radio > input:checked + label > svg,
 .radio > input:checked + label ~ label > svg {
-  fill: #38bdf8;
-  filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.9));
+  fill: var(--polar-accent);
+  filter: drop-shadow(0 0 15px rgba(242, 126, 138, 0.9));
   animation: star-pulse 0.8s infinite alternate;
 }
 
@@ -151,25 +151,25 @@
 
 @keyframes star-shimmer {
   0% {
-    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.5));
+    filter: drop-shadow(0 0 10px rgba(242, 126, 138, 0.5));
   }
   100% {
-    filter: drop-shadow(0 0 20px rgba(56, 189, 248, 1));
+    filter: drop-shadow(0 0 20px rgba(242, 126, 138, 1));
   }
 }
 
 .radio > input:checked + label:hover > svg,
 .radio > input:checked + label:hover ~ label > svg {
-  fill: #0284c7;
+  fill: var(--polar-accent-hover);
 }
 
 .radio > label:hover > svg,
 .radio > label:hover ~ label > svg {
-  fill: #38bdf8;
+  fill: var(--polar-accent);
 }
 
 .radio input:checked ~ label svg {
-  fill: #38bdf8;
+  fill: var(--polar-accent);
 }
 
 /* Falling snow particle animation */
@@ -259,79 +259,78 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --color-highlight: var(--highlight);
+  --color-polar-page: var(--polar-page);
+  --color-polar-surface: var(--polar-surface);
+  --color-polar-surface-hover: var(--polar-surface-hover);
+  --color-polar-sunken: var(--polar-sunken);
+  --color-polar-navy: var(--polar-navy);
+  --color-polar-ink: var(--polar-ink);
+  --color-polar-muted: var(--polar-muted);
+  --color-polar-subtle: var(--polar-subtle);
+  --color-polar-on-navy: var(--polar-on-navy);
+  --color-polar-on-navy-muted: var(--polar-on-navy-muted);
+  --color-polar-accent: var(--polar-accent);
+  --color-polar-accent-hover: var(--polar-accent-hover);
+  --color-polar-accent-text: var(--polar-accent-text);
+  --color-polar-on-accent: var(--polar-on-accent);
+  --color-polar-line: var(--polar-line);
+  --color-polar-line-strong: var(--polar-line-strong);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --brand: oklch(0.623 0.214 259.815);
-  --highlight: oklch(0.852 0.199 91.936);
-}
+  /* Brand palette. Keep in sync with app/constants/design-tokens.ts */
+  --polar-page: #f4f8fa;
+  --polar-surface: #ffffff;
+  --polar-surface-hover: #eaf1f5;
+  --polar-sunken: #eef3f6;
+  --polar-navy: #00263a;
+  --polar-ink: #00263a;
+  --polar-muted: #3f5b6b;
+  --polar-subtle: #567080;
+  --polar-on-navy: #ffffff;
+  --polar-on-navy-muted: #b8c9d3;
+  --polar-accent: #f27e8a;
+  --polar-accent-hover: #e5626f;
+  --polar-accent-text: #c2394b;
+  --polar-on-accent: #00263a;
+  --polar-line: #c9d8e0;
+  --polar-line-strong: #d5e0e7;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --brand: oklch(0.707 0.165 254.624);
-  --highlight: oklch(0.852 0.199 91.936);
+  /* shadcn/ui semantic variables mapped to the palette */
+  --background: var(--polar-page);
+  --foreground: var(--polar-ink);
+  --card: var(--polar-surface);
+  --card-foreground: var(--polar-ink);
+  --popover: var(--polar-surface);
+  --popover-foreground: var(--polar-ink);
+  --primary: var(--polar-navy);
+  --primary-foreground: var(--polar-on-navy);
+  --secondary: var(--polar-surface-hover);
+  --secondary-foreground: var(--polar-ink);
+  --muted: var(--polar-sunken);
+  --muted-foreground: var(--polar-subtle);
+  --accent: var(--polar-surface-hover);
+  --accent-foreground: var(--polar-ink);
+  --destructive: #c62828;
+  --border: var(--polar-line);
+  --input: var(--polar-line);
+  --ring: var(--polar-accent);
+  --chart-1: var(--polar-navy);
+  --chart-2: var(--polar-accent);
+  --chart-3: #3f5b6b;
+  --chart-4: #e5626f;
+  --chart-5: #8fa7b5;
+  --radius: 0.625rem;
+  --sidebar: var(--polar-navy);
+  --sidebar-foreground: var(--polar-on-navy);
+  --sidebar-primary: var(--polar-accent);
+  --sidebar-primary-foreground: var(--polar-on-accent);
+  --sidebar-accent: rgb(255 255 255 / 0.1);
+  --sidebar-accent-foreground: var(--polar-on-navy);
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: var(--polar-accent);
+  --brand: var(--polar-accent);
+  --highlight: var(--polar-accent);
 }
 
 @layer base {
@@ -346,28 +345,27 @@
   }
 }
 
-/* Cyber-Frost Custom Scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #100e0d;
+  background: var(--polar-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b2826;
+  background: var(--polar-line);
   border-radius: 0px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00ffec;
+  background: var(--polar-accent);
 }
 
 /* Firefox scrollbar support */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2b2826 #100e0d;
+  scrollbar-color: var(--polar-line) var(--polar-page);
 }

@@ -14,11 +14,11 @@ export function HeaderSection({ onOpenCreateModal, isAdmin = true }: HeaderSecti
       <BackButton fallbackHref="/" label="BACK" className="mb-0" />
 
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/5 pb-8 mb-2 select-none">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-polar-ink/10 pb-8 mb-2 select-none">
         <div className="flex gap-4 items-stretch">
-          <div className="w-[3px] bg-[#00ffec]" />
+          <div className="w-[3px] bg-polar-accent" />
           <div className="flex flex-col gap-1.5">
-            <h1 className="text-3xl font-extrabold text-[#e8e1df] tracking-tight uppercase leading-tight font-mono">
+            <h1 className="text-3xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-mono">
               GROUPS MANAGEMENT
             </h1>
           </div>
@@ -28,7 +28,7 @@ export function HeaderSection({ onOpenCreateModal, isAdmin = true }: HeaderSecti
           <button
             type="button"
             onClick={onOpenCreateModal}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm text-xs font-bold text-[#00382b] bg-[#00ffec] hover:brightness-110 transition-all shadow-[0_0_15px_rgba(0,255,236,0.15)] uppercase tracking-wider font-mono cursor-pointer self-start md:self-auto"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm text-xs font-bold text-polar-on-accent bg-polar-accent hover:brightness-110 transition-all shadow-[0_0_15px_rgba(242,126,138,0.15)] uppercase tracking-wider font-mono cursor-pointer self-start md:self-auto"
           >
             <span>+ CREATE NEW GROUP</span>
           </button>

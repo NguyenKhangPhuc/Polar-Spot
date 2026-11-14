@@ -11,7 +11,7 @@ interface HeaderSectionProps {
 /**
  * PURPOSE:
  * Renders the top header banner for the Events Explorer portal.
- * Styled after ITEE SPOT's technical console banner with #00ffec accents,
+ * Styled after ITEE SPOT's technical console banner with pink accents, 
  * Montserrat headings, and status indicator.
  */
 export default function HeaderSection({ totalFound }: HeaderSectionProps) {
@@ -25,10 +25,10 @@ export default function HeaderSection({ totalFound }: HeaderSectionProps) {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="bg-[#1d1b1a] border border-white/5 p-8 md:p-10 relative overflow-hidden rounded-sm shadow-xl"
+        className="bg-polar-surface border border-polar-ink/10 p-8 md:p-10 relative overflow-hidden rounded-sm shadow-xl"
       >
         {/* Decorative Background Tech / Snowflake Icon */}
-        <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden sm:block pointer-events-none opacity-10 text-[#00ffec]">
+        <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden sm:block pointer-events-none opacity-10 text-polar-accent-text">
           <svg className="w-32 h-32" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path
               strokeLinecap="round"
@@ -41,12 +41,12 @@ export default function HeaderSection({ totalFound }: HeaderSectionProps) {
 
         <div className="relative z-10 flex flex-col items-start text-left">
           {/* Title */}
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 select-none text-[#e8e1df] font-montserrat">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 select-none text-polar-ink font-montserrat">
             EVENTS
           </h1>
 
           {/* Subtitle */}
-          <p className="text-[#b9cbc2] text-sm md:text-base max-w-2xl leading-relaxed opacity-80">
+          <p className="text-polar-muted text-sm md:text-base max-w-2xl leading-relaxed opacity-80">
             Accessing technical pitching competitions, startup hackathons, and innovation workshops within the Polar Bear ecosystem. Filter your target coordinates below.
           </p>
         </div>

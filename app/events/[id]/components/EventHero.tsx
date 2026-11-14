@@ -31,7 +31,7 @@ export default function EventHero({ event, posterUrl }: EventHeroProps) {
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="relative w-full min-h-[340px] md:min-h-[400px] overflow-hidden rounded-sm border border-white/5 mb-10 flex flex-col justify-end bg-[#100e0d] shadow-2xl group"
+      className="relative w-full min-h-[340px] md:min-h-[400px] overflow-hidden rounded-sm border border-polar-ink/10 mb-10 flex flex-col justify-end bg-polar-sunken shadow-xl group"
     >
       {/* Background Poster Cover & Centered Image */}
       {posterUrl ? (
@@ -58,11 +58,10 @@ export default function EventHero({ event, posterUrl }: EventHeroProps) {
             />
           </div>
           {/* Dark Overlay Gradients for High Contrast */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#151312] via-[#151312]/75 to-[#151312]/35 z-10 pointer-events-none" />
-          <div className="absolute inset-0 bg-black/30 z-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-polar-page via-polar-page/75 to-polar-page/35 z-10 pointer-events-none" />
         </>
       ) : (
-        <div className="absolute inset-0 bg-[#100e0d]" />
+        <div className="absolute inset-0 bg-polar-sunken" />
       )}
 
       {/* Hero Content Overlaid On Top */}
@@ -72,39 +71,39 @@ export default function EventHero({ event, posterUrl }: EventHeroProps) {
           <div
             className={`inline-flex items-center gap-2 font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-bold rounded-sm border backdrop-blur-md ${
               isOngoing
-                ? "bg-[#00ffec]/10 border-[#00ffec]/30 text-[#00ffec]"
-                : "bg-white/5 border-white/10 text-[#83958d]"
+                ? "bg-polar-accent/10 border-polar-accent/30 text-polar-accent-text"
+                : "bg-polar-ink/10 border-polar-ink/15 text-polar-subtle"
             }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                isOngoing ? "bg-[#00ffec] animate-pulse" : "bg-[#83958d]"
+                isOngoing ? "bg-polar-accent animate-pulse" : "bg-polar-subtle"
               }`}
             />
             {isOngoing ? "[ ACTIVE ]" : "[ COMPLETED ]"}
           </div>
 
           {event.member_per_groups && (
-            <span className="font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-bold rounded-sm border bg-[#151312]/80 border-white/10 text-[#00ffec] backdrop-blur-md">
+            <span className="font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-bold rounded-sm border bg-polar-page/80 border-polar-ink/15 text-polar-accent-text backdrop-blur-md">
               MAX {event.member_per_groups} MEMBERS / GROUP
             </span>
           )}
 
           {event.location && (
-            <span className="font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-semibold rounded-sm border bg-[#151312]/80 border-white/10 text-[#b9cbc2] backdrop-blur-md truncate max-w-[220px]">
+            <span className="font-mono text-[9px] px-2.5 py-1 tracking-widest uppercase font-semibold rounded-sm border bg-polar-page/80 border-polar-ink/15 text-polar-muted backdrop-blur-md truncate max-w-[220px]">
               {event.location}
             </span>
           )}
         </div>
 
         {/* Title Overlaid */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-[#e8e1df] font-montserrat drop-shadow-lg">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-polar-ink font-montserrat drop-shadow-lg">
           {eventTitle}
         </h1>
 
         {/* Short Description Overlaid */}
         {event.short_description && (
-          <p className="text-[#b9cbc2] text-sm md:text-base leading-relaxed opacity-90 drop-shadow-md max-w-2xl">
+          <p className="text-polar-muted text-sm md:text-base leading-relaxed opacity-90 drop-shadow-md max-w-2xl">
             {event.short_description}
           </p>
         )}

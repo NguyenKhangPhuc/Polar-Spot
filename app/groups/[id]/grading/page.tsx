@@ -51,7 +51,7 @@ export default async function Page({ params }: PageProps) {
   ]);
 
   return (
-    <div className="w-full min-h-screen bg-[#151312] text-[#e8e1df] font-mono px-6 md:px-16 py-24">
+    <div className="w-full min-h-screen bg-polar-page text-polar-ink font-mono px-6 md:px-16 py-24">
       <div className="max-w-7xl mx-auto flex flex-col">
         <GroupGradingClient
           group={group}

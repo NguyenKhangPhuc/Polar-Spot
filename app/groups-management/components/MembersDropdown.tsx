@@ -60,13 +60,13 @@ export function MembersDropdown({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-sm bg-[#151312] border border-white/10 text-xs font-bold text-[#e8e1df] hover:border-[#00ffec]/40 transition-colors cursor-pointer"
+        className="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-sm bg-polar-page border border-polar-ink/15 text-xs font-bold text-polar-ink hover:border-polar-accent/40 transition-colors cursor-pointer"
       >
         <span>
           {members.length} {members.length === 1 ? "MEMBER" : "MEMBERS"}
         </span>
         <svg
-          className={`w-3.5 h-3.5 text-[#00ffec] transition-transform ${
+          className={`w-3.5 h-3.5 text-polar-accent-text transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
           fill="none"
@@ -90,7 +90,7 @@ export function MembersDropdown({
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute right-0 mt-2 w-72 bg-[#1d1b1a] border border-white/10 rounded-sm shadow-2xl z-30 p-2 space-y-1.5 max-h-60 overflow-y-auto">
+          <div className="absolute right-0 mt-2 w-72 bg-polar-surface border border-polar-ink/15 rounded-sm shadow-2xl z-30 p-2 space-y-1.5 max-h-60 overflow-y-auto">
             {members.length > 0 ? (
               members.map((member) => {
                 const displayName =
@@ -100,14 +100,14 @@ export function MembersDropdown({
                 return (
                   <div
                     key={member.id}
-                    className="flex items-center justify-between gap-2 p-2 rounded-sm bg-[#151312] hover:bg-white/5 border border-white/10 transition-colors"
+                    className="flex items-center justify-between gap-2 p-2 rounded-sm bg-polar-page hover:bg-polar-ink/10 border border-polar-ink/15 transition-colors"
                   >
                     <div className="flex flex-col truncate min-w-0">
-                      <span className="text-xs font-bold text-[#e8e1df] truncate">
+                      <span className="text-xs font-bold text-polar-ink truncate">
                         {displayName}
                       </span>
                       {member.member_email && (
-                        <span className="text-[10px] text-[#83958d] truncate">
+                        <span className="text-[10px] text-polar-subtle truncate">
                           {member.member_email}
                         </span>
                       )}
@@ -117,7 +117,7 @@ export function MembersDropdown({
                       type="button"
                       disabled={isRemoving}
                       onClick={() => handleRemoveMember(member.id)}
-                      className="px-2 py-1 rounded-sm text-[10px] font-bold text-red-300 hover:text-red-100 bg-red-950/40 hover:bg-red-900/60 border border-red-500/30 transition-colors uppercase shrink-0 cursor-pointer disabled:opacity-50"
+                      className="px-2 py-1 rounded-sm text-[10px] font-bold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-500/30 transition-colors uppercase shrink-0 cursor-pointer disabled:opacity-50"
                     >
                       {isRemoving ? "REMOVING..." : "REMOVE"}
                     </button>
@@ -125,7 +125,7 @@ export function MembersDropdown({
                 );
               })
             ) : (
-              <div className="p-3 text-center text-xs text-[#83958d]">
+              <div className="p-3 text-center text-xs text-polar-subtle">
                 NO MEMBERS IN GROUP
               </div>
             )}

@@ -66,7 +66,7 @@ export function ToolbarSeparator({
 
 // From toggleVariants
 const toolbarButtonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-[color,box-shadow] text-slate-200 hover:bg-white/10 hover:text-white focus-visible:border-white/40 focus-visible:ring-2 focus-visible:ring-white/20 disabled:pointer-events-none disabled:opacity-50 aria-checked:bg-white/20 aria-checked:text-white [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-[color,box-shadow] text-slate-200 hover:bg-polar-ink/15 hover:text-white focus-visible:border-polar-ink/40 focus-visible:ring-2 focus-visible:ring-polar-ink/20 disabled:pointer-events-none disabled:opacity-50 aria-checked:bg-polar-ink/20 aria-checked:text-white [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     defaultVariants: {
       size: 'default',

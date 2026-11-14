@@ -83,7 +83,7 @@ export function EditFeedbackModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md select-none font-mono">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-polar-navy/70 backdrop-blur-md select-none font-mono">
           {/* Backdrop Click Listener */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -120,7 +120,7 @@ export function EditFeedbackModal({
               <button
                 type="button"
                 onClick={onClose}
-                className={`p-1.5 rounded-sm ${tw.text.subMuted} hover:${tw.text.primary} hover:bg-white/5 transition-colors cursor-pointer`}
+                className={`p-1.5 rounded-sm ${tw.text.subMuted} hover:${tw.text.primary} hover:bg-polar-ink/10 transition-colors cursor-pointer`}
                 aria-label="Close Modal"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -149,7 +149,7 @@ export function EditFeedbackModal({
                   className={`w-full ${tw.bg.surfaceInput} ${tw.radius.button} px-4 py-2.5 text-xs outline-none transition-colors font-mono`}
                 />
                 {errors.display_name && (
-                  <span className="text-red-400 text-[10px] font-mono">
+                  <span className="text-red-600 text-[10px] font-mono">
                     {errors.display_name.message}
                   </span>
                 )}
@@ -177,7 +177,7 @@ export function EditFeedbackModal({
                   className={`w-full ${tw.bg.surfaceInput} ${tw.radius.button} p-4 text-xs outline-none transition-colors font-mono leading-relaxed resize-y min-h-[140px]`}
                 />
                 {errors.description && (
-                  <span className="text-red-400 text-[10px] font-mono">
+                  <span className="text-red-600 text-[10px] font-mono">
                     {errors.description.message}
                   </span>
                 )}
@@ -189,7 +189,7 @@ export function EditFeedbackModal({
                   type="button"
                   onClick={onClose}
                   disabled={isSubmitting}
-                  className={`px-4 py-2.5 ${tw.radius.button} text-xs font-mono text-[#83958d] hover:text-[#e8e1df] border border-white/10 hover:border-white/20 transition-colors uppercase tracking-wider font-bold cursor-pointer disabled:opacity-50`}
+                  className={`px-4 py-2.5 ${tw.radius.button} text-xs font-mono text-polar-subtle hover:text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 transition-colors uppercase tracking-wider font-bold cursor-pointer disabled:opacity-50`}
                 >
                   CANCEL
                 </button>

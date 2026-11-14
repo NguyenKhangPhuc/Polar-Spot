@@ -34,10 +34,10 @@ export function GroupFilterControls({
   };
 
   return (
-    <div className="bg-[#1d1b1a] border border-white/5 rounded-sm p-6 flex flex-col gap-5 select-none shadow-xl">
+    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-5 select-none shadow-xl">
       {/* Search Input for Group Name */}
       <div className="flex flex-col gap-1.5 w-full">
-        <span className="text-[7.5px] font-mono text-[#83958d] uppercase tracking-widest font-bold">
+        <span className="text-[7.5px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
           SEARCH GROUP NAME / DESCRIPTION
         </span>
         <div className="relative flex items-center w-full">
@@ -47,10 +47,10 @@ export function GroupFilterControls({
             placeholder="Search by group name or description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-[#151312] text-[#e8e1df] border border-white/5 font-mono text-xs pl-10 pr-3 py-3 rounded-sm outline-none focus:border-[#00ffec]/50 transition-colors w-full placeholder:text-[#83958d]/50"
+            className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs pl-10 pr-3 py-3 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full placeholder:text-polar-subtle/50"
           />
           <svg
-            className="w-4 h-4 absolute left-3 text-[#00ffec] pointer-events-none"
+            className="w-4 h-4 absolute left-3 text-polar-accent-text pointer-events-none"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -69,14 +69,14 @@ export function GroupFilterControls({
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-4 w-full items-end">
         {/* Event Selector Filter (md:col-span-5) */}
         <div className="flex flex-col gap-1.5 w-full md:col-span-5">
-          <span className="text-[7.5px] font-mono text-[#83958d] uppercase tracking-widest font-bold">
+          <span className="text-[7.5px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
             FILTER BY EVENT
           </span>
           <div className="relative flex items-center w-full">
             <select
               value={selectedEventFilter}
               onChange={(e) => setSelectedEventFilter(e.target.value)}
-              className="bg-[#151312] text-[#e8e1df] border border-white/5 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-[#00ffec]/50 transition-colors w-full appearance-none cursor-pointer uppercase"
+              className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
             >
               <option value="all">ALL EVENTS</option>
               {eventsList.map((event) => {
@@ -94,7 +94,7 @@ export function GroupFilterControls({
               })}
             </select>
             <svg
-              className="w-4 h-4 absolute right-2.5 text-[#83958d] pointer-events-none"
+              className="w-4 h-4 absolute right-2.5 text-polar-subtle pointer-events-none"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -111,20 +111,20 @@ export function GroupFilterControls({
 
         {/* Sort Direction Select (md:col-span-5) */}
         <div className="flex flex-col gap-1.5 w-full md:col-span-5">
-          <span className="text-[7.5px] font-mono text-[#83958d] uppercase tracking-widest font-bold">
+          <span className="text-[7.5px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
             SORT BY NAME
           </span>
           <div className="relative flex items-center w-full">
             <select
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-              className="bg-[#151312] text-[#e8e1df] border border-white/5 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-[#00ffec]/50 transition-colors w-full appearance-none cursor-pointer uppercase"
+              className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
             >
               <option value="asc">A - Z (ASCENDING)</option>
               <option value="desc">Z - A (DESCENDING)</option>
             </select>
             <svg
-              className="w-4 h-4 absolute right-2.5 text-[#83958d] pointer-events-none"
+              className="w-4 h-4 absolute right-2.5 text-polar-subtle pointer-events-none"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -145,12 +145,12 @@ export function GroupFilterControls({
             <button
               type="button"
               onClick={resetFilters}
-              className="w-full py-3 px-3 bg-[#151312] hover:bg-[#00ffec]/10 text-[#00ffec] border border-[#00ffec]/30 font-mono text-xs font-bold uppercase tracking-wider rounded-sm transition-colors text-center cursor-pointer"
+              className="w-full py-3 px-3 bg-polar-page hover:bg-polar-accent/10 text-polar-accent-text border border-polar-accent/30 font-mono text-xs font-bold uppercase tracking-wider rounded-sm transition-colors text-center cursor-pointer"
             >
               RESET
             </button>
           ) : (
-            <div className="w-full py-3 text-center text-[10px] font-mono text-[#83958d]/50 uppercase tracking-widest">
+            <div className="w-full py-3 text-center text-[10px] font-mono text-polar-subtle/50 uppercase tracking-widest">
               [DEFAULT]
             </div>
           )}

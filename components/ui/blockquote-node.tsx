@@ -6,7 +6,7 @@ export function BlockquoteElement(props: PlateElementProps) {
   return (
     <PlateElement
       as="blockquote"
-      className="my-3 border-l-2 border-[#00ffec] bg-[#00ffec]/5 pl-4 pr-3 py-2 text-[#b9cbc2] italic rounded-r-sm"
+      className="my-3 border-l-2 border-polar-accent bg-polar-accent/5 pl-4 pr-3 py-2 text-polar-muted italic rounded-r-sm"
       {...props}
     />
   );

@@ -21,10 +21,10 @@ export function EventsTable({
   isAdmin = false,
 }: EventsTableProps) {
   return (
-    <div className="bg-[#1d1b1a] border border-white/5 rounded-sm overflow-x-auto shadow-xl">
-      <table className="w-full border-collapse font-mono text-[10px] text-[#b9cbc2] text-left min-w-[1250px]">
+    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+      <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[1250px]">
         <thead>
-          <tr className="border-b border-white/5 bg-[#151312] text-[#83958d] select-none text-[8.5px] uppercase tracking-wider font-bold">
+          <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
             <th className="p-4 text-center w-14">NO</th>
             <th className="p-4 min-w-[220px]">EVENT TITLE</th>
             <th className="p-4 text-center w-36">STATUS</th>
@@ -69,23 +69,23 @@ export function EventsTable({
                 return (
                   <tr
                     key={event.id}
-                    className="border-b border-white/5 last:border-0 hover:bg-white/[0.01] transition-colors group"
+                    className="border-b border-polar-ink/10 last:border-0 hover:bg-polar-ink/[0.04] transition-colors group"
                   >
                     {/* Index */}
-                    <td className="p-4 text-center font-bold text-[#83958d]">
+                    <td className="p-4 text-center font-bold text-polar-subtle">
                       {String(startIndex + index + 1).padStart(3, "0")}
                     </td>
 
                     {/* Event Title */}
-                    <td className="p-4 text-[#e8e1df] font-bold max-w-[260px] truncate">
+                    <td className="p-4 text-polar-ink font-bold max-w-[260px] truncate">
                       <Link
                         href={`/events/${event.id}`}
-                        className="hover:text-[#00ffec] hover:underline transition-colors flex items-center gap-1.5"
+                        className="hover:text-polar-accent-text hover:underline transition-colors flex items-center gap-1.5"
                         title="View Event Details"
                       >
                         <span className="truncate">{eventTitle}</span>
                         <svg
-                          className="w-3.5 h-3.5 text-[#00ffec] opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+                          className="w-3.5 h-3.5 text-polar-accent-text opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
@@ -111,22 +111,22 @@ export function EventsTable({
                     </td>
 
                     {/* Start Date */}
-                    <td className="p-4 text-[#83958d] whitespace-nowrap">
+                    <td className="p-4 text-polar-subtle whitespace-nowrap">
                       {formatDate(event.start_date)}
                     </td>
 
                     {/* End Date */}
-                    <td className="p-4 text-[#83958d] whitespace-nowrap">
+                    <td className="p-4 text-polar-subtle whitespace-nowrap">
                       {formatDate(event.end_date)}
                     </td>
 
                     {/* Organized Datetime */}
-                    <td className="p-4 text-[#83958d] whitespace-nowrap">
+                    <td className="p-4 text-polar-subtle whitespace-nowrap">
                       {formatDateTime(event.organized_date)}
                     </td>
 
                     {/* Location */}
-                    <td className="p-4 text-[#b9cbc2] max-w-[180px] truncate uppercase">
+                    <td className="p-4 text-polar-muted max-w-[180px] truncate uppercase">
                       {typeof event.location === "string" && event.location.trim()
                         ? event.location
                         : "NOT SPECIFIED"}
@@ -138,7 +138,7 @@ export function EventsTable({
                         {/* View Event Details */}
                         <Link
                           href={`/events/${event.id}`}
-                          className="px-2.5 py-1.5 rounded-sm bg-[#00ffec] hover:brightness-110 text-[#00382b] font-bold text-[9px] uppercase tracking-wider transition-all"
+                          className="px-2.5 py-1.5 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent font-bold text-[9px] uppercase tracking-wider transition-all"
                           title="View Details"
                         >
                           VIEW
@@ -147,7 +147,7 @@ export function EventsTable({
                         {/* View Event Pitching Groups */}
                         <Link
                           href={`/events/${event.id}/groups`}
-                          className="px-2.5 py-1.5 rounded-sm bg-[#151312] hover:bg-[#252220] text-[#b9cbc2] hover:text-[#00ffec] border border-white/10 hover:border-[#00ffec]/40 text-[9px] font-bold uppercase tracking-wider transition-all"
+                          className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-muted hover:text-polar-accent-text border border-polar-ink/15 hover:border-polar-accent/40 text-[9px] font-bold uppercase tracking-wider transition-all"
                           title="View Groups"
                         >
                           GROUPS
@@ -156,7 +156,7 @@ export function EventsTable({
                         {/* View Event Result */}
                         <Link
                           href={`/events/${event.id}/result`}
-                          className="px-2.5 py-1.5 rounded-sm bg-[#151312] hover:bg-[#252220] text-[#00ffec] border border-[#00ffec]/30 hover:border-[#00ffec] text-[9px] font-bold uppercase tracking-wider transition-all"
+                          className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 hover:border-polar-accent text-[9px] font-bold uppercase tracking-wider transition-all"
                           title="View Event Result"
                         >
                           RESULT
@@ -166,7 +166,7 @@ export function EventsTable({
                         {isAdmin && (
                           <Link
                             href={`/events/${event.id}/admin/scores`}
-                            className="px-2.5 py-1.5 rounded-sm bg-[#151312] hover:bg-[#252220] text-[#00ffec] border border-[#00ffec]/30 hover:border-[#00ffec] text-[9px] font-bold uppercase tracking-wider transition-all"
+                            className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 hover:border-polar-accent text-[9px] font-bold uppercase tracking-wider transition-all"
                             title="View Admin Scores"
                           >
                             SCORES
@@ -177,7 +177,7 @@ export function EventsTable({
                         {isAdmin && (
                           <Link
                             href={`/events/${event.id}/edit`}
-                            className="px-2.5 py-1.5 rounded-sm bg-[#151312] hover:bg-[#252220] text-[#e8e1df] border border-white/10 hover:border-[#00ffec]/40 text-[9px] font-bold uppercase tracking-wider transition-all"
+                            className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-accent/40 text-[9px] font-bold uppercase tracking-wider transition-all"
                             title="Edit Event"
                           >
                             EDIT
@@ -192,7 +192,7 @@ export function EventsTable({
               <tr>
                 <td
                   colSpan={8}
-                  className="p-12 text-center text-[#83958d] select-none text-xs font-mono"
+                  className="p-12 text-center text-polar-subtle select-none text-xs font-mono"
                 >
                   NO EVENT REGISTRY ENTRIES MATCHING ACTIVE FILTER PARAMETERS
                 </td>

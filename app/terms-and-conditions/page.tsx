@@ -57,28 +57,28 @@ const termsSections: TermSection[] = [
         </p>
         <ul className="space-y-2.5">
           <li className="flex items-start gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00ffec] shrink-0 mt-1.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-polar-accent shrink-0 mt-1.5" />
             <div>
-              <span className="font-semibold text-[#e8e1df]">Team and Project Profiles: </span>
-              <span className="text-[#b9cbc2]">
+              <span className="font-semibold text-polar-ink">Team and Project Profiles: </span>
+              <span className="text-polar-muted">
                 Team names, member rosters, project descriptions, and submitted pitch links are maintained on the platform to ensure transparency and public visibility for visitors.
               </span>
             </div>
           </li>
           <li className="flex items-start gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00ffec] shrink-0 mt-1.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-polar-accent shrink-0 mt-1.5" />
             <div>
-              <span className="font-semibold text-[#e8e1df]">Scores &amp; Feedback Policy: </span>
-              <span className="text-[#b9cbc2]">
+              <span className="font-semibold text-polar-ink">Scores &amp; Feedback Policy: </span>
+              <span className="text-polar-muted">
                 Constructive feedback and qualitative commentary from judges may be made public to foster learning and engagement. In contrast, all numerical evaluation scores, individual judge ratings, criteria grades, and aggregated score calculations are strictly confidential and will not be published publicly.
               </span>
             </div>
           </li>
           <li className="flex items-start gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00ffec] shrink-0 mt-1.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-polar-accent shrink-0 mt-1.5" />
             <div>
-              <span className="font-semibold text-[#e8e1df]">Content Lawfulness: </span>
-              <span className="text-[#b9cbc2]">
+              <span className="font-semibold text-polar-ink">Content Lawfulness: </span>
+              <span className="text-polar-muted">
                 Users warrant that all submitted media and information do not infringe third-party intellectual property rights, contain malicious code, or violate Finnish law.
               </span>
             </div>
@@ -99,7 +99,7 @@ const termsSections: TermSection[] = [
           Personal data collection and processing on Polar-Spot is governed strictly in compliance with the General Data Protection Regulation (GDPR) and Finnish data protection legislation. For detailed information regarding data processing, storage, and your statutory rights, please review our{" "}
           <Link
             href="/privacy-policy"
-            className="text-[#00ffec] hover:underline font-semibold"
+            className="text-polar-accent-text hover:underline font-semibold"
           >
             Privacy Policy
           </Link>
@@ -139,7 +139,7 @@ const termsSections: TermSection[] = [
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="w-full min-h-screen bg-[#151312] text-[#e8e1df] font-montserrat py-24 px-6 md:px-16 select-none">
+    <div className="w-full min-h-screen bg-polar-page text-polar-ink font-montserrat py-24 px-6 md:px-16 select-none">
       <div className="max-w-4xl mx-auto flex flex-col gap-12">
         {/* Top Back Navigation */}
         <div>
@@ -147,17 +147,17 @@ export default function TermsAndConditionsPage() {
         </div>
 
         {/* Page Header Banner */}
-        <div className="border-b border-white/5 pb-10">
+        <div className="border-b border-polar-ink/10 pb-10">
           <div className="flex gap-4 items-stretch">
-            <div className="w-[3px] bg-[#00ffec] shrink-0" />
+            <div className="w-[3px] bg-polar-accent shrink-0" />
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-[#00ffec] tracking-[0.25em] uppercase font-bold">
+              <span className="text-[10px] font-mono text-polar-accent-text tracking-[0.25em] uppercase font-bold">
                 LEGAL PROTOCOL // BUSINESSOULU
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#e8e1df] tracking-tight uppercase leading-tight font-montserrat">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-montserrat">
                 Terms &amp; Conditions
               </h1>
-              <p className="text-sm sm:text-base text-[#b9cbc2] max-w-2xl leading-relaxed opacity-90 font-sans pt-1">
+              <p className="text-sm sm:text-base text-polar-muted max-w-2xl leading-relaxed opacity-90 font-sans pt-1">
                 These Terms and Conditions govern the access and use of Polar-Spot, the event management and team data visibility platform managed by BusinessOulu.
               </p>
             </div>
@@ -169,62 +169,62 @@ export default function TermsAndConditionsPage() {
           {termsSections.map((section) => (
             <section
               key={section.index}
-              className="bg-[#1d1b1a] border border-white/5 rounded-sm p-6 sm:p-8 shadow-xl space-y-4 hover:border-white/10 transition-colors"
+              className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 sm:p-8 shadow-xl space-y-4 hover:border-polar-ink/15 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ffec] tabular-nums">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-polar-accent-text tabular-nums">
                   {String(section.index).padStart(2, "0")}
                 </span>
-                <h2 className="text-base sm:text-lg font-bold text-[#e8e1df] font-montserrat uppercase tracking-wide">
+                <h2 className="text-base sm:text-lg font-bold text-polar-ink font-montserrat uppercase tracking-wide">
                   {section.title}
                 </h2>
               </div>
-              <div className="text-xs sm:text-sm text-[#b9cbc2] leading-relaxed font-sans opacity-90 pl-1 border-t border-white/5 pt-4">
+              <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/10 pt-4">
                 {section.content}
               </div>
             </section>
           ))}
 
           {/* Contact Section Card */}
-          <section className="bg-[#1d1b1a] border border-[#00ffec]/30 rounded-sm p-6 sm:p-8 shadow-xl space-y-4">
+          <section className="bg-polar-surface border border-polar-accent/30 rounded-sm p-6 sm:p-8 shadow-xl space-y-4">
             <div className="flex items-center gap-3">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ffec] tabular-nums">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-polar-accent-text tabular-nums">
                 09
               </span>
-              <h2 className="text-base sm:text-lg font-bold text-[#e8e1df] font-montserrat uppercase tracking-wide">
+              <h2 className="text-base sm:text-lg font-bold text-polar-ink font-montserrat uppercase tracking-wide">
                 Contact &amp; Inquiries
               </h2>
             </div>
-            <div className="text-xs sm:text-sm text-[#b9cbc2] leading-relaxed font-sans opacity-90 pl-1 border-t border-white/5 pt-4 space-y-3">
+            <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/10 pt-4 space-y-3">
               <p>
                 If you have questions regarding these Terms and Conditions or the platform policies, please contact the managing team:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 font-mono text-xs">
-                <div className="p-4 rounded-sm bg-[#151312] border border-white/5 space-y-1">
-                  <span className="text-[9px] text-[#83958d] uppercase tracking-wider block">
+                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
+                  <span className="text-[9px] text-polar-subtle uppercase tracking-wider block">
                     Managing Organizer
                   </span>
-                  <p className="font-bold text-[#e8e1df]">BusinessOulu</p>
-                  <p className="text-[#b9cbc2]">BusinessAsema, Uusikatu 52</p>
-                  <p className="text-[#b9cbc2]">FI-90100 Oulu, Finland</p>
+                  <p className="font-bold text-polar-ink">BusinessOulu</p>
+                  <p className="text-polar-muted">BusinessAsema, Uusikatu 52</p>
+                  <p className="text-polar-muted">FI-90100 Oulu, Finland</p>
                   <a
                     href="mailto:info@businessoulu.com"
-                    className="text-[#00ffec] hover:underline block pt-1"
+                    className="text-polar-accent-text hover:underline block pt-1"
                   >
                     info@businessoulu.com
                   </a>
                 </div>
 
-                <div className="p-4 rounded-sm bg-[#151312] border border-white/5 space-y-1">
-                  <span className="text-[9px] text-[#83958d] uppercase tracking-wider block">
+                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/10 space-y-1">
+                  <span className="text-[9px] text-polar-subtle uppercase tracking-wider block">
                     Platform Developer
                   </span>
-                  <p className="font-bold text-[#e8e1df]">Phuc Nguyen</p>
-                  <p className="text-[#b9cbc2]">Main Developer</p>
-                  <p className="text-[#b9cbc2]">University of Oulu</p>
+                  <p className="font-bold text-polar-ink">Phuc Nguyen</p>
+                  <p className="text-polar-muted">Main Developer</p>
+                  <p className="text-polar-muted">University of Oulu</p>
                   <a
                     href="mailto:Phuc.Nguyen@student.oulu.fi"
-                    className="text-[#00ffec] hover:underline block pt-1"
+                    className="text-polar-accent-text hover:underline block pt-1"
                   >
                     Phuc.Nguyen@student.oulu.fi
                   </a>
@@ -235,20 +235,20 @@ export default function TermsAndConditionsPage() {
         </div>
 
         {/* Bottom Cross-links Navigation */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/5 text-xs font-mono">
-          <span className="text-[#83958d] uppercase tracking-wider">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-polar-ink/10 text-xs font-mono">
+          <span className="text-polar-subtle uppercase tracking-wider">
             Polar-Spot // BusinessOulu Event Platform
           </span>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="text-[#00ffec] hover:underline uppercase tracking-wider"
+              className="text-polar-accent-text hover:underline uppercase tracking-wider"
             >
               Privacy Policy &rarr;
             </Link>
             <Link
               href="/about"
-              className="text-[#b9cbc2] hover:text-[#00ffec] uppercase tracking-wider"
+              className="text-polar-muted hover:text-polar-accent-text uppercase tracking-wider"
             >
               About Platform &rarr;
             </Link>

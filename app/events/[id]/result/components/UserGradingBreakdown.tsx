@@ -138,11 +138,11 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
 
   if (!data || data.length === 0) {
     return (
-      <div className="bg-[#1d1b1a] border border-white/5 rounded-sm p-8 text-center space-y-2 shadow-xl font-mono">
-        <p className="text-xs font-bold text-[#e8e1df] uppercase tracking-wider">
+      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-8 text-center space-y-2 shadow-xl font-mono">
+        <p className="text-xs font-bold text-polar-ink uppercase tracking-wider">
           NO USER EVALUATION RECORDS AVAILABLE
         </p>
-        <p className="text-[10px] text-[#83958d]">
+        <p className="text-[10px] text-polar-subtle">
           Evaluator scoring records will appear here once submitted.
         </p>
       </div>
@@ -152,13 +152,13 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
   return (
     <div className="flex flex-col gap-10 font-mono">
       {/* Section Header */}
-      <div className="flex items-center gap-3 border-b border-white/5 pb-4 select-none">
-        <div className="w-[3px] h-8 bg-[#00ffec]" />
+      <div className="flex items-center gap-3 border-b border-polar-ink/10 pb-4 select-none">
+        <div className="w-[3px] h-8 bg-polar-accent" />
         <div className="flex flex-col">
-          <h2 className="text-xl font-extrabold text-[#e8e1df] tracking-tight uppercase">
+          <h2 className="text-xl font-extrabold text-polar-ink tracking-tight uppercase">
             User Evaluation Breakdown
           </h2>
-          <span className="text-[9px] text-[#83958d] uppercase tracking-widest">
+          <span className="text-[9px] text-polar-subtle uppercase tracking-widest">
             Detailed criteria grades and evaluator matrix across registered teams
           </span>
         </div>
@@ -167,17 +167,17 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
       {/* ========================================================================= */}
       {/* TABLE 1: Filter by User -> User, Group, Criteria Grades, Final Score */}
       {/* ========================================================================= */}
-      <div className="bg-[#1d1b1a] border border-white/5 rounded-sm p-5 sm:p-6 flex flex-col gap-5 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#00ffec]/50" />
+      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-5 sm:p-6 flex flex-col gap-5 shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent/50" />
 
         {/* Filter Controls & Subsection Header */}
-        <div className="flex flex-col gap-4 border-b border-white/5 pb-4">
+        <div className="flex flex-col gap-4 border-b border-polar-ink/10 pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-baseline gap-2.5">
-              <span className="text-xs font-bold text-[#e8e1df] uppercase tracking-wider">
+              <span className="text-xs font-bold text-polar-ink uppercase tracking-wider">
                 Evaluator Criteria Breakdown
               </span>
-              <span className="text-[10px] text-[#83958d]">
+              <span className="text-[10px] text-polar-subtle">
                 ({filteredAndSortedRows.length} {filteredAndSortedRows.length === 1 ? "RECORD" : "RECORDS"})
               </span>
             </div>
@@ -186,7 +186,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
             <div className="flex items-center gap-2">
               <label
                 htmlFor="user-evaluator-filter"
-                className="text-[7.5px] font-bold text-[#83958d] uppercase tracking-widest shrink-0"
+                className="text-[7.5px] font-bold text-polar-subtle uppercase tracking-widest shrink-0"
               >
                 EVALUATOR:
               </label>
@@ -195,7 +195,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                   id="user-evaluator-filter"
                   value={selectedUser}
                   onChange={(e) => setSelectedUser(e.target.value)}
-                  className="bg-[#151312] text-[#e8e1df] border border-white/5 font-mono text-xs p-2.5 pr-8 rounded-sm outline-none focus:border-[#00ffec]/50 transition-colors appearance-none cursor-pointer uppercase font-bold"
+                  className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs p-2.5 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors appearance-none cursor-pointer uppercase font-bold"
                 >
                   <option value="ALL">ALL EVALUATORS ({uniqueUsers.length})</option>
                   {uniqueUsers.map((user) => (
@@ -205,7 +205,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                   ))}
                 </select>
                 <svg
-                  className="w-3.5 h-3.5 absolute right-2.5 text-[#83958d] pointer-events-none"
+                  className="w-3.5 h-3.5 absolute right-2.5 text-polar-subtle pointer-events-none"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -225,10 +225,10 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search evaluator or group name..."
-                className="w-full bg-[#151312] text-[#e8e1df] border border-white/5 rounded-sm pl-9 pr-4 py-2 text-xs outline-none focus:border-[#00ffec]/50 transition-colors font-mono placeholder:text-[#83958d]/50"
+                className="w-full bg-polar-page text-polar-ink border border-polar-ink/10 rounded-sm pl-9 pr-4 py-2 text-xs outline-none focus:border-polar-accent/50 transition-colors font-mono placeholder:text-polar-subtle/50"
               />
               <svg
-                className="w-3.5 h-3.5 absolute left-3 text-[#00ffec] pointer-events-none"
+                className="w-3.5 h-3.5 absolute left-3 text-polar-accent-text pointer-events-none"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -244,14 +244,14 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
 
             {/* Sort Selector */}
             <div className="flex items-center gap-2 shrink-0">
-              <label className="text-[7.5px] font-mono text-[#83958d] uppercase font-bold tracking-widest">
+              <label className="text-[7.5px] font-mono text-polar-subtle uppercase font-bold tracking-widest">
                 SORT BY:
               </label>
               <div className="relative flex items-center">
                 <select
                   value={table1Sort}
                   onChange={(e) => setTable1Sort(e.target.value as Table1SortOption)}
-                  className="bg-[#151312] text-[#e8e1df] border border-white/5 rounded-sm p-2 pr-8 text-xs font-bold font-mono outline-none uppercase cursor-pointer focus:border-[#00ffec]/50 appearance-none"
+                  className="bg-polar-page text-polar-ink border border-polar-ink/10 rounded-sm p-2 pr-8 text-xs font-bold font-mono outline-none uppercase cursor-pointer focus:border-polar-accent/50 appearance-none"
                 >
                   <option value="score_desc">FINAL SCORE (HIGH TO LOW)</option>
                   <option value="score_asc">FINAL SCORE (LOW TO HIGH)</option>
@@ -261,7 +261,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                   <option value="group_desc">GROUP NAME (Z - A)</option>
                 </select>
                 <svg
-                  className="w-3.5 h-3.5 absolute right-2 text-[#83958d] pointer-events-none"
+                  className="w-3.5 h-3.5 absolute right-2 text-polar-subtle pointer-events-none"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -279,10 +279,10 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
         </div>
 
         {/* Table 1 Data View */}
-        <div className="bg-[#1d1b1a] border border-white/5 rounded-sm overflow-x-auto shadow-xl">
-          <table className="w-full border-collapse font-mono text-[10px] text-[#b9cbc2] text-left min-w-[750px]">
+        <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+          <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[750px]">
             <thead>
-              <tr className="border-b border-white/5 bg-[#151312] text-[#83958d] select-none text-[8.5px] uppercase tracking-wider font-bold">
+              <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
                 <th className="p-4 font-bold text-center w-14">NO</th>
                 <th className="p-4 font-bold min-w-[160px]">EVALUATOR</th>
                 <th className="p-4 font-bold min-w-[160px]">GROUP</th>
@@ -293,12 +293,12 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                   >
                     <div className="flex flex-col items-center justify-start text-center w-full">
                       <span
-                        className="block font-bold text-[#83958d] text-[8.5px] uppercase tracking-wider text-center"
+                        className="block font-bold text-polar-subtle text-[8.5px] uppercase tracking-wider text-center"
                         title={crit.name}
                       >
                         {crit.name.toUpperCase()}
                       </span>
-                      <span className="block text-[7.5px] font-medium text-[#83958d]/70 mt-0.5 text-center uppercase tracking-widest">
+                      <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
                         GRADE
                       </span>
                     </div>
@@ -318,20 +318,20 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                     <tr
                       key={`${item.user_id}_${item.group_id}_${index}`}
                       onClick={() => item.group_id && router.push(`/groups/${item.group_id}/grading`)}
-                      className="border-b border-white/5 last:border-0 hover:bg-white/[0.04] transition-colors cursor-pointer group select-none"
+                      className="border-b border-polar-ink/10 last:border-0 hover:bg-polar-ink/[0.04] transition-colors cursor-pointer group select-none"
                     >
                       {/* Index / NO */}
-                      <td className="p-4 text-center font-bold text-[#83958d]">
+                      <td className="p-4 text-center font-bold text-polar-subtle">
                         {String(index + 1).padStart(3, "0")}
                       </td>
 
                       {/* Column 1: Evaluator Full Name */}
-                      <td className="p-4 font-bold text-[#e8e1df] whitespace-nowrap">
+                      <td className="p-4 font-bold text-polar-ink whitespace-nowrap">
                         {evaluatorName}
                       </td>
 
                       {/* Column 2: Group Name */}
-                      <td className="p-4 text-[#b9cbc2] group-hover:text-[#00ffec] transition-colors font-medium whitespace-nowrap">
+                      <td className="p-4 text-polar-muted group-hover:text-polar-accent-text transition-colors font-medium whitespace-nowrap">
                         {groupName}
                       </td>
 
@@ -347,11 +347,11 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                             className="p-4 text-center whitespace-nowrap"
                           >
                             {hasGrade ? (
-                              <span className="font-bold text-[10px] text-[#e8e1df]">
+                              <span className="font-bold text-[10px] text-polar-ink">
                                 {formatScore(grade, 2)}
                               </span>
                             ) : (
-                              <span className="text-[#83958d]/50 text-[9px]">-</span>
+                              <span className="text-polar-subtle/50 text-[9px]">-</span>
                             )}
                           </td>
                         );
@@ -359,7 +359,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
 
                       {/* Column Final: Final Score */}
                       <td className="p-4 text-center w-36 whitespace-nowrap font-bold">
-                        <span className="inline-block px-3 py-1 rounded-sm bg-[#151312] border border-white/5 text-[#00ffec] font-bold text-[9px] shadow-sm">
+                        <span className="inline-block px-3 py-1 rounded-sm bg-polar-page border border-polar-ink/10 text-polar-accent-text font-bold text-[9px] shadow-sm">
                           {finalScore}
                         </span>
                       </td>
@@ -370,7 +370,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                 <tr>
                   <td
                     colSpan={4 + uniqueCriteria.length}
-                    className="p-12 text-center text-[#83958d] select-none text-xs font-mono"
+                    className="p-12 text-center text-polar-subtle select-none text-xs font-mono"
                   >
                     NO EVALUATION RECORDS MATCH THE SELECTED EVALUATOR OR SEARCH QUERY
                   </td>
@@ -384,16 +384,16 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
       {/* ========================================================================= */}
       {/* TABLE 2: Filter by Group -> Group Name, Evaluator 1..n Final Scores */}
       {/* ========================================================================= */}
-      <div className="bg-[#1d1b1a] border border-white/5 rounded-sm p-5 sm:p-6 flex flex-col gap-5 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#00ffec]/50" />
+      <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-5 sm:p-6 flex flex-col gap-5 shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent/50" />
 
         {/* Filter Controls & Subsection Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-polar-ink/10 pb-4">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-xs font-bold text-[#e8e1df] uppercase tracking-wider">
+            <span className="text-xs font-bold text-polar-ink uppercase tracking-wider">
               Group Scoring Matrix by Evaluator
             </span>
-            <span className="text-[10px] text-[#83958d]">
+            <span className="text-[10px] text-polar-subtle">
               ({filteredGroupRows.length} {filteredGroupRows.length === 1 ? "GROUP" : "GROUPS"})
             </span>
           </div>
@@ -402,7 +402,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
           <div className="flex items-center gap-2">
             <label
               htmlFor="group-matrix-filter"
-              className="text-[7.5px] font-bold text-[#83958d] uppercase tracking-widest shrink-0"
+              className="text-[7.5px] font-bold text-polar-subtle uppercase tracking-widest shrink-0"
             >
               GROUP:
             </label>
@@ -411,7 +411,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                 id="group-matrix-filter"
                 value={selectedGroup}
                 onChange={(e) => setSelectedGroup(e.target.value)}
-                className="bg-[#151312] text-[#e8e1df] border border-white/5 font-mono text-xs p-2.5 pr-8 rounded-sm outline-none focus:border-[#00ffec]/50 transition-colors appearance-none cursor-pointer uppercase font-bold"
+                className="bg-polar-page text-polar-ink border border-polar-ink/10 font-mono text-xs p-2.5 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors appearance-none cursor-pointer uppercase font-bold"
               >
                 <option value="ALL">ALL GROUPS ({uniqueGroups.length})</option>
                 {uniqueGroups.map((group) => (
@@ -421,7 +421,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                 ))}
               </select>
               <svg
-                className="w-3.5 h-3.5 absolute right-2.5 text-[#83958d] pointer-events-none"
+                className="w-3.5 h-3.5 absolute right-2.5 text-polar-subtle pointer-events-none"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -433,10 +433,10 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
         </div>
 
         {/* Table 2 Matrix View */}
-        <div className="bg-[#1d1b1a] border border-white/5 rounded-sm overflow-x-auto shadow-xl">
-          <table className="w-full border-collapse font-mono text-[10px] text-[#b9cbc2] text-left min-w-[880px]">
+        <div className="bg-polar-surface border border-polar-ink/10 rounded-sm overflow-x-auto shadow-xl">
+          <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[880px]">
             <thead>
-              <tr className="border-b border-white/5 bg-[#151312] text-[#83958d] select-none text-[8.5px] uppercase tracking-wider font-bold">
+              <tr className="border-b border-polar-ink/10 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
                 <th className="p-4 font-bold text-center w-14">NO</th>
                 <th className="p-4 font-bold min-w-[180px]">GROUP NAME</th>
                 {uniqueUsers.map((evaluator) => (
@@ -446,27 +446,27 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                   >
                     <div className="flex flex-col items-center justify-start text-center w-full">
                       <span
-                        className="block font-bold text-[#83958d] text-[8.5px] uppercase tracking-wider text-center"
+                        className="block font-bold text-polar-subtle text-[8.5px] uppercase tracking-wider text-center"
                         title={evaluator}
                       >
                         {evaluator.toUpperCase()}
                       </span>
-                      <span className="block text-[7.5px] font-medium text-[#83958d]/70 mt-0.5 text-center uppercase tracking-widest">
+                      <span className="block text-[7.5px] font-medium text-polar-subtle/70 mt-0.5 text-center uppercase tracking-widest">
                         FINAL SCORE
                       </span>
                     </div>
                   </th>
                 ))}
                 {/* Final Average Column Header */}
-                <th className="p-4 text-center whitespace-nowrap min-w-[140px] align-top bg-[#100e0d] border-l border-white/10">
+                <th className="p-4 text-center whitespace-nowrap min-w-[140px] align-top bg-polar-sunken border-l border-polar-ink/15">
                   <div className="flex flex-col items-center justify-start text-center w-full">
                     <span
-                      className="block font-bold text-[#00ffec] text-[8.5px] uppercase tracking-wider text-center"
+                      className="block font-bold text-polar-accent-text text-[8.5px] uppercase tracking-wider text-center"
                       title="Final Average Score across all evaluators"
                     >
                       FINAL AVERAGE
                     </span>
-                    <span className="block text-[7.5px] font-medium text-[#00ffec]/70 mt-0.5 text-center uppercase tracking-widest">
+                    <span className="block text-[7.5px] font-medium text-polar-accent-text/70 mt-0.5 text-center uppercase tracking-widest">
                       MEAN SCORE
                     </span>
                   </div>
@@ -496,15 +496,15 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                     <tr
                       key={group.id}
                       onClick={() => router.push(`/groups/${group.id}/grading`)}
-                      className="border-b border-white/5 last:border-0 hover:bg-white/[0.04] transition-colors cursor-pointer group select-none"
+                      className="border-b border-polar-ink/10 last:border-0 hover:bg-polar-ink/[0.04] transition-colors cursor-pointer group select-none"
                     >
                       {/* Index / NO */}
-                      <td className="p-4 text-center font-bold text-[#83958d]">
+                      <td className="p-4 text-center font-bold text-polar-subtle">
                         {String(index + 1).padStart(3, "0")}
                       </td>
 
                       {/* Column 1: Group Name */}
-                      <td className="p-4 font-bold text-[#e8e1df] group-hover:text-[#00ffec] transition-colors whitespace-nowrap">
+                      <td className="p-4 font-bold text-polar-ink group-hover:text-polar-accent-text transition-colors whitespace-nowrap">
                         {group.name}
                       </td>
 
@@ -520,24 +520,24 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                             className="p-4 text-center whitespace-nowrap"
                           >
                             {hasScore ? (
-                              <span className="inline-block px-2.5 py-1 rounded-sm bg-[#151312] border border-white/5 text-[#00ffec] font-bold text-[9px] shadow-sm">
+                              <span className="inline-block px-2.5 py-1 rounded-sm bg-polar-page border border-polar-ink/10 text-polar-accent-text font-bold text-[9px] shadow-sm">
                                 {formatScore(score, 2)}
                               </span>
                             ) : (
-                              <span className="text-[#83958d]/50 text-[9px]">-</span>
+                              <span className="text-polar-subtle/50 text-[9px]">-</span>
                             )}
                           </td>
                         );
                       })}
 
                       {/* Column Final: Group Final Average Score */}
-                      <td className="p-4 text-center whitespace-nowrap bg-[#100e0d]/50 border-l border-white/10 font-bold">
+                      <td className="p-4 text-center whitespace-nowrap bg-polar-sunken/50 border-l border-polar-ink/15 font-bold">
                         {groupFinalAvg !== null ? (
-                          <span className="inline-block px-3 py-1 rounded-sm bg-[#00ffec]/10 border border-[#00ffec]/30 text-[#00ffec] font-bold text-[10px] shadow-sm">
+                          <span className="inline-block px-3 py-1 rounded-sm bg-polar-accent/10 border border-polar-accent/30 text-polar-accent-text font-bold text-[10px] shadow-sm">
                             {formatScore(groupFinalAvg, 2)}
                           </span>
                         ) : (
-                          <span className="text-[#83958d]/50 text-[9px]">-</span>
+                          <span className="text-polar-subtle/50 text-[9px]">-</span>
                         )}
                       </td>
                     </tr>
@@ -547,7 +547,7 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                 <tr>
                   <td
                     colSpan={3 + uniqueUsers.length}
-                    className="p-12 text-center text-[#83958d] select-none text-xs font-mono"
+                    className="p-12 text-center text-polar-subtle select-none text-xs font-mono"
                   >
                     NO GROUPS MATCH THE ACTIVE FILTER
                   </td>
@@ -556,11 +556,11 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
             </tbody>
             {filteredGroupRows.length > 0 && (
               <tfoot>
-                <tr className="border-t-2 border-white/10 bg-[#100e0d] font-bold text-[9px]">
-                  <td className="p-4 text-center text-[#83958d] select-none font-bold">
+                <tr className="border-t-2 border-polar-ink/15 bg-polar-sunken font-bold text-[9px]">
+                  <td className="p-4 text-center text-polar-subtle select-none font-bold">
                     AVG
                   </td>
-                  <td className="p-4 text-[#83958d] uppercase tracking-wider select-none font-bold">
+                  <td className="p-4 text-polar-subtle uppercase tracking-wider select-none font-bold">
                     COLUMN AVERAGE
                   </td>
                   {uniqueUsers.map((evaluator) => {
@@ -580,16 +580,16 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                     return (
                       <td key={evaluator} className="p-4 text-center whitespace-nowrap">
                         {colAvg !== null ? (
-                          <span className="inline-block px-2.5 py-1 rounded-sm bg-[#151312] border border-white/5 text-[#e8e1df] font-bold text-[9px]">
+                          <span className="inline-block px-2.5 py-1 rounded-sm bg-polar-page border border-polar-ink/10 text-polar-ink font-bold text-[9px]">
                             {formatScore(colAvg, 2)}
                           </span>
                         ) : (
-                          <span className="text-[#83958d]/50 text-[9px]">-</span>
+                          <span className="text-polar-subtle/50 text-[9px]">-</span>
                         )}
                       </td>
                     );
                   })}
-                  <td className="p-4 text-center whitespace-nowrap bg-[#100e0d] border-l border-white/10">
+                  <td className="p-4 text-center whitespace-nowrap bg-polar-sunken border-l border-polar-ink/15">
                     {(() => {
                       const allScores: number[] = [];
                       filteredGroupRows.forEach((group) => {
@@ -606,11 +606,11 @@ export function UserGradingBreakdown({ data }: UserGradingBreakdownProps) {
                           ? allScores.reduce((a, b) => a + b, 0) / allScores.length
                           : null;
                       return totalAvg !== null ? (
-                        <span className="inline-block px-3 py-1 rounded-sm bg-[#00ffec]/20 border border-[#00ffec]/50 text-[#00ffec] font-black text-[10px] shadow-sm">
+                        <span className="inline-block px-3 py-1 rounded-sm bg-polar-accent/20 border border-polar-accent/50 text-polar-accent-text font-black text-[10px] shadow-sm">
                           {formatScore(totalAvg, 2)}
                         </span>
                       ) : (
-                        <span className="text-[#83958d]/50 text-[9px]">-</span>
+                        <span className="text-polar-subtle/50 text-[9px]">-</span>
                       );
                     })()}
                   </td>

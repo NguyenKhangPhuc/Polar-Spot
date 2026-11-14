@@ -187,7 +187,7 @@ export function EventsClient({ events }: EventsClientProps) {
   const totalPages = Math.ceil(processedEvents.length / itemsPerPage);
 
   return (
-    <div className="w-full min-h-screen bg-[#151312] text-[#e8e1df] font-montserrat overflow-x-hidden py-24 px-6 md:px-16 select-none">
+    <div className="w-full min-h-screen bg-polar-page text-polar-ink font-montserrat overflow-x-hidden py-24 px-6 md:px-16 select-none">
       {/* Title Header Banner */}
       <HeaderSection totalFound={processedEvents.length} />
 
@@ -221,13 +221,13 @@ export function EventsClient({ events }: EventsClientProps) {
           className="lg:col-span-9 flex flex-col"
         >
           {/* Header Metadata and Sorting Controls */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-white/5">
-            <span className="text-[10px] font-mono text-[#83958d] uppercase tracking-wider">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-polar-ink/10">
+            <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-wider">
               Results: {processedEvents.length} Entries Found
             </span>
 
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono text-[#83958d] uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-polar-subtle uppercase tracking-wider">
                 Sort By:
               </span>
               <select
@@ -236,18 +236,18 @@ export function EventsClient({ events }: EventsClientProps) {
                   setSortBy(e.target.value as SortBy);
                   setCurrentPage(1);
                 }}
-                className="bg-transparent border-0 text-[#00ffec] font-mono text-[10px] uppercase font-bold tracking-wider py-0 pl-1 pr-6 focus:ring-0 focus:border-0 cursor-pointer"
+                className="bg-transparent border-0 text-polar-accent-text font-mono text-[10px] uppercase font-bold tracking-wider py-0 pl-1 pr-6 focus:ring-0 focus:border-0 cursor-pointer"
               >
-                <option value="newest" className="bg-[#1d1b1a] text-[#e8e1df]">
+                <option value="newest" className="bg-polar-surface text-polar-ink">
                   New to Old
                 </option>
-                <option value="oldest" className="bg-[#1d1b1a] text-[#e8e1df]">
+                <option value="oldest" className="bg-polar-surface text-polar-ink">
                   Old to New
                 </option>
-                <option value="title_asc" className="bg-[#1d1b1a] text-[#e8e1df]">
+                <option value="title_asc" className="bg-polar-surface text-polar-ink">
                   A - Z (Title)
                 </option>
-                <option value="title_desc" className="bg-[#1d1b1a] text-[#e8e1df]">
+                <option value="title_desc" className="bg-polar-surface text-polar-ink">
                   Z - A (Title)
                 </option>
               </select>

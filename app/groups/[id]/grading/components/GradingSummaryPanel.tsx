@@ -54,23 +54,23 @@ export function GradingSummaryPanel({
       : "0.00";
 
   return (
-    <div className="bg-[#1d1b1a] border border-white/5 rounded-sm p-6 flex flex-col gap-5 relative overflow-hidden select-none font-mono text-xs shadow-2xl">
+    <div className="bg-polar-surface border border-polar-ink/10 rounded-sm p-6 flex flex-col gap-5 relative overflow-hidden select-none font-mono text-xs shadow-2xl">
       {/* Top Cyber Cyan Accent Bar */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#00ffec]" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-polar-accent" />
 
       {/* Header Title & Badge */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/5 pb-3">
-        <span className="text-[9px] font-mono text-[#83958d] uppercase tracking-widest font-bold">
+      <div className="flex items-center justify-between gap-2 border-b border-polar-ink/10 pb-3">
+        <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
           Grading Telemetry
         </span>
-        <span className="px-2.5 py-0.5 border border-[#00ffec]/30 bg-[#00ffec]/5 text-[#00ffec] rounded-sm font-mono text-[9px] font-bold uppercase tracking-wider truncate max-w-[170px]">
+        <span className="px-2.5 py-0.5 border border-polar-accent/30 bg-polar-accent/5 text-polar-accent-text rounded-sm font-mono text-[9px] font-bold uppercase tracking-wider truncate max-w-[170px]">
           {groupName || "Group Evaluation"}
         </span>
       </div>
 
       {/* Criteria Breakdown List */}
-      <div className="flex flex-col gap-2.5 border-t border-white/5 pt-4">
-        <div className="flex items-center justify-between text-[9px] font-mono text-[#83958d] uppercase tracking-widest">
+      <div className="flex flex-col gap-2.5 border-t border-polar-ink/10 pt-4">
+        <div className="flex items-center justify-between text-[9px] font-mono text-polar-subtle uppercase tracking-widest">
           <span>Criteria Breakdown</span>
           <span>
             {ratedCount}/{criteriaList.length} RATED
@@ -78,7 +78,7 @@ export function GradingSummaryPanel({
         </div>
 
         {criteriaList.length === 0 ? (
-          <p className="text-[10px] text-[#83958d] italic py-2">
+          <p className="text-[10px] text-polar-subtle italic py-2">
             No evaluation criteria loaded.
           </p>
         ) : (
@@ -93,15 +93,15 @@ export function GradingSummaryPanel({
               return (
                 <div
                   key={criteria.id}
-                  className="flex justify-between items-center text-[10px] font-mono text-[#b9cbc2]"
+                  className="flex justify-between items-center text-[10px] font-mono text-polar-muted"
                 >
-                  <span className="truncate max-w-[55%] uppercase tracking-wide text-[#83958d]">
+                  <span className="truncate max-w-[55%] uppercase tracking-wide text-polar-subtle">
                     #{index + 1} {criteria.name || "Unnamed Criteria"}
                   </span>
                   <span className="shrink-0 text-right select-text font-bold whitespace-nowrap">
-                    <span className="text-[#e8e1df]">{formatScore(score, 2)}</span>
-                    <span className="text-[#83958d]">/{maxScore}</span>
-                    <span className="text-[#00ffec] ml-2 font-mono text-[9px]">
+                    <span className="text-polar-ink">{formatScore(score, 2)}</span>
+                    <span className="text-polar-subtle">/{maxScore}</span>
+                    <span className="text-polar-accent-text ml-2 font-mono text-[9px]">
                       ({percentageOfMax}%)
                     </span>
                   </span>
@@ -113,27 +113,27 @@ export function GradingSummaryPanel({
       </div>
 
       {/* Score Telemetric Read-out */}
-      <div className="flex flex-col items-center justify-center py-6 bg-[#151312] border border-white/5 rounded-sm select-text mt-1 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(rgba(0,255,236,0.02)_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none" />
+      <div className="flex flex-col items-center justify-center py-6 bg-polar-page border border-polar-ink/10 rounded-sm select-text mt-1 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(242,126,138,0.02)_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none" />
 
         <motion.span
           key={averageScore}
           initial={{ scale: 0.95, opacity: 0.7 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="text-4xl font-mono font-bold text-[#00ffec] z-10"
+          className="text-4xl font-mono font-bold text-polar-accent-text z-10"
         >
           {averageScore}
         </motion.span>
-        <span className="text-[9px] font-mono text-[#83958d] uppercase tracking-widest mt-1 select-none z-10">
+        <span className="text-[9px] font-mono text-polar-subtle uppercase tracking-widest mt-1 select-none z-10">
           Average Grade / {maxScore}
         </span>
-        <span className="text-[8px] font-mono text-[#00ffec]/80 uppercase tracking-widest mt-0.5 select-none z-10">
+        <span className="text-[8px] font-mono text-polar-accent-text/80 uppercase tracking-widest mt-0.5 select-none z-10">
           Total: {formatScore(totalSumPoints, 2)} / {formatScore(maxPossiblePoints, 2)} ({overallPercentage}%)
         </span>
       </div>
 
       {/* Verification Notice */}
-      <p className="text-[10px] font-mono text-[#83958d] leading-relaxed border-t border-white/5 pt-4">
+      <p className="text-[10px] font-mono text-polar-subtle leading-relaxed border-t border-polar-ink/10 pt-4">
         Verify all grading criteria sliders are properly calibrated. Submitting
         points syncs grades immediately to the Polar Bear Pitching system database.
       </p>
@@ -143,7 +143,7 @@ export function GradingSummaryPanel({
         type="submit"
         form={formId}
         disabled={isSubmitting || criteriaList.length === 0}
-        className="w-full py-3 bg-[#00ffec] text-[#00382b] font-mono text-xs uppercase font-bold tracking-widest hover:brightness-110 transition-all rounded-none cursor-pointer text-center select-none disabled:opacity-50 shadow-md shadow-[#00ffec]/20"
+        className="w-full py-3 bg-polar-accent text-polar-on-accent font-mono text-xs uppercase font-bold tracking-widest hover:brightness-110 transition-all rounded-none cursor-pointer text-center select-none disabled:opacity-50 shadow-md shadow-polar-accent/20"
       >
         {isSubmitting ? "Syncing Evaluation..." : "Submit Evaluation"}
       </button>

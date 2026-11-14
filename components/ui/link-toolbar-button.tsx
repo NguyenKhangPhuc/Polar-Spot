@@ -82,11 +82,11 @@ export function LinkToolbarButton(
       </PopoverTrigger>
       <PopoverContent
         align="start"
-        className="w-72 p-3 bg-[#1d1b1a] border border-white/15 text-[#e8e1df] rounded-sm shadow-xl"
+        className="w-72 p-3 bg-polar-surface border border-polar-ink/20 text-polar-ink rounded-sm shadow-xl"
       >
         <div className="flex flex-col gap-2.5 font-mono text-xs">
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-[#83958d]">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-polar-subtle">
               URL
             </label>
             <input
@@ -100,12 +100,12 @@ export function LinkToolbarButton(
                 }
               }}
               placeholder="https://example.com"
-              className="bg-[#151312] text-[#e8e1df] placeholder-[#83958d]/50 border border-white/10 focus:border-[#00ffec]/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
+              className="bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/15 focus:border-polar-accent/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
               autoFocus
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-[#83958d]">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-polar-subtle">
               DISPLAY TEXT
             </label>
             <input
@@ -119,7 +119,7 @@ export function LinkToolbarButton(
                 }
               }}
               placeholder="Link label (optional)"
-              className="bg-[#151312] text-[#e8e1df] placeholder-[#83958d]/50 border border-white/10 focus:border-[#00ffec]/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
+              className="bg-polar-page text-polar-ink placeholder-polar-subtle/50 border border-polar-ink/15 focus:border-polar-accent/60 rounded-sm px-2.5 py-1.5 text-xs outline-none"
             />
           </div>
           <div className="flex items-center justify-end gap-2 pt-1">
@@ -127,7 +127,7 @@ export function LinkToolbarButton(
               <button
                 type="button"
                 onClick={handleUnlink}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-sm border border-red-500/30 text-red-400 hover:bg-red-500/10 text-[11px] font-bold uppercase cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-sm border border-red-500/30 text-red-600 hover:bg-red-500/10 text-[11px] font-bold uppercase cursor-pointer"
               >
                 <Unlink className="size-3" />
                 Unlink
@@ -136,7 +136,7 @@ export function LinkToolbarButton(
             <button
               type="button"
               onClick={() => handleApply()}
-              className="flex items-center gap-1 px-3 py-1 rounded-sm bg-[#00ffec] text-[#00382b] hover:bg-[#00e6d4] text-[11px] font-bold uppercase cursor-pointer"
+              className="flex items-center gap-1 px-3 py-1 rounded-sm bg-polar-accent text-polar-on-accent hover:bg-polar-accent-hover text-[11px] font-bold uppercase cursor-pointer"
             >
               <Check className="size-3" />
               Apply

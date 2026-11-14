@@ -39,12 +39,12 @@ export function Notification() {
           transition={{ duration: 0.25, ease: "easeOut" }}
           className="fixed top-6 right-6 z-[100] max-w-md w-full sm:w-auto min-w-[320px] select-none pointer-events-auto"
         >
-          <div className="bg-[#1d1b1a] border border-[#00ffec]/30 shadow-2xl shadow-black/90 rounded-sm p-4 flex items-center justify-between gap-4 relative overflow-hidden backdrop-blur-md">
+          <div className="bg-polar-surface border border-polar-accent/30 shadow-2xl shadow-polar-ink/30 rounded-sm p-4 flex items-center justify-between gap-4 relative overflow-hidden backdrop-blur-md">
             {/* Left vertical neon cyan accent line */}
-            <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#00ffec]" />
+            <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-polar-accent" />
 
             {/* Left Icon Badge */}
-            <div className="flex shrink-0 items-center justify-center w-8 h-8 rounded-sm bg-[#00ffec]/10 border border-[#00ffec]/20 text-[#00ffec]">
+            <div className="flex shrink-0 items-center justify-center w-8 h-8 rounded-sm bg-polar-accent/10 border border-polar-accent/20 text-polar-accent-text">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -62,10 +62,10 @@ export function Notification() {
 
             {/* Notification Text Content */}
             <div className="flex flex-col gap-0.5 flex-1 min-w-0 pr-2">
-              <span className="font-mono text-[8px] font-bold text-[#83958d] uppercase tracking-widest leading-none">
+              <span className="font-mono text-[8px] font-bold text-polar-subtle uppercase tracking-widest leading-none">
                 SYSTEM NOTIFICATION
               </span>
-              <p className="font-mono text-xs text-[#e8e1df] leading-relaxed break-words select-text font-medium">
+              <p className="font-mono text-xs text-polar-ink leading-relaxed break-words select-text font-medium">
                 {notification.content}
               </p>
             </div>
@@ -75,7 +75,7 @@ export function Notification() {
               type="button"
               onClick={handleDismiss}
               title="Dismiss Notification"
-              className="flex shrink-0 items-center justify-center w-6 h-6 rounded-sm border border-white/5 hover:border-red-400/30 bg-white/[0.02] hover:bg-red-500/10 text-[#83958d] hover:text-red-400 transition-all cursor-pointer"
+              className="flex shrink-0 items-center justify-center w-6 h-6 rounded-sm border border-polar-ink/10 hover:border-red-500/30 bg-polar-ink/[0.04] hover:bg-red-500/10 text-polar-subtle hover:text-red-600 transition-all cursor-pointer"
             >
               <svg
                 className="w-3.5 h-3.5"

@@ -63,8 +63,8 @@ export function EventStatusSelect({
       <span
         className={`inline-flex items-center px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-wider border font-mono select-none ${
           isOngoing
-            ? "bg-[#00ffec]/10 text-[#00ffec] border-[#00ffec]/30"
-            : "bg-white/5 text-[#83958d] border-white/10"
+            ? "bg-polar-accent/10 text-polar-accent-text border-polar-accent/30"
+            : "bg-polar-ink/10 text-polar-subtle border-polar-ink/15"
         }`}
       >
         {selectedStatus.toUpperCase()}
@@ -80,18 +80,18 @@ export function EventStatusSelect({
         disabled={isUpdating || disabled}
         className={`px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-wider outline-none cursor-pointer transition-colors border appearance-none pr-6 ${
           isOngoing
-            ? "bg-[#00ffec]/10 text-[#00ffec] border-[#00ffec]/30"
-            : "bg-white/5 text-[#83958d] border-white/10 hover:bg-white/10"
+            ? "bg-polar-accent/10 text-polar-accent-text border-polar-accent/30"
+            : "bg-polar-ink/10 text-polar-subtle border-polar-ink/15 hover:bg-polar-ink/15"
         } ${isUpdating ? "opacity-50 cursor-wait" : ""}`}
       >
         {Object.entries(EVENT_STATUS).map(([key, val]) => (
-          <option key={key} value={val} className="bg-[#151312] text-[#e8e1df]">
+          <option key={key} value={val} className="bg-polar-page text-polar-ink">
             {key.toUpperCase()}
           </option>
         ))}
       </select>
       <svg
-        className="w-3.5 h-3.5 absolute right-1.5 pointer-events-none text-[#83958d]"
+        className="w-3.5 h-3.5 absolute right-1.5 pointer-events-none text-polar-subtle"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

@@ -39,7 +39,7 @@ export default function RootLayout({
       lang="en"
       className={`${roboto.variable} ${montserrat.variable} h-full antialiased font-sans`}
     >
-      <body className="min-h-full flex flex-col polar-snow-bg text-[#e8e1df] selection:bg-[#00ffec]/30 selection:text-[#00ffec] text-base font-sans bg-[#151312]">
+      <body className="min-h-full flex flex-col polar-snow-bg text-polar-ink selection:bg-polar-accent/30 selection:text-polar-accent-text text-base font-sans bg-polar-page">
         <NotificationProvider>
           <LoaderProvider>
             <TooltipProvider>

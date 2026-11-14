@@ -16,7 +16,7 @@ interface EventCardProps {
 /**
  * PURPOSE:
  * Renders an individual event card in the Polar-Spot events directory.
- * Adopts ITEE SPOT aesthetic with #00ffec accents, dark surfaces (#1d1b1a),
+ * Adopts ITEE SPOT aesthetic with pink accents, light surfaces,
  * fine-tuned metadata positioning (Location, Capacity, Duration, Org Date),
  * and high-tech terminal button styling.
  */
@@ -78,16 +78,16 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
     >
       <Link
         href={`/events/${event.id}`}
-        className="bg-[#1d1b1a] border border-white/5 overflow-hidden rounded-sm flex flex-col hover:border-[#00ffec]/40 hover:shadow-[0_0_20px_rgba(0,255,236,0.12)] transition-all duration-300 min-h-[460px] group w-full"
+        className="bg-polar-surface border border-polar-ink/10 overflow-hidden rounded-sm flex flex-col hover:border-polar-accent/40 hover:shadow-[0_0_20px_rgba(242,126,138,0.12)] transition-all duration-300 min-h-[460px] group w-full"
       >
         {/* Top Poster Section */}
-        <div className="relative w-full h-52 overflow-hidden bg-[#100e0d] shrink-0 border-b border-white/5 flex items-center justify-center">
+        <div className="relative w-full h-52 overflow-hidden bg-polar-sunken shrink-0 border-b border-polar-ink/10 flex items-center justify-center">
           {/* Status Badge Tag (Top Left) */}
           <div
             className={`absolute top-3.5 left-3.5 z-20 font-mono text-[9px] px-2 py-0.5 tracking-wider uppercase font-bold rounded-sm border ${
               isOngoing
-                ? "bg-[#00ffec]/15 border-[#00ffec]/35 text-[#00ffec] backdrop-blur-md"
-                : "bg-[#151312]/80 border-white/10 text-[#83958d] backdrop-blur-md"
+                ? "bg-polar-accent/15 border-polar-accent/35 text-polar-accent-text backdrop-blur-md"
+                : "bg-polar-page/80 border-polar-ink/15 text-polar-subtle backdrop-blur-md"
             }`}
           >
             {isOngoing ? "[ ONGOING ]" : "[ FINISHED ]"}
@@ -95,7 +95,7 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
 
           {/* Location Badge (Top Right) */}
           {event.location && (
-            <div className="absolute top-3.5 right-3.5 z-20 font-mono text-[9px] px-2 py-0.5 tracking-wider uppercase font-semibold rounded-sm border bg-[#151312]/85 backdrop-blur-md border-white/10 text-[#b9cbc2] max-w-[150px] truncate">
+            <div className="absolute top-3.5 right-3.5 z-20 font-mono text-[9px] px-2 py-0.5 tracking-wider uppercase font-semibold rounded-sm border bg-polar-page/85 backdrop-blur-md border-polar-ink/15 text-polar-muted max-w-[150px] truncate">
               {event.location}
             </div>
           )}
@@ -122,9 +122,9 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
               />
             </>
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-xs font-mono text-[#83958d] uppercase">
+            <div className="w-full h-full flex flex-col items-center justify-center text-xs font-mono text-polar-subtle uppercase">
               <svg
-                className="w-8 h-8 text-[#83958d]/50 mb-1.5"
+                className="w-8 h-8 text-polar-subtle/50 mb-1.5"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -146,12 +146,12 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
           <div>
             {/* Title & Tech Status Icon */}
             <div className="flex items-start justify-between gap-3 mb-2.5">
-              <h3 className="text-base md:text-lg font-bold group-hover:text-[#00ffec] transition-colors line-clamp-1 text-[#e8e1df] font-montserrat">
+              <h3 className="text-base md:text-lg font-bold group-hover:text-polar-accent-text transition-colors line-clamp-1 text-polar-ink font-montserrat">
                 {eventTitle}
               </h3>
               {isOngoing ? (
                 <svg
-                  className="w-4 h-4 text-[#00ffec] shrink-0 mt-1"
+                  className="w-4 h-4 text-polar-accent-text shrink-0 mt-1"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -160,7 +160,7 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
                 </svg>
               ) : (
                 <svg
-                  className="w-4 h-4 text-[#83958d] shrink-0 mt-1"
+                  className="w-4 h-4 text-polar-subtle shrink-0 mt-1"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -171,29 +171,29 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
             </div>
 
             {/* Short Description */}
-            <p className="text-xs text-[#b9cbc2] opacity-75 line-clamp-2 leading-relaxed mb-6">
+            <p className="text-xs text-polar-muted opacity-75 line-clamp-2 leading-relaxed mb-6">
               {event.short_description || "No short description provided for this event."}
             </p>
           </div>
 
           <div>
             {/* Metadata Grid (Fine-Tuned 2x2 layout) */}
-            <div className="border-t border-white/5 pt-4 mb-6 flex flex-col gap-3 font-mono">
+            <div className="border-t border-polar-ink/10 pt-4 mb-6 flex flex-col gap-3 font-mono">
               {/* Row 1: Location & Group Capacity */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-1">
+                  <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                     Location
                   </span>
-                  <span className="text-[10px] font-mono text-[#00ffec] font-semibold truncate block">
+                  <span className="text-[10px] font-mono text-polar-accent-text font-semibold truncate block">
                     {event.location || "Oulu, Finland"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-1">
+                  <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                     Capacity
                   </span>
-                  <span className="text-[10px] font-mono text-[#00ffec] font-semibold block">
+                  <span className="text-[10px] font-mono text-polar-accent-text font-semibold block">
                     {event.member_per_groups
                       ? `MAX ${event.member_per_groups} M / G`
                       : "OPEN"}
@@ -202,20 +202,20 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
               </div>
 
               {/* Row 2: Duration & Organized Date */}
-              <div className="grid grid-cols-2 gap-4 border-t border-white/5 pt-3">
+              <div className="grid grid-cols-2 gap-4 border-t border-polar-ink/10 pt-3">
                 <div>
-                  <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-1">
+                  <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                     Duration
                   </span>
-                  <span className="text-[10px] font-mono text-[#b9cbc2] block truncate">
+                  <span className="text-[10px] font-mono text-polar-muted block truncate">
                     {formatDuration(event.start_date, event.end_date)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[8px] font-mono text-[#83958d] uppercase tracking-wider block mb-1">
+                  <span className="text-[8px] font-mono text-polar-subtle uppercase tracking-wider block mb-1">
                     Org Date
                   </span>
-                  <span className="text-[10px] font-mono text-[#b9cbc2] block truncate">
+                  <span className="text-[10px] font-mono text-polar-muted block truncate">
                     {formatDate(event.organized_date || event.start_date)}
                   </span>
                 </div>
@@ -225,11 +225,11 @@ export function EventCard({ event, posterUrl, index = 0 }: EventCardProps) {
             {/* Bottom Terminal Action CTA */}
             <div className="mt-auto">
               {isOngoing ? (
-                <span className="block border border-[#00ffec]/40 text-[#00ffec] bg-transparent group-hover:bg-[#00ffec]/10 font-mono text-[9px] uppercase font-bold py-2.5 w-full text-center transition-all duration-300 tracking-widest rounded-none shadow-[0_0_10px_rgba(0,255,236,0.05)]">
+                <span className="block border border-polar-accent/40 text-polar-accent-text bg-transparent group-hover:bg-polar-accent/10 font-mono text-[9px] uppercase font-bold py-2.5 w-full text-center transition-all duration-300 tracking-widest rounded-none shadow-[0_0_10px_rgba(242,126,138,0.05)]">
                   EXPLORE EVENT &rarr;
                 </span>
               ) : (
-                <span className="block border border-white/5 text-[#83958d] bg-[#151312]/30 group-hover:border-white/10 group-hover:text-[#e8e1df] font-mono text-[9px] uppercase font-bold py-2.5 w-full text-center tracking-widest rounded-none transition-all">
+                <span className="block border border-polar-ink/10 text-polar-subtle bg-polar-page/30 group-hover:border-polar-ink/15 group-hover:text-polar-ink font-mono text-[9px] uppercase font-bold py-2.5 w-full text-center tracking-widest rounded-none transition-all">
                   ARCHIVED EVENT &rarr;
                 </span>
               )}

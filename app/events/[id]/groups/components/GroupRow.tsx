@@ -35,11 +35,11 @@ export function GroupRow({
   return (
     <div
       onClick={() => onSelectGroup(group)}
-      className="bg-[#1d1b1a] border border-white/5 hover:border-[#00ffec]/40 hover:bg-[#22201e] rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl transition-all cursor-pointer group select-none relative"
+      className="bg-polar-surface border border-polar-ink/10 hover:border-polar-accent/40 hover:bg-polar-surface-hover rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl transition-all cursor-pointer group select-none relative"
     >
       {/* Left: Avatar, Group Name & Meta */}
       <div className="flex items-center gap-3.5 min-w-0 md:w-1/3">
-        <div className="relative w-10 h-10 rounded-sm overflow-hidden bg-[#151312] border border-white/10 shrink-0 flex items-center justify-center shadow-md">
+        <div className="relative w-10 h-10 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/15 shrink-0 flex items-center justify-center shadow-md">
           {group.avatar_url ? (
             <Image
               src={group.avatar_url}
@@ -48,20 +48,20 @@ export function GroupRow({
               className="object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-[#100e0d] text-[#00ffec] font-black text-sm flex items-center justify-center font-mono border border-[#00ffec]/30">
+            <div className="w-full h-full bg-polar-sunken text-polar-accent-text font-black text-sm flex items-center justify-center font-mono border border-polar-accent/30">
               {(group.group_name || "G").charAt(0).toUpperCase()}
             </div>
           )}
         </div>
 
         <div className="min-w-0">
-          <h3 className="text-sm sm:text-base font-bold text-[#e8e1df] group-hover:text-[#00ffec] tracking-tight truncate transition-colors font-sans">
+          <h3 className="text-sm sm:text-base font-bold text-polar-ink group-hover:text-polar-accent-text tracking-tight truncate transition-colors font-sans">
             {group.group_name || "Unnamed Group"}
           </h3>
-          <div className="flex items-center gap-2 mt-0.5 font-mono text-[9px] text-[#83958d]">
+          <div className="flex items-center gap-2 mt-0.5 font-mono text-[9px] text-polar-subtle">
             <span>{createdDateStr}</span>
             <span>•</span>
-            <span className="text-[#00ffec] font-bold">
+            <span className="text-polar-accent-text font-bold">
               {members.length} {members.length === 1 ? "MEMBER" : "MEMBERS"}
             </span>
           </div>
@@ -70,7 +70,7 @@ export function GroupRow({
 
       {/* Middle: Compact Description (Truncated summary) */}
       <div className="min-w-0 flex-1 md:px-4">
-        <p className="text-xs text-[#b9cbc2] leading-relaxed font-sans line-clamp-2 md:line-clamp-1">
+        <p className="text-xs text-polar-muted leading-relaxed font-sans line-clamp-2 md:line-clamp-1">
           {group.short_description || "No pitch description provided."}
         </p>
       </div>
@@ -84,7 +84,7 @@ export function GroupRow({
           <Link
             href={`/groups/${group.id}/grading`}
             onClick={(e) => e.stopPropagation()}
-            className="px-3 py-2 rounded-sm bg-[#00ffec] hover:brightness-110 text-[#00382b] font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer text-center whitespace-nowrap"
+            className="px-3 py-2 rounded-sm bg-polar-accent hover:brightness-110 text-polar-on-accent font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer text-center whitespace-nowrap"
           >
             GRADE
           </Link>
@@ -97,7 +97,7 @@ export function GroupRow({
               e.stopPropagation();
               onOpenGiveFeedback(group);
             }}
-            className="px-3 py-2 rounded-sm bg-[#151312] hover:bg-[#252220] text-[#e8e1df] border border-white/10 hover:border-white/20 font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center whitespace-nowrap"
+            className="px-3 py-2 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/15 hover:border-polar-ink/20 font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center whitespace-nowrap"
           >
             FEEDBACK
           </button>
@@ -107,7 +107,7 @@ export function GroupRow({
           <Link
             href={`/groups/${group.id}/feedbacks`}
             onClick={(e) => e.stopPropagation()}
-            className="px-3 py-2 rounded-sm bg-[#151312] hover:bg-[#252220] text-[#00ffec] border border-[#00ffec]/30 font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center whitespace-nowrap"
+            className="px-3 py-2 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer text-center whitespace-nowrap"
           >
             FEEDBACKS
           </Link>
