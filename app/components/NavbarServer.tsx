@@ -1,18 +1,17 @@
-import { getUser } from "@/app/actions/authentication";
-import { getProfileById } from "@/app/actions/profile";
+import { getCachedUser, getCachedProfileById } from "@/app/utils/cached-queries";
 import { PROFILE_ROLE } from "@/app/types/enum";
 import NavigationBarClient from "./NavigationBarClient";
 import NavigationBarMobile from "./NavigationBarMobile";
 
 export default async function NavbarServer() {
-  const { data } = await getUser();
+  const { data } = await getCachedUser();
   const user = data?.user ?? null;
 
   let isAdmin = false;
   let isJudge = false;
 
   if (user) {
-    const { data: profile } = await getProfileById(user.id);
+    const { data: profile } = await getCachedProfileById(user.id);
     const role =
       profile?.role ||
       user.user_metadata?.role ||

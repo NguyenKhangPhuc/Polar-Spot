@@ -1,6 +1,5 @@
+import { getCachedUser, getCachedUserRole } from "@/app/utils/cached-queries";
 import { getAllEvents } from "../actions/events";
-import { getUser } from "../actions/authentication";
-import { getUserRole } from "../actions/profile";
 import { PROFILE_ROLE } from "../types/enum";
 import EventsManagementClient from "./EventsManagementClient";
 import Link from "next/link";
@@ -13,12 +12,12 @@ export const metadata = {
 export default async function EventsManagementPage() {
   // Concurrently fetch auth session and events list
   const [authRes, eventsRes] = await Promise.all([
-    getUser(),
+    getCachedUser(),
     getAllEvents(),
   ]);
 
   const user = authRes.data?.user ?? null;
-  const role = user ? await getUserRole(user.id) : null;
+  const role = user ? await getCachedUserRole(user.id) : null;
   const roleStr = role ? String(role).toLowerCase() : "";
   const isAdmin = roleStr === PROFILE_ROLE.ADMIN || roleStr === "admin";
 

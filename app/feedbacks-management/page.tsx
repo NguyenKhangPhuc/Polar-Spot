@@ -1,7 +1,6 @@
+import { getCachedUser, getCachedProfileById, getCachedUserRole } from "@/app/utils/cached-queries";
 import React from "react";
 import { redirect } from "next/navigation";
-import { getUser } from "@/app/actions/authentication";
-import { getProfileById, getUserRole } from "@/app/actions/profile";
 import { getEvaluatorFeedbacks } from "@/app/actions/group_feedbacks";
 import { PROFILE_ROLE } from "@/app/types/enum";
 import FeedbacksManagementClient from "./FeedbacksManagementClient";
@@ -13,7 +12,7 @@ export const metadata = {
 };
 
 export default async function FeedbacksManagementPage() {
-  const authRes = await getUser();
+  const authRes = await getCachedUser();
   const user = authRes.data?.user ?? null;
 
   if (!user) {
@@ -21,8 +20,8 @@ export default async function FeedbacksManagementPage() {
   }
 
   const [role, profileRes] = await Promise.all([
-    getUserRole(user.id),
-    getProfileById(user.id),
+    getCachedUserRole(user.id),
+    getCachedProfileById(user.id),
   ]);
 
   const roleStr = role ? String(role).toLowerCase() : "";

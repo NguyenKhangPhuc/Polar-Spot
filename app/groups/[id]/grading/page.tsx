@@ -1,11 +1,10 @@
+import { getCachedUser, getCachedProfileById } from "@/app/utils/cached-queries";
 import { notFound, redirect } from "next/navigation";
-import { getUser } from "@/app/actions/authentication";
 import { getGroupByGroupId } from "@/app/actions/groups";
 import { getSingleEventById } from "@/app/actions/events";
 import { getEventCriteriaByEventId } from "@/app/actions/event_grading_criteria";
 import { getUserGroupGradingByGroupAndUserId } from "@/app/actions/user_group_grading";
 import { getGroupFeedbacksByGroupId } from "@/app/actions/group_feedbacks";
-import { getProfileById } from "@/app/actions/profile";
 import GroupGradingClient from "./GroupGradingClient";
 
 interface PageProps {
@@ -18,7 +17,7 @@ export default async function Page({ params }: PageProps) {
 
   // 1. Concurrently authenticate user and fetch group by ID
   const [{ data: userData }, { data: group, error: groupError }] = await Promise.all([
-    getUser(),
+    getCachedUser(),
     getGroupByGroupId(groupId),
   ]);
 
@@ -47,7 +46,7 @@ export default async function Page({ params }: PageProps) {
       : Promise.resolve({ data: [], error: null }),
     getUserGroupGradingByGroupAndUserId(group.id, userId),
     getGroupFeedbacksByGroupId(groupId, userId),
-    getProfileById(userId),
+    getCachedProfileById(userId),
   ]);
 
   return (

@@ -1,6 +1,6 @@
+import { getCachedUser } from "@/app/utils/cached-queries";
 import React from "react";
 import { getSingleEventById } from "@/app/actions/events";
-import { getUser } from "@/app/actions/authentication";
 import { getGroupFinalScoresByEventId } from "@/app/actions/final_scores";
 import EventResultClient from "./EventResultClient";
 
@@ -25,7 +25,7 @@ export default async function EventResultPage({ params }: EventResultPageProps) 
 
   const [eventRes, userRes, scoresRes] = await Promise.all([
     getSingleEventById(id),
-    getUser(),
+    getCachedUser(),
     getGroupFinalScoresByEventId(id),
   ]);
 

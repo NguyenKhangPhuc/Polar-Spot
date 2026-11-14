@@ -1,10 +1,9 @@
+import { getCachedUser, getCachedProfileById } from "@/app/utils/cached-queries";
 import React from "react";
 import { getSingleEventById } from "@/app/actions/events";
 import { getGroupsByEventId } from "@/app/actions/groups";
-import { getUser } from "@/app/actions/authentication";
 import EventGroupsClient from "./components/EventGroupsClient";
 import BackButton from "@/app/components/BackButton";
-import { getProfileById } from "@/app/actions/profile";
 import { PROFILE_ROLE } from "@/app/types/enum";
 
 interface EventGroupsPageProps {
@@ -16,14 +15,14 @@ export default async function EventGroupsPage({ params }: EventGroupsPageProps) 
 
   // Execute independent data requests concurrently to eliminate sequential network latency
   const [authRes, eventRes, groupsRes] = await Promise.all([
-    getUser(),
+    getCachedUser(),
     getSingleEventById(id),
     getGroupsByEventId(id),
   ]);
 
   const user = authRes.data.user;
   const { data: profile, error: profileError } = user
-    ? await getProfileById(user.id)
+    ? await getCachedProfileById(user.id)
     : { data: null, error: "User session not found" };
 
   if (profileError || !profile) {

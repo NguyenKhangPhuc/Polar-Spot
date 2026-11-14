@@ -1,7 +1,6 @@
+import { getCachedUser, getCachedUserRole } from "@/app/utils/cached-queries";
 import React from "react";
 import { getSingleEventById } from "@/app/actions/events";
-import { getUser } from "@/app/actions/authentication";
-import { getUserRole } from "@/app/actions/profile";
 import { PROFILE_ROLE } from "@/app/types/enum";
 import SingleEventClient from "./SingleEventClient";
 import BackButton from "@/app/components/BackButton";
@@ -14,7 +13,7 @@ export default async function SingleEventPage({ params }: SingleEventPageProps) 
   const { id } = await params;
   const [{ data: event, error }, { data: authData }] = await Promise.all([
     getSingleEventById(id),
-    getUser(),
+    getCachedUser(),
   ]);
 
   const user = authData?.user ?? null;
@@ -23,7 +22,7 @@ export default async function SingleEventPage({ params }: SingleEventPageProps) 
 
   if (user) {
     const role =
-      (await getUserRole(user.id)) ||
+      (await getCachedUserRole(user.id)) ||
       user.user_metadata?.role ||
       user.app_metadata?.role ||
       null;
