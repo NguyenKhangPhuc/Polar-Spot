@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Roboto, Montserrat } from "next/font/google";
 import "./globals.css";
 import NavbarServer from "./components/NavbarServer";
@@ -24,9 +24,42 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const SITE_NAME = "Polar Spot";
+const SITE_DESCRIPTION =
+  "Polar Spot is the official event platform for Polar Bear Pitching in Oulu, Finland. Browse pitching events, follow team presentations and give live feedback, managed by BusinessOulu.";
+
 export const metadata: Metadata = {
-  title: "POLAR SPOT | Polar Bear Pitching Events Management",
-  description: "Official events management platform for Polar Bear Pitching in Oulu, Finland.",
+  title: {
+    default: "Polar Spot | Polar Bear Pitching Events",
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "Polar Bear Pitching",
+    "Polar Spot",
+    "BusinessOulu",
+    "Oulu",
+    "startup pitching",
+    "event management",
+  ],
+  openGraph: {
+    title: "Polar Spot | Polar Bear Pitching Events",
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_FI",
+  },
+  twitter: {
+    card: "summary",
+    title: "Polar Spot | Polar Bear Pitching Events",
+    description: SITE_DESCRIPTION,
+  },
+};
+
+// Brand dark blue, tints the mobile browser bar (keep in sync with --polar-navy)
+export const viewport: Viewport = {
+  themeColor: "#00263A",
 };
 
 export default function RootLayout({

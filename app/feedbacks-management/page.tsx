@@ -8,7 +8,7 @@ import FeedbacksManagementClient from "./FeedbacksManagementClient";
 import BackButton from "@/app/components/BackButton";
 
 export const metadata = {
-  title: "Feedbacks Management | POLAR SPOT",
+  title: "Feedbacks Management",
   description: "Dashboard for evaluators, judges, and admins to review and edit submitted group feedbacks.",
 };
 

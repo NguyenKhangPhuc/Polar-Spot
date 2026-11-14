@@ -4,7 +4,7 @@ import Link from "next/link";
 import BackButton from "@/app/components/BackButton";
 
 export const metadata: Metadata = {
-  title: "About Polar-Spot | BusinessOulu Event Platform",
+  title: "About",
   description:
     "Learn about Polar-Spot, the event platform designed for BusinessOulu to manage and keep event and team data visible for visitors.",
 };

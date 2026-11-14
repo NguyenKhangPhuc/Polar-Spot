@@ -3,7 +3,7 @@ import Link from "next/link";
 import BackButton from "@/app/components/BackButton";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Polar-Spot",
+  title: "Privacy Policy",
   description:
     "Learn how personal data is collected, processed, and protected on Polar-Spot in accordance with GDPR and Finnish privacy legislation.",
 };

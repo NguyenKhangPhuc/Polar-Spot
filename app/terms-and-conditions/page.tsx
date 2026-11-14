@@ -3,7 +3,7 @@ import Link from "next/link";
 import BackButton from "@/app/components/BackButton";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Polar-Spot",
+  title: "Terms & Conditions",
   description:
     "Review the Terms and Conditions for using Polar-Spot, the event management and team data visibility platform managed by BusinessOulu.",
 };
