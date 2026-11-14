@@ -54,7 +54,7 @@ export function GroupDetailModal({
             <div className="flex items-start justify-between border-b border-polar-ink/25 pb-5 gap-4">
               <div className="space-y-2.5 min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold text-polar-accent-text uppercase tracking-widest flex items-center gap-1.5">
+                  <span className="text-[9px] font-mono font-bold text-polar-accent-text uppercase tracking-widest flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-polar-accent" />
                     REGISTERED STARTUP TEAM
                   </span>
@@ -102,7 +102,7 @@ export function GroupDetailModal({
             {/* YouTube Video Section */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
+                <span className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
                   <span className="w-1 h-3 bg-polar-accent" />
                   PITCH VIDEO PRESENTATION
                 </span>
@@ -111,7 +111,7 @@ export function GroupDetailModal({
                     href={group.youtube_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] text-polar-accent-text hover:underline uppercase tracking-wider flex items-center gap-1 cursor-pointer font-bold"
+                    className="text-[9px] text-polar-accent-text hover:underline uppercase tracking-wider flex items-center gap-1 cursor-pointer font-bold"
                   >
                     <span>OPEN ON YOUTUBE</span>
                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -128,7 +128,7 @@ export function GroupDetailModal({
 
             {/* Team Members Roster */}
             <div className="space-y-3 pt-2 border-t border-polar-ink/25">
-              <span className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
+              <span className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-widest flex items-center gap-2">
                 <span className="w-1 h-3 bg-polar-accent" />
                 TEAM MEMBERS ROSTER ({members.length})
               </span>

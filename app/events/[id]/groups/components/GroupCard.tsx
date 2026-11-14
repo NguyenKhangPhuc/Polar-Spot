@@ -61,13 +61,13 @@ export function GroupCard({
               <h3 className="text-base sm:text-lg font-bold text-polar-ink group-hover:text-polar-accent-text tracking-tight leading-snug truncate transition-colors font-sans">
                 {group.group_name || "Unnamed Group"}
               </h3>
-              <span className="text-[10px] font-mono font-bold text-polar-subtle uppercase tracking-wider block mt-0.5">
+              <span className="text-[9px] font-mono font-bold text-polar-subtle uppercase tracking-wider block mt-0.5">
                 REGISTERED STARTUP TEAM
               </span>
             </div>
           </div>
 
-          <span className="px-2.5 py-1 rounded-sm text-[10px] font-mono font-bold uppercase tracking-wider bg-polar-page text-polar-accent-text border border-polar-accent/30 shrink-0">
+          <span className="px-2.5 py-1 rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider bg-polar-page text-polar-accent-text border border-polar-accent/30 shrink-0">
             {members.length} {members.length === 1 ? "MEMBER" : "MEMBERS"}
           </span>
         </div>
@@ -93,7 +93,7 @@ export function GroupCard({
           <span>
             CREATED: <strong className="text-polar-ink font-bold">{createdDateStr}</strong>
           </span>
-          <span className="text-[10px] text-polar-accent-text font-bold tracking-wider opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+          <span className="text-[9px] text-polar-accent-text font-bold tracking-wider opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
             VIEW DETAILS &amp; VIDEO &rarr;
           </span>
         </div>
@@ -101,7 +101,7 @@ export function GroupCard({
 
       {/* Roster of Members */}
       <div className="pt-3 border-t border-polar-ink/20 space-y-2.5 font-mono">
-        <span className="text-[10px] font-bold text-polar-accent-text uppercase tracking-wider block flex items-center gap-1.5">
+        <span className="text-[9px] font-bold text-polar-accent-text uppercase tracking-wider block flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-polar-accent" />
           TEAM MEMBERS ({members.length})
         </span>

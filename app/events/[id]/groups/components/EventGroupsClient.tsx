@@ -111,7 +111,7 @@ export function EventGroupsClient({
       {/* 2. Main 2-Column Responsive Body (Sidebar on Left, Groups on Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Filter Sidebar */}
-        <div className="w-full lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24">
+        <div className="w-full lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24">
           <GroupFilterControls
             searchQuery={searchQuery}
             setSearchQuery={(q) => {
@@ -128,7 +128,7 @@ export function EventGroupsClient({
         </div>
 
         {/* Right Column: Groups List Section */}
-        <div className="w-full lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+        <div className="w-full lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
           {/* Metric Bar with View Toggle */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none pb-1">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-polar-ink uppercase tracking-wider">
@@ -137,7 +137,7 @@ export function EventGroupsClient({
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="font-mono text-[10px] text-polar-subtle">
+              <span className="font-mono text-[9px] text-polar-subtle">
                 TOTAL GROUPS: {processedGroups.length}
               </span>
 

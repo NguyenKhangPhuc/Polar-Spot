@@ -109,7 +109,7 @@ export function GiveFeedbackModal({
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-polar-ink/25 pb-4">
               <div>
-                <span className="text-[10px] font-mono font-bold text-polar-accent-text uppercase tracking-widest block">
+                <span className="text-[9px] font-mono font-bold text-polar-accent-text uppercase tracking-widest block">
                   {initialFeedback ? "UPDATE GROUP FEEDBACK" : "SUBMIT GROUP FEEDBACK"}
                 </span>
                 <h3 className="text-xl font-black text-polar-ink tracking-tight uppercase mt-0.5 font-sans">

@@ -58,7 +58,7 @@ export function GroupRow({
           <h3 className="text-sm sm:text-base font-bold text-polar-ink group-hover:text-polar-accent-text tracking-tight truncate transition-colors font-sans">
             {group.group_name || "Unnamed Group"}
           </h3>
-          <div className="flex items-center gap-2 mt-0.5 font-mono text-[10px] text-polar-subtle">
+          <div className="flex items-center gap-2 mt-0.5 font-mono text-[9px] text-polar-subtle">
             <span>{createdDateStr}</span>
             <span>•</span>
             <span className="text-polar-accent-text font-bold">
