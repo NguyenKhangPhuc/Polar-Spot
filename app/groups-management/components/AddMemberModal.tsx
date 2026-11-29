@@ -157,7 +157,7 @@ export function AddMemberModal({
                     },
                   })}
                   type="email"
-                  placeholder="e.g. member@businessoulu.fi"
+                  placeholder="e.g. member@example.com"
                   className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
                     errors.email
                       ? "border-red-500/70 focus:border-red-500"

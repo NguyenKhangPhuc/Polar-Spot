@@ -1,6 +1,5 @@
 import SnowEffect from "./components/home/SnowEffect";
 import HeroSection from "./components/home/HeroSection";
-import OrganizersSection from "./components/home/OrganizersSection";
 
 export default function Home() {
   return (
@@ -11,7 +10,6 @@ export default function Home() {
       {/* Main Home Sections */}
       <div className="relative z-10">
         <HeroSection />
-        <OrganizersSection />
       </div>
     </div>
   );

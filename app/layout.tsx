@@ -26,7 +26,7 @@ const montserrat = Montserrat({
 
 const SITE_NAME = "Polar Spot";
 const SITE_DESCRIPTION =
-  "Polar Spot is the official event platform for Polar Bear Pitching in Oulu, Finland. Browse pitching events, follow team presentations and give live feedback, managed by BusinessOulu.";
+  "Polar Spot is the official event platform for Polar Bear Pitching in Oulu, Finland. Browse pitching events, follow team presentations and give live feedback.";
 
 export const metadata: Metadata = {
   title: {
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   keywords: [
     "Polar Bear Pitching",
     "Polar Spot",
-    "BusinessOulu",
     "Oulu",
     "startup pitching",
     "event management",

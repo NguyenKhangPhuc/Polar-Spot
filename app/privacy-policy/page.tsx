@@ -21,13 +21,12 @@ const policySections: PolicySection[] = [
     content: (
       <div className="space-y-2">
         <p>
-          BusinessOulu (City of Oulu Public Enterprise) acts as the Data Controller for personal data processed within the Polar-Spot platform.
+          The Polar-Spot platform developer, Phuc Nguyen, acts as the Data Controller for personal data processed within the Polar-Spot platform.
         </p>
         <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 font-mono text-xs text-polar-muted space-y-0.5">
-          <p className="text-polar-ink font-bold">BusinessOulu / BusinessAsema</p>
-          <p>Visiting Address: Uusikatu 52, FI-90100 Oulu, Finland</p>
-          <p>Postal Address: P.O. Box 22, FI-90015 Oulun kaupunki</p>
-          <p>Email: info@businessoulu.com | Phone: +358 8 558 55810</p>
+          <p className="text-polar-ink font-bold">Phuc Nguyen</p>
+          <p>University of Oulu</p>
+          <p>Email: Phuc.Nguyen@student.oulu.fi</p>
         </div>
       </div>
     ),
@@ -87,7 +86,7 @@ const policySections: PolicySection[] = [
     content: (
       <div className="space-y-3">
         <p>
-          Data is processed strictly to coordinate BusinessOulu events, manage team presentations, facilitate evaluation workflows, and keep event and team data visible for visitors and organizers.
+          Data is processed strictly to coordinate events, manage team presentations, facilitate evaluation workflows, and keep event and team data visible for visitors and organizers.
         </p>
         <p className="text-polar-ink font-semibold">
           Data Visibility, Feedback &amp; Score Confidentiality:
@@ -138,7 +137,7 @@ const policySections: PolicySection[] = [
     content: (
       <div className="space-y-4">
         <p>
-          Polar-Spot uses an independently self-hosted backend infrastructure deployed on a cloud service within the European Union, rather than using managed Supabase Cloud. This architecture ensures that BusinessOulu maintains complete sovereignty, full ownership, and direct operational control over all platform data without third-party vendor intervention:
+          Polar-Spot uses an independently self-hosted backend infrastructure deployed on a cloud service within the European Union, rather than using managed Supabase Cloud. This architecture ensures complete sovereignty, full ownership, and direct operational control over all platform data without third-party vendor intervention:
         </p>
         <ul className="space-y-2.5">
           <li className="flex items-start gap-3">
@@ -218,13 +217,13 @@ export default function PrivacyPolicyPage() {
             <div className="w-[3px] bg-polar-accent shrink-0" />
             <div className="flex flex-col gap-2">
               <span className="text-[10px] font-mono text-polar-accent-text tracking-[0.25em] uppercase font-bold">
-                GDPR &amp; DATA PROTECTION // BUSINESSOULU
+                GDPR &amp; DATA PROTECTION // POLAR-SPOT
               </span>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-polar-ink tracking-tight uppercase leading-tight font-montserrat">
                 Privacy Policy
               </h1>
               <p className="text-sm sm:text-base text-polar-muted max-w-2xl leading-relaxed opacity-90 font-sans pt-1">
-                This Privacy Policy outlines how BusinessOulu collects, handles, and safeguards personal data processed within the Polar-Spot platform in accordance with the General Data Protection Regulation (GDPR).
+                This Privacy Policy outlines how Polar-Spot collects, handles, and safeguards personal data processed within the Polar-Spot platform in accordance with the General Data Protection Regulation (GDPR).
               </p>
             </div>
           </div>
@@ -263,27 +262,12 @@ export default function PrivacyPolicyPage() {
             </div>
             <div className="text-xs sm:text-sm text-polar-muted leading-relaxed font-sans opacity-90 pl-1 border-t border-polar-ink/20 pt-4 space-y-3">
               <p>
-                To exercise your rights under GDPR or if you have questions regarding data privacy on Polar-Spot, please contact the controller:
+                To exercise your rights under GDPR or if you have questions regarding data privacy on Polar-Spot, please contact the platform developer:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 font-mono text-xs">
+              <div className="grid grid-cols-1 gap-4 pt-2 font-mono text-xs">
                 <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
                   <span className="text-[10px] text-polar-subtle uppercase tracking-wider block">
-                    Data Controller
-                  </span>
-                  <p className="font-bold text-polar-ink">BusinessOulu</p>
-                  <p className="text-polar-muted">BusinessAsema, Uusikatu 52</p>
-                  <p className="text-polar-muted">FI-90100 Oulu, Finland</p>
-                  <a
-                    href="mailto:info@businessoulu.com"
-                    className="text-polar-accent-text hover:underline block pt-1"
-                  >
-                    info@businessoulu.com
-                  </a>
-                </div>
-
-                <div className="p-4 rounded-sm bg-polar-page border border-polar-ink/20 space-y-1">
-                  <span className="text-[10px] text-polar-subtle uppercase tracking-wider block">
-                    Technical Support
+                    Data Controller &amp; Developer
                   </span>
                   <p className="font-bold text-polar-ink">Phuc Nguyen</p>
                   <p className="text-polar-muted">Platform Architect</p>
@@ -311,12 +295,6 @@ export default function PrivacyPolicyPage() {
               className="text-polar-accent-text hover:underline uppercase tracking-wider"
             >
               Terms &amp; Conditions &rarr;
-            </Link>
-            <Link
-              href="/about"
-              className="text-polar-muted hover:text-polar-accent-text uppercase tracking-wider"
-            >
-              About Platform &rarr;
             </Link>
           </div>
         </div>

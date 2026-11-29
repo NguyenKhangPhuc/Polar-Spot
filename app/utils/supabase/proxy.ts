@@ -74,7 +74,6 @@ export async function updateSession(request: NextRequest): Promise<UpdateSession
         !pathname.startsWith('/reset-password') &&
         !pathname.startsWith('/terms-and-conditions') &&
         !pathname.startsWith('/privacy-policy') &&
-        !pathname.startsWith('/about') &&
         !isAccessingProjectSystem &&
         pathname !== '/'
     ) {

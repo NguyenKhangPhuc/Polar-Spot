@@ -43,7 +43,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-polar-on-navy-muted max-w-sm mb-6 leading-relaxed font-sans">
-              Official event management and live evaluation platform managed by BusinessOulu. Dedicated to managing and keeping event and team data visible for visitors in Oulu, Finland.
+              Official event management and live evaluation platform Dedicated to managing and keeping event and team data visible for visitors in Oulu, Finland.
             </p>
           </div>
 
@@ -54,11 +54,6 @@ export default function Footer() {
               <span>Navigation</span>
             </h4>
             <ul className="space-y-4 text-sm font-sans">
-              <li>
-                <Link href="/about" className={tw.text.footerLink}>
-                  Platform Overview
-                </Link>
-              </li>
               <li>
                 <Link href="/events" className={tw.text.footerLink}>
                   Events Directory
@@ -97,7 +92,7 @@ export default function Footer() {
         {/* Bottom Metadata Row */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p className={tw.text.footerCopy}>
-            &copy; {currentYear} POLAR SPOT // Business Oulu Event System
+            &copy; {currentYear} POLAR SPOT // Event System
           </p>
           <p className={tw.text.footerCopy}>
             All rights reserved.
