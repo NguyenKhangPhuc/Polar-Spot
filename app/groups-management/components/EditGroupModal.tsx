@@ -14,6 +14,7 @@ interface EditGroupFormValues {
   event_id: string;
   short_description: string;
   youtube_link?: string;
+  order: number;
 }
 
 interface EditGroupModalProps {
@@ -51,6 +52,7 @@ export function EditGroupModal({
         event_id: group.event_id || eventsList[0]?.id || "",
         short_description: group.short_description || "",
         youtube_link: group.youtube_link || "",
+        order: group.order ?? 0,
       });
     }
   }, [group, reset, eventsList]);
@@ -69,6 +71,7 @@ export function EditGroupModal({
         event_id: formData.event_id,
         short_description: formData.short_description,
         youtube_link: formData.youtube_link?.trim() || null,
+        order: formData.order,
       });
 
       if (error || !updatedData) {
@@ -85,6 +88,7 @@ export function EditGroupModal({
         event_id: formData.event_id,
         short_description: formData.short_description,
         youtube_link: formData.youtube_link?.trim() || null,
+        order: formData.order,
         events: matchedEvent
           ? {
               id: matchedEvent.id,
@@ -215,6 +219,40 @@ export function EditGroupModal({
                 {errors.youtube_link && (
                   <span className="text-xs text-red-600 font-medium mt-0.5">
                     {errors.youtube_link.message}
+                  </span>
+                )}
+              </div>
+
+              {/* Field: Display Order */}
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[11px] font-bold text-polar-subtle uppercase tracking-wider">
+                  ORDER <span className="text-polar-accent-text">*</span>
+                </label>
+                <input
+                  {...register("order", {
+                    valueAsNumber: true,
+                    required: "Order is required",
+                    validate: (value) =>
+                      (Number.isInteger(value) && value >= 0) ||
+                      "Order must be a whole number of 0 or more",
+                  })}
+                  type="number"
+                  min={0}
+                  step={1}
+                  placeholder="e.g. 1"
+                  className={`bg-polar-page text-polar-ink placeholder-polar-subtle/50 border text-xs p-3.5 rounded-sm w-full outline-none transition-colors ${
+                    errors.order
+                      ? "border-red-500/70 focus:border-red-500"
+                      : "border-polar-ink/25 focus:border-polar-accent/60"
+                  }`}
+                />
+                {errors.order ? (
+                  <span className="text-xs text-red-600 font-medium mt-0.5">
+                    {errors.order.message}
+                  </span>
+                ) : (
+                  <span className="text-[10px] text-polar-subtle mt-0.5">
+                    Groups are listed by this number, lowest first.
                   </span>
                 )}
               </div>

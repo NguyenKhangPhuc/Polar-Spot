@@ -35,7 +35,7 @@ export function EventGroupsClient({
 }: EventGroupsClientProps) {
   const { setIsOpenLoader } = useLoader();
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [sortOrder, setSortOrder] = useState<GroupSortOrder>("newest");
+  const [sortOrder, setSortOrder] = useState<GroupSortOrder>("order");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [viewMode, setViewMode] = useState<"card" | "row">("card");
   const [selectedGroupForModal, setSelectedGroupForModal] =
@@ -71,6 +71,12 @@ export function EventGroupsClient({
     }
 
     result.sort((a, b) => {
+      if (sortOrder === "order") {
+        return (
+          a.order - b.order ||
+          new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime()
+        );
+      }
       if (sortOrder === "newest" || sortOrder === "oldest") {
         const dateA = new Date(a.created_at || 0).getTime();
         const dateB = new Date(b.created_at || 0).getTime();
@@ -99,7 +105,7 @@ export function EventGroupsClient({
 
   const handleResetFilters = (): void => {
     setSearchQuery("");
-    setSortOrder("newest");
+    setSortOrder("order");
     setCurrentPage(1);
   };
 

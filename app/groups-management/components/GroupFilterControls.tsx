@@ -3,7 +3,7 @@
 import React from "react";
 import { Event } from "../../types/event";
 
-type SortOrder = "asc" | "desc";
+type SortOrder = "order" | "asc" | "desc";
 
 interface GroupFilterControlsProps {
   searchQuery: string;
@@ -25,12 +25,12 @@ export function GroupFilterControls({
   eventsList,
 }: GroupFilterControlsProps) {
   const hasActiveFilters =
-    searchQuery !== "" || selectedEventFilter !== "all" || sortOrder !== "asc";
+    searchQuery !== "" || selectedEventFilter !== "all" || sortOrder !== "order";
 
   const resetFilters = () => {
     setSearchQuery("");
     setSelectedEventFilter("all");
-    setSortOrder("asc");
+    setSortOrder("order");
   };
 
   return (
@@ -112,7 +112,7 @@ export function GroupFilterControls({
         {/* Sort Direction Select (md:col-span-5) */}
         <div className="flex flex-col gap-1.5 w-full md:col-span-5">
           <span className="text-[7.5px] font-mono text-polar-subtle uppercase tracking-widest font-bold">
-            SORT BY NAME
+            SORT BY
           </span>
           <div className="relative flex items-center w-full">
             <select
@@ -120,8 +120,9 @@ export function GroupFilterControls({
               onChange={(e) => setSortOrder(e.target.value as SortOrder)}
               className="bg-polar-page text-polar-ink border border-polar-ink/20 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent/50 transition-colors w-full appearance-none cursor-pointer uppercase"
             >
-              <option value="asc">A - Z (ASCENDING)</option>
-              <option value="desc">Z - A (DESCENDING)</option>
+              <option value="order">ORDER (ASCENDING)</option>
+              <option value="asc">NAME: A - Z</option>
+              <option value="desc">NAME: Z - A</option>
             </select>
             <svg
               className="w-4 h-4 absolute right-2.5 text-polar-subtle pointer-events-none"

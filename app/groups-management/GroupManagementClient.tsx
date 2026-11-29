@@ -16,7 +16,7 @@ import EditGroupModal from "./components/EditGroupModal";
 import AddMemberModal from "./components/AddMemberModal";
 import EditMemberModal from "./components/EditMemberModal";
 
-type SortOrder = "asc" | "desc";
+type SortOrder = "order" | "asc" | "desc";
 
 interface GroupManagementClientProps {
   initialGroups: GroupWithMembersAndEvent[];
@@ -38,7 +38,7 @@ export default function GroupManagementClient({
   const [groupsList, setGroupsList] = useState<GroupWithMembersAndEvent[]>(initialGroups);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedEventFilter, setSelectedEventFilter] = useState("all");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("order");
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   // Modal open states
@@ -64,6 +64,12 @@ export default function GroupManagementClient({
     }
 
     result.sort((a, b) => {
+      if (sortOrder === "order") {
+        return (
+          a.order - b.order ||
+          new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime()
+        );
+      }
       const nameA = (a.group_name || "").toLowerCase();
       const nameB = (b.group_name || "").toLowerCase();
       if (sortOrder === "asc") {

@@ -2,7 +2,7 @@
 
 import React from "react";
 
-export type GroupSortOrder = "newest" | "oldest" | "name_asc" | "name_desc";
+export type GroupSortOrder = "order" | "newest" | "oldest" | "name_asc" | "name_desc";
 
 interface GroupFilterControlsProps {
   searchQuery: string;
@@ -19,7 +19,7 @@ export function GroupFilterControls({
   setSortOrder,
   onResetFilters,
 }: GroupFilterControlsProps) {
-  const isFilterActive = Boolean(searchQuery.trim()) || sortOrder !== "newest";
+  const isFilterActive = Boolean(searchQuery.trim()) || sortOrder !== "order";
 
   return (
     <div className="bg-polar-surface border border-polar-ink/20 rounded-sm flex flex-col select-none shadow-xl w-full overflow-hidden">
@@ -80,6 +80,7 @@ export function GroupFilterControls({
               onChange={(e) => setSortOrder(e.target.value as GroupSortOrder)}
               className="bg-polar-page text-polar-ink border border-polar-ink/25 font-mono text-xs p-3 pr-8 rounded-sm outline-none focus:border-polar-accent transition-colors w-full appearance-none cursor-pointer uppercase"
             >
+              <option value="order">DISPLAY ORDER: ASCENDING</option>
               <option value="newest">CREATED DATE: NEWEST FIRST</option>
               <option value="oldest">CREATED DATE: OLDEST FIRST</option>
               <option value="name_asc">GROUP NAME: A TO Z</option>

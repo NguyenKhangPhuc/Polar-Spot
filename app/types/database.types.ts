@@ -233,6 +233,7 @@ export type Database = {
           event_id: string | null
           group_name: string | null
           id: string
+          order: number
           short_description: string | null
           youtube_link: string | null
         }
@@ -242,6 +243,7 @@ export type Database = {
           event_id?: string | null
           group_name?: string | null
           id?: string
+          order?: number
           short_description?: string | null
           youtube_link?: string | null
         }
@@ -251,6 +253,7 @@ export type Database = {
           event_id?: string | null
           group_name?: string | null
           id?: string
+          order?: number
           short_description?: string | null
           youtube_link?: string | null
         }

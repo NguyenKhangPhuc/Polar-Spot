@@ -47,7 +47,8 @@ export async function getAllGroupsWithMembersWithEvent() {
                 created_at
             )
         `)
-        .order('created_at', { ascending: false });
+        .order('order', { ascending: true })
+        .order('created_at', { ascending: true });
 
     if (groupsError) {
         console.error("Fail to fetch groups:", groupsError);
@@ -231,7 +232,8 @@ export async function getGroupsByEventId(eventId: string) {
             )
         `)
         .eq('event_id', eventId)
-        .order('created_at', { ascending: false });
+        .order('order', { ascending: true })
+        .order('created_at', { ascending: true });
 
     if (groupsError) {
         return { data: null, error: "Fail to fetch event groups" };
