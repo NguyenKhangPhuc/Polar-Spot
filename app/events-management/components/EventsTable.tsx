@@ -6,11 +6,13 @@ import { AnimatePresence } from "framer-motion";
 import { Event } from "../../types/event";
 import { EVENT_STATUS } from "../../types/enum";
 import EventStatusSelect from "./EventStatusSelect";
+import EventScoreVisibilityToggle from "./EventScoreVisibilityToggle";
 
 interface EventsTableProps {
   events: Event[];
   startIndex?: number;
   onStatusUpdated: (eventId: string, newStatus: EVENT_STATUS) => void;
+  onScoreVisibilityUpdated: (eventId: string, isVisible: boolean) => void;
   isAdmin?: boolean;
 }
 
@@ -18,16 +20,18 @@ export function EventsTable({
   events,
   startIndex = 0,
   onStatusUpdated,
+  onScoreVisibilityUpdated,
   isAdmin = false,
 }: EventsTableProps) {
   return (
     <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
-      <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[1250px]">
+      <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[1400px]">
         <thead>
           <tr className="border-b border-polar-ink/20 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
             <th className="p-4 text-center w-14">NO</th>
             <th className="p-4 min-w-[220px]">EVENT TITLE</th>
             <th className="p-4 text-center w-36">STATUS</th>
+            <th className="p-4 text-center w-36">SCORE VISIBILITY</th>
             <th className="p-4 min-w-[110px]">START DATE</th>
             <th className="p-4 min-w-[110px]">END DATE</th>
             <th className="p-4 min-w-[140px]">ORGANIZED DATETIME</th>
@@ -110,6 +114,16 @@ export function EventsTable({
                       />
                     </td>
 
+                    {/* Score Visibility Toggle */}
+                    <td className="p-4 text-center w-36 select-none">
+                      <EventScoreVisibilityToggle
+                        eventId={event.id}
+                        isVisible={event.score_visible_status}
+                        onVisibilityChanged={onScoreVisibilityUpdated}
+                        disabled={!isAdmin}
+                      />
+                    </td>
+
                     {/* Start Date */}
                     <td className="p-4 text-polar-subtle whitespace-nowrap">
                       {formatDate(event.start_date)}
@@ -162,8 +176,8 @@ export function EventsTable({
                           RESULT
                         </Link>
 
-                        {/* Admin Scores (Admin Only) */}
-                        {isAdmin && (
+                        {/* Scores: Admin always, Judge only when scores are visible */}
+                        {(isAdmin || event.score_visible_status) && (
                           <Link
                             href={`/events/${event.id}/admin/scores`}
                             className="px-2.5 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-accent-text border border-polar-accent/30 hover:border-polar-accent text-[10px] font-bold uppercase tracking-wider transition-all"
@@ -191,7 +205,7 @@ export function EventsTable({
             ) : (
               <tr>
                 <td
-                  colSpan={8}
+                  colSpan={9}
                   className="p-12 text-center text-polar-subtle select-none text-xs font-mono"
                 >
                   NO EVENT REGISTRY ENTRIES MATCHING ACTIVE FILTER PARAMETERS

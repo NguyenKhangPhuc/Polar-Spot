@@ -83,6 +83,14 @@ export default function EventsManagementClient({
     );
   };
 
+  const handleScoreVisibilityUpdated = (eventId: string, isVisible: boolean) => {
+    setEventsList((prev) =>
+      prev.map((item) =>
+        item.id === eventId ? { ...item, score_visible_status: isVisible } : item
+      )
+    );
+  };
+
   const handleEventCreated = (newEvent: Event) => {
     setEventsList((prev) => [newEvent, ...prev]);
   };
@@ -128,6 +136,7 @@ export default function EventsManagementClient({
           events={paginatedEvents}
           startIndex={startIndex}
           onStatusUpdated={handleStatusUpdated}
+          onScoreVisibilityUpdated={handleScoreVisibilityUpdated}
           isAdmin={isAdmin}
         />
 

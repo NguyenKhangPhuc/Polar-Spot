@@ -13,7 +13,7 @@ export async function getAllEvents() {
     const supabase = await createClient();
     const { data, error } = await supabase
         .from('events')
-        .select('id, title, short_description, status, organized_date, start_date, end_date, location, member_per_groups, poster_path, created_at')
+        .select('id, title, short_description, status, organized_date, start_date, end_date, location, member_per_groups, poster_path, score_visible_status, created_at')
         .order('created_at', { ascending: false });
     if (error) {
         return { data: null, error: "Fail to fetch events" };
@@ -70,6 +70,28 @@ export async function updateEventStatus(eventId: string, status: EVENT_STATUS) {
     }
     revalidatePath('/events');
     revalidatePath(`/events/${eventId}`);
+    return { data: data as Event, error: null };
+}
+
+/**
+ * PURPOSE:
+ * Updates whether judges can see the per-judge scores of an event and revalidates cache.
+ */
+export async function updateEventScoreVisibility(eventId: string, visible: boolean) {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+        .from('events')
+        .update({ score_visible_status: visible })
+        .eq('id', eventId)
+        .select()
+        .single();
+    if (error) {
+        return { data: null, error: "Fail to update score visibility" };
+    }
+    revalidatePath('/events');
+    revalidatePath('/events-management');
+    revalidatePath(`/events/${eventId}`);
+    revalidatePath(`/events/${eventId}/admin/scores`);
     return { data: data as Event, error: null };
 }
 

@@ -5,6 +5,7 @@ import { nonStudentsRouteProxy } from "./app/middleware/non-students_route_proxy
 import { eventResultRoute } from "./app/middleware/event_result_proxy";
 import { groupGradingRoute } from "./app/middleware/group_grading_proxy";
 import { editEventRoute } from "./app/middleware/edit_event_proxy";
+import { adminScoresRouteProxy } from "./app/middleware/admin_scores_proxy";
 
 /**
  * PURPOSE:
@@ -38,10 +39,13 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     const isEventGroupsRoute = /^\/events\/[^/]+\/groups(\/.*)?$/.test(pathname);
     const isGroupFeedbacksRoute = /^\/groups\/[^/]+\/feedbacks(\/.*)?$/.test(pathname);
     const isFeedbackManagementRoute = pathname.startsWith("/feedbacks-management");
-    if (
+    if (isAdminScoresRoute) {
+        const result = await adminScoresRouteProxy({ request, user, supabase });
+        if (result.status !== 200) return result;
+
+    } else if (
         pathname.startsWith("/users-management") ||
         pathname.startsWith("/groups-management") ||
-        isAdminScoresRoute ||
         isGroupFeedbacksRoute
     ) {
         const result = await adminRouteProxy({ request, user, supabase });

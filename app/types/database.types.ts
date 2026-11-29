@@ -77,6 +77,7 @@ export type Database = {
           member_per_groups: number | null
           organized_date: string | null
           poster_path: string | null
+          score_visible_status: boolean
           short_description: string | null
           start_date: string | null
           status: Database["public"]["Enums"]["EVENT_STATUS"] | null
@@ -92,6 +93,7 @@ export type Database = {
           member_per_groups?: number | null
           organized_date?: string | null
           poster_path?: string | null
+          score_visible_status?: boolean
           short_description?: string | null
           start_date?: string | null
           status?: Database["public"]["Enums"]["EVENT_STATUS"] | null
@@ -107,6 +109,7 @@ export type Database = {
           member_per_groups?: number | null
           organized_date?: string | null
           poster_path?: string | null
+          score_visible_status?: boolean
           short_description?: string | null
           start_date?: string | null
           status?: Database["public"]["Enums"]["EVENT_STATUS"] | null
