@@ -26,7 +26,7 @@ import {
 import {
   getBlockType,
   setBlockType,
-} from '@/components/editor/transforms';
+} from '@/components/editor/block-type-transforms';
 
 import { ToolbarButton, ToolbarMenuGroup } from './toolbar';
 

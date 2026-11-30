@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Event, EventInsert } from "../../types/event";
 import { EVENT_STATUS } from "../../types/enum";
 import { createEvent } from "../../actions/events";
-import RichTextEditor from "../../components/LazyRichTextEditor";
+import RichTextEditor from "../../components/RichTextEditor";
 import { useLoader } from "../../context/LoaderContext";
 import { useNotification } from "../../context/NotificationContext";
 
