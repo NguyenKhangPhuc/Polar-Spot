@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import RichTextEditor from "@/app/components/RichTextEditor";
+import RichTextEditor from "@/app/components/LazyRichTextEditor";
 
 interface EventOverviewProps {
   content: unknown;

@@ -1,40 +1,26 @@
+/**
+ * PURPOSE:
+ * Lightweight route-transition fallback used by loading.tsx files.
+ * Renders inside the page content area (not a fixed overlay), so the navbar stays
+ * visible and interactive and no backdrop blur has to be painted.
+ *
+ * CONTEXT/PARENT FILE:
+ * Imported by the loading.tsx route files.
+ *
+ * INPUTS / PARAMETERS:
+ * None.
+ */
 export default function LoadingComponent() {
-  return (
-    <div className="fixed inset-0 z-[9999] w-full h-screen flex justify-center items-center screen-bg backdrop-blur-md">
-      <div className="flex flex-col items-center justify-center gap-6 select-none font-mono">
-        {/* Concentric Cyber Rings & Pulsing Core */}
-        <div className="relative flex items-center justify-center w-20 h-20">
-          {/* Outer subtle static ring */}
-          <div className="absolute inset-0 rounded-full border border-polar-ink/20" />
-
-          {/* Outer pulsing ping wave */}
-          <div className="absolute inset-0 rounded-full border border-polar-accent/20 animate-ping" />
-
-          {/* Rotating outer dash ring */}
-          <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-polar-accent border-r-polar-accent/30 animate-spin shadow-[0_0_24px_rgba(242,126,138,0.25)]" />
-
-          {/* Counter-rotating inner ring */}
-          <div className="absolute inset-3 rounded-full border-2 border-transparent border-b-polar-accent/70 border-l-polar-accent/20 animate-spin [animation-direction:reverse] [animation-duration:1.5s]" />
-
-          {/* Center glowing obsidian core */}
-          <div className="relative w-4 h-4 rounded-sm bg-polar-accent shadow-[0_0_12px_var(--polar-accent)] flex items-center justify-center">
-            <div className="w-1.5 h-1.5 rounded-sm bg-polar-page" />
-          </div>
-        </div>
-
-        {/* Brand / Status Tag */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-polar-accent animate-pulse" />
-            <span className="text-[10px] font-bold font-mono tracking-[0.25em] text-polar-ink uppercase">
-              POLAR SPOT
+    return (
+        <div
+            role="status"
+            aria-live="polite"
+            className="w-full min-h-[60vh] flex flex-col items-center justify-center gap-3 select-none"
+        >
+            <div className="w-10 h-10 rounded-full border-2 border-polar-ink/15 border-t-polar-accent-hover animate-spin" />
+            <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-polar-subtle uppercase">
+                Loading
             </span>
-          </div>
-          <span className="text-[9px] font-mono tracking-widest text-polar-subtle uppercase">
-            INITIALIZING STREAM...
-          </span>
         </div>
-      </div>
-    </div>
-  );
+    );
 }

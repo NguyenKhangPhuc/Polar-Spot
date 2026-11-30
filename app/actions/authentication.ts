@@ -27,7 +27,8 @@ export async function login(formData: LoginForm) {
         return { error: error.code || error.message }
     }
 
-    return { success: true }
+    // Redirect on the server so the client loader stays open until the home page arrives.
+    redirect('/')
 }
 
 export async function signup(formData: SignupForm, origin: string) {

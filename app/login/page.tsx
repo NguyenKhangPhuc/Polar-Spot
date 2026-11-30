@@ -86,9 +86,7 @@ const Home = () => {
         return;
       }
 
-      showNotification("Login successfully");
-      setIsOpenLoader(false);
-      router.push("/");
+      // On success the server action redirects to "/", keeping the loader open until it loads.
     } catch {
       showNotification("Failed to login");
       setIsOpenLoader(false);

@@ -6,7 +6,7 @@ import { Event, EventInsert } from "@/app/types/event";
 import { updateEvent } from "@/app/actions/events";
 import { useLoader } from "@/app/context/LoaderContext";
 import { useNotification } from "@/app/context/NotificationContext";
-import RichTextEditor from "@/app/components/RichTextEditor";
+import RichTextEditor from "@/app/components/LazyRichTextEditor";
 
 /**
  * PURPOSE:
