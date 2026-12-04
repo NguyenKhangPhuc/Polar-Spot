@@ -319,16 +319,6 @@ export default function NavigationBarMobile({
                     </svg>
                     <span>Sign In</span>
                   </Link>
-                  <Link
-                    href="/sign-up"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-sm text-xs font-bold text-polar-ink bg-polar-surface-hover border border-polar-ink/25 hover:bg-polar-line-strong hover:border-polar-accent/30 transition-all uppercase tracking-widest w-full justify-center font-montserrat"
-                  >
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                    </svg>
-                    <span>Sign Up</span>
-                  </Link>
                 </div>
               )}
             </div>

@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { useLoader } from "@/app/context/LoaderContext";
@@ -136,16 +135,6 @@ export const VerifyAccount = ({ email }: { email: string }) => {
         VERIFY YOUR ACCOUNT
       </button>
 
-      {/* Switch to Sign Up */}
-      <p className="text-center text-xs font-mono text-polar-subtle mt-1">
-        Don&apos;t have an account?{" "}
-        <Link
-          href="/sign-up"
-          className="text-polar-accent-text font-bold hover:underline transition-colors"
-        >
-          Sign Up
-        </Link>
-      </p>
     </form>
   );
 };

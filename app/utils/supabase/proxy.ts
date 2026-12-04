@@ -91,6 +91,14 @@ export async function updateSession(request: NextRequest): Promise<UpdateSession
         return { supabaseResponse: NextResponse.redirect(url), supabase }
     }
 
+    // Public sign-up is disabled: send visitors to the login page.
+    // /sign-up/verify-account stays reachable for unverified users coming from login.
+    if (pathname === '/sign-up' || pathname === '/sign-up/') {
+        const url = request.nextUrl.clone()
+        url.pathname = '/login'
+        return { supabaseResponse: NextResponse.redirect(url), supabase }
+    }
+
     // IMPORTANT: You *must* return the supabaseResponse object as it is. If you're
     // creating a new response object with NextResponse.next() make sure to:
     // 1. Pass the request in it, like so:

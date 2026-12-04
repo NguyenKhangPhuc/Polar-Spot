@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { resetPassword } from "@/app/actions/authentication";
@@ -249,16 +248,6 @@ export const ResetPasswordClient = ({ email }: { email: string }) => {
         UPDATE PASSWORD
       </button>
 
-      {/* Switch to Sign Up */}
-      <p className="text-center text-xs font-mono text-polar-subtle mt-1">
-        Don&apos;t have an account?{" "}
-        <Link
-          href="/sign-up"
-          className="text-polar-accent-text font-bold hover:underline transition-colors"
-        >
-          Sign Up
-        </Link>
-      </p>
     </form>
   );
 };
