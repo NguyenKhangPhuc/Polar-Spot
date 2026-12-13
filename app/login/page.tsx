@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
+import { useRouter, unstable_rethrow } from "next/navigation";
 import { useNotification } from "../context/NotificationContext";
 import { AUTH_ERROR_CODE } from "../types/enum";
 import { useLoader } from "../context/LoaderContext";
@@ -67,7 +67,9 @@ const Home = () => {
       }
 
       // On success the server action redirects to "/", keeping the loader open until it loads.
-    } catch {
+    } catch (error) {
+      // The redirect rejects this await with a Next.js redirect error; let Next.js handle it.
+      unstable_rethrow(error);
       showNotification("Failed to login");
       setIsOpenLoader(false);
     }
