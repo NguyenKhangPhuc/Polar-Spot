@@ -6,10 +6,13 @@ import Pagination from "@/components/Pagination";
 import { Profile } from "@/app/types/profile";
 import { PROFILE_ROLE } from "@/app/types/enum";
 import { updateProfileRole } from "@/app/actions/profile";
+import { generateLoginLink, sendLoginLink } from "@/app/actions/authentication";
 import { useNotification } from "@/app/context/NotificationContext";
 import { useLoader } from "@/app/context/LoaderContext";
 import UserFilters, { SortOrder } from "./components/UserFilters";
 import UserTable from "./components/UserTable";
+import CreateUserModal from "./components/CreateUserModal";
+import LoginLinkModal from "./components/LoginLinkModal";
 
 interface UserManagementClientProps {
   initialProfiles: Profile[];
@@ -28,6 +31,8 @@ export function UserManagementClient({
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [sortOrder, setSortOrder] = useState<SortOrder>("name_asc");
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [isCreateUserOpen, setIsCreateUserOpen] = useState<boolean>(false);
+  const [loginLink, setLoginLink] = useState<{ link: string; userLabel: string } | null>(null);
 
   // Filter & Sort logic
   const filteredAndSortedUsers = useMemo(() => {
@@ -118,6 +123,38 @@ export function UserManagementClient({
     }
   };
 
+  const handleUserCreated = (profile: Profile) => {
+    setProfiles((prev) => [profile, ...prev]);
+  };
+
+  const handleSendLoginLink = async (user: Profile) => {
+    setIsOpenLoader(true);
+    try {
+      const { error } = await sendLoginLink(user.id);
+      showNotification(error || `Login link sent to ${user.email || "the user"}`);
+    } catch {
+      showNotification("Failed to send login link");
+    } finally {
+      setIsOpenLoader(false);
+    }
+  };
+
+  const handleGetLoginLink = async (user: Profile) => {
+    setIsOpenLoader(true);
+    try {
+      const { data: link, error } = await generateLoginLink(user.id, window.location.origin);
+      if (error || !link) {
+        showNotification(error || "Failed to create login link");
+        return;
+      }
+      setLoginLink({ link, userLabel: user.full_name || user.email || "Unnamed user" });
+    } catch {
+      showNotification("Failed to create login link");
+    } finally {
+      setIsOpenLoader(false);
+    }
+  };
+
   const handleResetFilters = () => {
     setSearchQuery("");
     setRoleFilter("all");
@@ -146,6 +183,13 @@ export function UserManagementClient({
               </h1>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => setIsCreateUserOpen(true)}
+            className="self-start md:self-auto px-6 py-3 rounded-sm text-xs font-bold text-polar-on-accent bg-polar-accent hover:bg-polar-accent-hover uppercase tracking-wider transition-colors cursor-pointer shadow-md font-mono"
+          >
+            + CREATE USER
+          </button>
         </div>
       </div>
 
@@ -188,6 +232,8 @@ export function UserManagementClient({
           paginatedUsers={paginatedUsers}
           startIndex={startIndex}
           handleRoleChange={handleRoleChange}
+          onSendLoginLink={handleSendLoginLink}
+          onGetLoginLink={handleGetLoginLink}
         />
 
         {/* Dynamic Pagination */}
@@ -197,6 +243,18 @@ export function UserManagementClient({
           onPageChange={(page) => setCurrentPage(page)}
         />
       </div>
+
+      <CreateUserModal
+        isOpen={isCreateUserOpen}
+        onClose={() => setIsCreateUserOpen(false)}
+        onUserCreated={handleUserCreated}
+      />
+
+      <LoginLinkModal
+        link={loginLink?.link ?? null}
+        userLabel={loginLink?.userLabel ?? ""}
+        onClose={() => setLoginLink(null)}
+      />
     </div>
   );
 }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>Your Polar Spot login link</title>
+  <style>
+    body { margin: 0; padding: 0; width: 100% !important; background-color: #F4F8FA; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
+    img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+    .font-base { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    @media only screen and (max-width: 600px) {
+      .wrapper { padding: 16px 8px !important; }
+      .container { width: 100% !important; }
+      .header { padding: 20px 16px !important; }
+      .content { padding: 24px 20px !important; }
+      .title { font-size: 22px !important; }
+      .button { display: block !important; }
+      .footer { padding: 16px 20px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#F4F8FA;">
+  <!-- Preheader (shown in inbox preview only) -->
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0; mso-hide:all; font-size:1px; line-height:1px; color:#F4F8FA;">
+    Your one-time Polar Spot login link is inside. It is valid for 1 hour.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F4F8FA" style="background-color:#F4F8FA;">
+    <tr>
+      <td align="center" class="wrapper" style="padding:40px 12px;">
+
+        <table role="presentation" class="container" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:560px; max-width:560px; background-color:#FFFFFF; border:1px solid #C9D8E0; border-radius:4px;">
+
+          <!-- Header: brand dark blue with the logo on a white tile -->
+          <tr>
+            <td class="header font-base" align="center" bgcolor="#00263A" style="background-color:#00263A; padding:28px 24px; border-radius:4px 4px 0 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:10px 14px; border-radius:4px;">
+                    <img src="https://polarspot.khangphucnguyen.space/whitebg_polarbear-logo.png" alt="Polar Bear Pitching" width="96" style="display:block; width:96px; max-width:100%; height:auto;">
+                  </td>
+                </tr>
+              </table>
+              <div class="font-mono" style="margin-top:14px; font-size:13px; font-weight:700; letter-spacing:3px; color:#FFFFFF; text-transform:uppercase;">Polar Spot</div>
+            </td>
+          </tr>
+
+          <!-- Pink accent bar -->
+          <tr>
+            <td height="4" bgcolor="#F27E8A" style="height:4px; line-height:4px; font-size:0; background-color:#F27E8A;">&nbsp;</td>
+          </tr>
+
+          <!-- Content -->
+          <tr>
+            <td class="content font-base" style="padding:36px 36px 28px 36px; color:#00263A;">
+              <h1 class="title font-base" style="margin:0 0 16px 0; font-size:26px; line-height:1.25; font-weight:700; letter-spacing:-0.5px; color:#00263A;">Log in to Polar Spot</h1>
+              <p class="font-base" style="margin:0 0 24px 0; font-size:15px; line-height:1.6; color:#3F5B6B;">An account has been set up for you on <strong style="color:#00263A;">Polar Spot</strong>. Click the button below to log in. No password is needed.</p>
+
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px 0;">
+                <tr>
+                  <td class="button" align="center" bgcolor="#F27E8A" style="background-color:#F27E8A; border-radius:4px;">
+                    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email" class="font-mono" style="display:inline-block; padding:14px 28px; font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#00263A; text-decoration:none;">Log in to Polar Spot</a>
+                  </td>
+                </tr>
+              </table>
+              <p class="font-base" style="margin:0 0 28px 0; font-size:13px; line-height:1.6; color:#567080;">This link is valid for 1 hour and can only be used once. If it has expired, ask the event organizers for a new one.</p>
+
+              <p class="font-base" style="margin:0 0 12px 0; font-size:13px; line-height:1.6; color:#567080;">If you weren&rsquo;t expecting this email, you can safely ignore it.</p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="footer font-base" style="padding:20px 36px 28px 36px; border-top:1px solid #C9D8E0; background-color:#F4F8FA; border-radius:0 0 4px 4px;">
+              <p style="margin:0 0 10px 0; font-size:12px; line-height:1.6; color:#567080;">Polar Spot is a collaborative platform designed to manage events in a modern way, developed by a student at the University of Oulu.</p>
+              <p style="margin:0; font-size:12px; line-height:1.6; color:#3F5B6B;">&copy; 2026 Polar Spot. All rights reserved.</p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

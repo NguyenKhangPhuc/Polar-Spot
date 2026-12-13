@@ -1,3 +1,5 @@
+import { PROFILE_ROLE } from "./enum";
+
 export interface LoginForm {
     email: string;
     password: string;
@@ -21,4 +23,10 @@ export interface ResetPasswordForm {
 export interface VerifyAccountForm {
     email: string,
     otp: string,
+}
+
+export interface CreateUserForm {
+    email: string,
+    fullName: string,
+    role: PROFILE_ROLE,
 }

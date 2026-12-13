@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
@@ -23,6 +23,20 @@ const Home = () => {
   } = useForm<LoginForm>();
   const { setIsOpenLoader } = useLoader();
   const router = useRouter();
+
+  // /auth/confirm redirects here when a one-time login link is used, expired or invalid.
+  // Read the URL directly so the page does not need a Suspense boundary for useSearchParams.
+  // showNotification is recreated on every render, so a ref keeps this to a single run.
+  const hasHandledLinkError = useRef(false);
+  useEffect(() => {
+    if (hasHandledLinkError.current) return;
+    hasHandledLinkError.current = true;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "link_expired") {
+      showNotification("This login link has expired or was already used. Ask for a new one.");
+      router.replace("/login");
+    }
+  }, [showNotification, router]);
 
   const onSubmit = async (userInfo: LoginForm): Promise<void> => {
     setIsOpenLoader(true);

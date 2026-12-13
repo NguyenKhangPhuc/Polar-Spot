@@ -70,6 +70,7 @@ export async function updateSession(request: NextRequest): Promise<UpdateSession
         !pathname.startsWith('/login') &&
         !pathname.startsWith('/sign-up') &&
         !pathname.startsWith('/auth/callback') &&
+        !pathname.startsWith('/auth/confirm') &&
         !pathname.startsWith('/forget-password') &&
         !pathname.startsWith('/reset-password') &&
         !pathname.startsWith('/terms-and-conditions') &&
