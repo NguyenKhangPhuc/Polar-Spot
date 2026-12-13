@@ -133,7 +133,7 @@ export async function resetPassword(resetPasswordData: ResetPasswordForm) {
  * called directly with a POST request, so every admin-only action calls this first.
  *
  * CONTEXT/PARENT FILE:
- * Used by createUserAccount, sendLoginLink and generateLoginLink below.
+ * Used by createUserAccount and generateLoginLink below.
  *
  * INPUTS / PARAMETERS:
  * None.
@@ -157,7 +157,7 @@ async function isCurrentUserAdmin() {
  * Looks up the auth email of a user, so login links always target the real account email.
  *
  * CONTEXT/PARENT FILE:
- * Used by sendLoginLink and generateLoginLink below.
+ * Used by generateLoginLink below.
  *
  * INPUTS / PARAMETERS:
  * - userId (string, Required): Target user UUID.
@@ -220,47 +220,8 @@ export async function createUserAccount(form: CreateUserForm) {
 
 /**
  * PURPOSE:
- * Emails a one-time login link to an existing user (Supabase "Magic Link" template).
- * shouldCreateUser: false ensures no new account is ever created here.
- *
- * CONTEXT/PARENT FILE:
- * Called by app/users-management/UserManagementClient.tsx.
- *
- * INPUTS / PARAMETERS:
- * - userId (string, Required): Target user UUID.
- */
-export async function sendLoginLink(userId: string) {
-    if (!(await isCurrentUserAdmin())) {
-        return { error: 'You are not allowed to send login links' }
-    }
-
-    const email = await getAuthEmail(userId)
-    if (!email) {
-        return { error: 'User not found' }
-    }
-
-    // The admin client keeps no session or PKCE cookie, so the link works in any browser.
-    const admin = createAdminClient()
-    const { error } = await admin.auth.signInWithOtp({
-        email,
-        options: { shouldCreateUser: false },
-    })
-
-    if (error) {
-        if (error.code === 'over_email_send_rate_limit' || error.status === 429) {
-            return { error: 'Please wait a minute before sending another link to this user' }
-        }
-        console.error('Failed to send login link:', error)
-        return { error: 'Failed to send login link' }
-    }
-
-    return { error: null }
-}
-
-/**
- * PURPOSE:
  * Creates a one-time login link without sending an email, so the admin can share it manually.
- * The link points to /auth/confirm, the same route used by the emailed link.
+ * The link points to /auth/confirm, which verifies it and logs the user in.
  *
  * CONTEXT/PARENT FILE:
  * Called by app/users-management/UserManagementClient.tsx.

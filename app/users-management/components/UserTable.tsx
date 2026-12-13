@@ -9,7 +9,6 @@ interface UserTableProps {
   paginatedUsers: Profile[];
   startIndex: number;
   handleRoleChange: (userId: string, newRole: string) => Promise<void>;
-  onSendLoginLink: (user: Profile) => void;
   onGetLoginLink: (user: Profile) => void;
 }
 
@@ -17,12 +16,11 @@ export default function UserTable({
   paginatedUsers,
   startIndex,
   handleRoleChange,
-  onSendLoginLink,
   onGetLoginLink,
 }: UserTableProps) {
   return (
     <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
-      <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[980px]">
+      <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[880px]">
         <thead>
           <tr className="border-b border-polar-ink/20 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
             <th className="p-4 font-bold text-center w-14">NO</th>
@@ -30,7 +28,7 @@ export default function UserTable({
             <th className="p-4 font-bold min-w-[200px]">EMAIL ADDRESS</th>
             <th className="p-4 font-bold min-w-[140px]">CREATED AT</th>
             <th className="p-4 font-bold text-center w-36">SYSTEM ROLE</th>
-            <th className="p-4 font-bold text-center w-56">LOGIN LINK</th>
+            <th className="p-4 font-bold text-center w-32">LOGIN LINK</th>
           </tr>
         </thead>
         <tbody>
@@ -102,15 +100,8 @@ export default function UserTable({
                     </td>
 
                     {/* Login Link Actions */}
-                    <td className="p-4 text-center w-56 select-none">
+                    <td className="p-4 text-center w-32 select-none">
                       <div className="flex items-center justify-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => onSendLoginLink(user)}
-                          className="px-3 py-2 rounded-sm text-[9px] font-bold uppercase tracking-wider border border-polar-ink/20 text-polar-ink hover:border-polar-accent/60 hover:text-polar-accent-text transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          EMAIL LINK
-                        </button>
                         <button
                           type="button"
                           onClick={() => onGetLoginLink(user)}

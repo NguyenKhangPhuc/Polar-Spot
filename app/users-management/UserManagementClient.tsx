@@ -6,7 +6,7 @@ import Pagination from "@/components/Pagination";
 import { Profile } from "@/app/types/profile";
 import { PROFILE_ROLE } from "@/app/types/enum";
 import { updateProfileRole } from "@/app/actions/profile";
-import { generateLoginLink, sendLoginLink } from "@/app/actions/authentication";
+import { generateLoginLink } from "@/app/actions/authentication";
 import { useNotification } from "@/app/context/NotificationContext";
 import { useLoader } from "@/app/context/LoaderContext";
 import UserFilters, { SortOrder } from "./components/UserFilters";
@@ -127,18 +127,6 @@ export function UserManagementClient({
     setProfiles((prev) => [profile, ...prev]);
   };
 
-  const handleSendLoginLink = async (user: Profile) => {
-    setIsOpenLoader(true);
-    try {
-      const { error } = await sendLoginLink(user.id);
-      showNotification(error || `Login link sent to ${user.email || "the user"}`);
-    } catch {
-      showNotification("Failed to send login link");
-    } finally {
-      setIsOpenLoader(false);
-    }
-  };
-
   const handleGetLoginLink = async (user: Profile) => {
     setIsOpenLoader(true);
     try {
@@ -232,7 +220,6 @@ export function UserManagementClient({
           paginatedUsers={paginatedUsers}
           startIndex={startIndex}
           handleRoleChange={handleRoleChange}
-          onSendLoginLink={handleSendLoginLink}
           onGetLoginLink={handleGetLoginLink}
         />
 

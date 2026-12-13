@@ -249,10 +249,6 @@ pass = "env(SMTP_PASS)"
 admin_email = "env(SMTP_ADMIN_EMAIL)"
 sender_name = "env(SMTP_SENDER_NAME)"
 
-[auth.email.template.magic_link]
-subject = "Your Polar Spot login link"
-content_path = "./supabase/templates/magic_link.html"
-
 # Uncomment to customize email template
 # [auth.email.template.invite]
 # subject = "You have been invited"

@@ -6,13 +6,12 @@ const ALLOWED_TYPES: EmailOtpType[] = ['email', 'magiclink']
 
 /**
  * PURPOSE:
- * Logs a user in from a one-time login link (emailed or copied by an admin).
+ * Logs a user in from a one-time login link created by an admin.
  * Verifies the token hash, which sets the session cookies in this browser.
  * Each token works once and expires after the configured OTP expiry (1 hour).
  *
  * CONTEXT/PARENT FILE:
- * Linked from supabase/templates/magic_link.html and from generateLoginLink
- * in app/actions/authentication.ts.
+ * Linked from generateLoginLink in app/actions/authentication.ts.
  *
  * INPUTS / PARAMETERS:
  * - token_hash (query, Required): Hashed one-time token.

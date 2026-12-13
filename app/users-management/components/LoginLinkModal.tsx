@@ -71,8 +71,8 @@ export function LoginLinkModal({ link, userLabel, onClose }: LoginLinkModalProps
             {/* Warning */}
             <div className="p-4 rounded-sm bg-polar-page border border-polar-accent/40 text-polar-muted text-[11px] leading-relaxed">
               Anyone with this link can log in as this user. Share it privately, never in a group
-              chat. It works once and expires after 1 hour. Creating or emailing a new link
-              cancels this one.
+              chat. It works once and expires after 1 hour. Creating a new link cancels this
+              one.
             </div>
 
             {/* Action Buttons */}
