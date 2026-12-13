@@ -37,7 +37,7 @@ export function EventGroupsClient({
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortOrder, setSortOrder] = useState<GroupSortOrder>("order");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [viewMode, setViewMode] = useState<"card" | "row">("card");
+  const [viewMode, setViewMode] = useState<"card" | "row">("row");
   const [selectedGroupForModal, setSelectedGroupForModal] =
     useState<GroupWithMembersAndEvent | null>(null);
   const [feedbackTargetGroup, setFeedbackTargetGroup] =

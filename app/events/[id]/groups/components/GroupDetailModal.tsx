@@ -1,9 +1,12 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { GroupWithMembersAndEvent } from "@/app/types/groups";
+import { createClient } from "@/app/utils/supabase/client";
+import { handleGetUrl } from "@/app/helpers/file_url";
 import FixedYoutubeVideo from "@/app/components/FixedYoutubeVideo";
 
 interface GroupDetailModalProps {
@@ -25,7 +28,11 @@ export function GroupDetailModal({
   isAdmin = false,
   onOpenGiveFeedback,
 }: GroupDetailModalProps) {
+  const supabase = createClient();
+
   if (!group) return null;
+
+  const imageUrl = group.avatar_url ? handleGetUrl(supabase, group.avatar_url) : null;
 
   const members = group.group_members || [];
   const createdDateStr = group.created_at
@@ -52,6 +59,23 @@ export function GroupDetailModal({
           >
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-polar-ink/25 pb-5 gap-4">
+              {/* Group Image */}
+              <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md">
+                {imageUrl ? (
+                  <Image
+                    src={imageUrl}
+                    alt={group.group_name || "Group Avatar"}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-polar-sunken text-polar-accent-text font-black text-xl sm:text-2xl flex items-center justify-center font-mono border border-polar-accent/30">
+                    {(group.group_name || "G").charAt(0).toUpperCase()}
+                  </div>
+                )}
+              </div>
+
               <div className="space-y-2.5 min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-[9px] font-mono font-bold text-polar-accent-text uppercase tracking-widest flex items-center gap-1.5">

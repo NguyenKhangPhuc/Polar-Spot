@@ -63,16 +63,6 @@ const baseCategory: NavCategory = {
   ],
 };
 
-const profileItem: NavItem = {
-  title: "My Profile",
-  link: "/profile",
-  icon: ({ className }) => (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-    </svg>
-  ),
-};
-
 const eventsManagementItem: NavItem = {
   title: "Events Management",
   link: "/events-management",
@@ -152,9 +142,6 @@ export default function NavigationBarMobile({
   }
 
   const categories: NavCategory[] = [baseCategory];
-  if (user) {
-    categories.push({ category: "Account", items: [profileItem] });
-  }
   if (managementItems.length > 0) {
     categories.push({
       category: isAdmin ? "Administration" : "Management",

@@ -252,3 +252,67 @@ export async function getGroupsByEventId(eventId: string) {
     return { data: result, error: null };
 }
 
+
+/**
+ * PURPOSE:
+ * Uploads, replaces or removes a group image in the 'attachments' bucket and stores
+ * the storage path in groups.avatar_url (shown with handleGetUrl).
+ *
+ * CONTEXT/PARENT FILE:
+ * Called by app/groups-management/components/EditGroupImageModal.tsx.
+ *
+ * INPUTS / PARAMETERS:
+ * - groupId (string, Required): Target group UUID.
+ * - imageFile (File | null, Required): New image, or null to remove the current one.
+ * - originalPath (string | null, Required): Current storage path, deleted after a change.
+ */
+export async function updateGroupImage({
+    groupId,
+    imageFile,
+    originalPath,
+}: {
+    groupId: string;
+    imageFile: File | null;
+    originalPath: string | null;
+}) {
+    const supabase = await createClient();
+    let imagePath: string | null = null;
+
+    if (imageFile) {
+        if (!imageFile.type.startsWith('image/')) {
+            return { data: null, error: "Only image files are allowed" };
+        }
+        imagePath = `groups/${groupId}/${Date.now()}-${imageFile.name}`;
+        const { error: storageError } = await supabase.storage
+            .from('attachments')
+            .upload(imagePath, imageFile);
+
+        if (storageError) {
+            console.error("Failed to upload group image:", storageError);
+            return { data: null, error: "Failed to upload to storage" };
+        }
+    }
+
+    const { data, error } = await supabase
+        .from('groups')
+        .update({ avatar_url: imagePath })
+        .eq('id', groupId)
+        .select()
+        .single();
+
+    if (error || !data) {
+        // Keep storage clean when the database update fails.
+        if (imagePath) {
+            await supabase.storage.from('attachments').remove([imagePath]);
+        }
+        return { data: null, error: "Failed to update group image" };
+    }
+
+    if (originalPath) {
+        await supabase.storage.from('attachments').remove([originalPath]);
+    }
+    if (data.event_id) {
+        revalidatePath(`/events/${data.event_id}/groups`);
+    }
+    return { data, error: null };
+}

@@ -13,6 +13,7 @@ import GroupFilterControls from "./components/GroupFilterControls";
 import GroupsTable from "./components/GroupsTable";
 import CreateGroupModal from "./components/CreateGroupModal";
 import EditGroupModal from "./components/EditGroupModal";
+import EditGroupImageModal from "./components/EditGroupImageModal";
 import AddMemberModal from "./components/AddMemberModal";
 import EditMemberModal from "./components/EditMemberModal";
 
@@ -44,6 +45,7 @@ export default function GroupManagementClient({
   // Modal open states
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [editingGroup, setEditingGroup] = useState<GroupWithMembersAndEvent | null>(null);
+  const [imageGroup, setImageGroup] = useState<GroupWithMembersAndEvent | null>(null);
   const [addMemberGroup, setAddMemberGroup] = useState<GroupWithMembersAndEvent | null>(null);
   const [editingMember, setEditingMember] = useState<GroupMember | null>(null);
 
@@ -209,6 +211,7 @@ export default function GroupManagementClient({
           groups={paginatedGroups}
           startIndex={startIndex}
           onOpenEditModal={(group) => setEditingGroup(group)}
+          onOpenImageModal={(group) => setImageGroup(group)}
           onOpenAddMemberModal={(group) => setAddMemberGroup(group)}
           onOpenEditMemberModal={(member) => setEditingMember(member)}
           onDeleteGroup={handleDeleteGroup}
@@ -241,6 +244,16 @@ export default function GroupManagementClient({
           isOpen={Boolean(editingGroup)}
           onClose={() => setEditingGroup(null)}
           eventsList={eventsList}
+          onGroupUpdated={handleGroupUpdated}
+        />
+      )}
+
+      {/* Group Image Modal */}
+      {isAdmin && (
+        <EditGroupImageModal
+          key={imageGroup?.id ?? "none"}
+          group={imageGroup}
+          onClose={() => setImageGroup(null)}
           onGroupUpdated={handleGroupUpdated}
         />
       )}

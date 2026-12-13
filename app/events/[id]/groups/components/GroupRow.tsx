@@ -4,6 +4,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { GroupWithMembersAndEvent } from "@/app/types/groups";
+import { createClient } from "@/app/utils/supabase/client";
+import { handleGetUrl } from "@/app/helpers/file_url";
 
 interface GroupRowProps {
   group: GroupWithMembersAndEvent;
@@ -23,6 +25,8 @@ export function GroupRow({
   onOpenGiveFeedback,
 }: GroupRowProps) {
   const members = group.group_members || [];
+  const supabase = createClient();
+  const imageUrl = group.avatar_url ? handleGetUrl(supabase, group.avatar_url) : null;
 
   const createdDateStr = group.created_at
     ? new Date(group.created_at).toLocaleDateString(undefined, {
@@ -40,9 +44,9 @@ export function GroupRow({
       {/* Left: Avatar, Group Name & Meta */}
       <div className="flex items-center gap-3.5 min-w-0 md:w-1/3">
         <div className="relative w-10 h-10 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md">
-          {group.avatar_url ? (
+          {imageUrl ? (
             <Image
-              src={group.avatar_url}
+              src={imageUrl}
               alt={group.group_name || "Group Avatar"}
               fill
               className="object-cover"

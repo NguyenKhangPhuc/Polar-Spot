@@ -9,6 +9,8 @@ import Pagination from "@/components/Pagination";
 import { GroupFeedbackWithGroupAndEvent } from "@/app/types/group_feedbacks";
 import { ProfileInsert } from "@/app/types/profile";
 import { tw } from "@/app/constants/design-tokens";
+import { createClient } from "@/app/utils/supabase/client";
+import { handleGetUrl } from "@/app/helpers/file_url";
 import EditFeedbackModal from "./components/EditFeedbackModal";
 
 interface FeedbacksManagementClientProps {
@@ -28,6 +30,7 @@ export function FeedbacksManagementClient({
   isAdmin = false,
   isJudge = false,
 }: FeedbacksManagementClientProps) {
+  const supabase = createClient();
   const [feedbacks, setFeedbacks] = useState<GroupFeedbackWithGroupAndEvent[]>(initialFeedbacks);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedEventId, setSelectedEventId] = useState<string>("ALL");
@@ -380,7 +383,7 @@ export function FeedbacksManagementClient({
                         <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-sm">
                           {fb.groups?.avatar_url ? (
                             <Image
-                              src={fb.groups.avatar_url}
+                              src={handleGetUrl(supabase, fb.groups.avatar_url)}
                               alt={groupName}
                               fill
                               className="object-cover"

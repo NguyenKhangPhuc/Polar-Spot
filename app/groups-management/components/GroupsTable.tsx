@@ -12,6 +12,7 @@ interface GroupsTableProps {
   groups: GroupWithMembersAndEvent[];
   startIndex?: number;
   onOpenEditModal: (group: GroupWithMembersAndEvent) => void;
+  onOpenImageModal: (group: GroupWithMembersAndEvent) => void;
   onOpenAddMemberModal: (group: GroupWithMembersAndEvent) => void;
   onOpenEditMemberModal?: (member: GroupMember) => void;
   onDeleteGroup: (groupId: string) => void;
@@ -23,6 +24,7 @@ export function GroupsTable({
   groups,
   startIndex = 0,
   onOpenEditModal,
+  onOpenImageModal,
   onOpenAddMemberModal,
   onOpenEditMemberModal,
   onDeleteGroup,
@@ -61,7 +63,7 @@ export function GroupsTable({
 
   return (
     <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
-      <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[950px]">
+      <table className="w-full border-collapse font-mono text-[10px] text-polar-muted text-left min-w-[1010px]">
         <thead>
           <tr className="border-b border-polar-ink/20 bg-polar-page text-polar-subtle select-none text-[8.5px] uppercase tracking-wider font-bold">
             <th className="p-4 text-center w-14">NO</th>
@@ -70,7 +72,7 @@ export function GroupsTable({
             <th className="p-4 min-w-[200px]">EVENT NAME</th>
             <th className="p-4 text-center w-32">MEMBERS</th>
             <th className="p-4 min-w-[120px]">CREATED AT</th>
-            <th className="p-4 text-center w-60">ACTIONS</th>
+            <th className="p-4 text-center w-72">ACTIONS</th>
           </tr>
         </thead>
         <tbody>
@@ -147,7 +149,7 @@ export function GroupsTable({
                     </td>
 
                     {/* Actions: Grade Group, Feedbacks, Edit Group, Delete Group */}
-                    <td className="p-4 text-center w-60">
+                    <td className="p-4 text-center w-72">
                       <div className="flex items-center justify-center gap-1.5">
                         {/* Grade Group Link */}
                         <Link
@@ -181,6 +183,21 @@ export function GroupsTable({
                             className="px-2 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-accent/40 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer"
                           >
                             EDIT
+                          </button>
+                        )}
+
+                        {/* Group Image Button */}
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenImageModal(group);
+                            }}
+                            title="Update Group Image"
+                            className="px-2 py-1.5 rounded-sm bg-polar-page hover:bg-polar-surface-hover text-polar-ink border border-polar-ink/25 hover:border-polar-accent/40 text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer"
+                          >
+                            IMAGE
                           </button>
                         )}
 

@@ -9,6 +9,7 @@ import Pagination from "@/components/Pagination";
 import { GroupFeedback } from "@/app/types/group_feedbacks";
 import { Group } from "@/app/types/groups";
 import { createClient } from "@/app/utils/supabase/client";
+import { handleGetUrl } from "@/app/helpers/file_url";
 import { useLoader } from "@/app/context/LoaderContext";
 import { useNotification } from "@/app/context/NotificationContext";
 import { tw } from "@/app/constants/design-tokens";
@@ -28,6 +29,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
   const [isExporting, setIsExporting] = useState(false);
 
   const groupName = group?.group_name || "Startup Group";
+  const groupImageUrl = group?.avatar_url ? handleGetUrl(createClient(), group.avatar_url) : null;
   const eventId = group?.event_id;
 
   const filteredFeedbacks = useMemo(() => {
@@ -125,9 +127,9 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
             <div
               className={`relative w-12 h-12 ${tw.radius.avatar} overflow-hidden ${tw.bg.main} border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md`}
             >
-              {group?.avatar_url ? (
+              {groupImageUrl ? (
                 <Image
-                  src={group.avatar_url}
+                  src={groupImageUrl}
                   alt={groupName}
                   fill
                   className="object-cover"
