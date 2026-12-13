@@ -13,6 +13,7 @@ import UserFilters, { SortOrder } from "./components/UserFilters";
 import UserTable from "./components/UserTable";
 import CreateUserModal from "./components/CreateUserModal";
 import LoginLinkModal from "./components/LoginLinkModal";
+import EditUserModal from "./components/EditUserModal";
 
 interface UserManagementClientProps {
   initialProfiles: Profile[];
@@ -32,6 +33,7 @@ export function UserManagementClient({
   const [sortOrder, setSortOrder] = useState<SortOrder>("name_asc");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [isCreateUserOpen, setIsCreateUserOpen] = useState<boolean>(false);
+  const [editingUser, setEditingUser] = useState<Profile | null>(null);
   const [loginLink, setLoginLink] = useState<{ link: string; userLabel: string } | null>(null);
 
   // Filter & Sort logic
@@ -125,6 +127,10 @@ export function UserManagementClient({
 
   const handleUserCreated = (profile: Profile) => {
     setProfiles((prev) => [profile, ...prev]);
+  };
+
+  const handleUserUpdated = (updated: Profile) => {
+    setProfiles((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
   };
 
   const handleGetLoginLink = async (user: Profile) => {
@@ -221,6 +227,7 @@ export function UserManagementClient({
           startIndex={startIndex}
           handleRoleChange={handleRoleChange}
           onGetLoginLink={handleGetLoginLink}
+          onEditUser={setEditingUser}
         />
 
         {/* Dynamic Pagination */}
@@ -235,6 +242,13 @@ export function UserManagementClient({
         isOpen={isCreateUserOpen}
         onClose={() => setIsCreateUserOpen(false)}
         onUserCreated={handleUserCreated}
+      />
+
+      <EditUserModal
+        key={editingUser?.id ?? "none"}
+        user={editingUser}
+        onClose={() => setEditingUser(null)}
+        onUserUpdated={handleUserUpdated}
       />
 
       <LoginLinkModal

@@ -7,6 +7,7 @@ import { createUserAccount } from "@/app/actions/authentication";
 import { CreateUserForm } from "@/app/types/authentication";
 import { Profile } from "@/app/types/profile";
 import { PROFILE_ROLE } from "@/app/types/enum";
+import { EMAIL_PATTERN, MIN_PASSWORD_LENGTH } from "@/app/constants/auth";
 import { useLoader } from "@/app/context/LoaderContext";
 import { useNotification } from "@/app/context/NotificationContext";
 
@@ -26,6 +27,7 @@ export function CreateUserModal({
 
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -37,11 +39,13 @@ export function CreateUserModal({
       fullName: "",
       email: "",
       role: PROFILE_ROLE.STUDENT,
+      password: "",
     },
   });
 
   const handleClose = () => {
     setSubmitError(null);
+    setShowPassword(false);
     reset();
     onClose();
   };
@@ -98,7 +102,7 @@ export function CreateUserModal({
                   CREATE USER
                 </h2>
                 <p className="text-xs text-polar-subtle mt-0.5 font-mono">
-                  No password needed. Send a login link afterwards.
+                  Set a password, or leave it empty and share a login link.
                 </p>
               </div>
               <button
@@ -150,7 +154,7 @@ export function CreateUserModal({
                   {...register("email", {
                     required: "Email address is required",
                     pattern: {
-                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                      value: EMAIL_PATTERN,
                       message: "Invalid email address format",
                     },
                   })}
@@ -161,6 +165,40 @@ export function CreateUserModal({
                 {errors.email && (
                   <span className="text-xs text-red-600 font-medium mt-0.5">
                     {errors.email.message}
+                  </span>
+                )}
+              </div>
+
+              {/* Password (optional) */}
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="create-user-password" className="text-[11px] font-bold text-polar-subtle uppercase tracking-wider">
+                  PASSWORD <span className="normal-case font-normal">(optional)</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="create-user-password"
+                    {...register("password", {
+                      validate: (value) =>
+                        !value ||
+                        value.length >= MIN_PASSWORD_LENGTH ||
+                        `Password must be at least ${MIN_PASSWORD_LENGTH} characters`,
+                    })}
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    placeholder="Leave empty for login-link only"
+                    className={`${inputClassName(Boolean(errors.password))} pr-16`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute inset-y-0 right-0 px-3 text-[10px] font-bold uppercase tracking-wider text-polar-subtle hover:text-polar-ink cursor-pointer"
+                  >
+                    {showPassword ? "HIDE" : "SHOW"}
+                  </button>
+                </div>
+                {errors.password && (
+                  <span className="text-xs text-red-600 font-medium mt-0.5">
+                    {errors.password.message}
                   </span>
                 )}
               </div>

@@ -29,4 +29,12 @@ export interface CreateUserForm {
     email: string,
     fullName: string,
     role: PROFILE_ROLE,
+    password?: string,
+}
+
+export interface UpdateUserForm {
+    email: string,
+    fullName: string,
+    role: PROFILE_ROLE,
+    password?: string,
 }

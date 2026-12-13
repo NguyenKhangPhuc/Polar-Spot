@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { AnimatePresence, motion } from "framer-motion";
 import { updateOwnFullName } from "@/app/actions/profile";
 import { tw } from "@/app/constants/design-tokens";
+import { MAX_FULL_NAME_LENGTH } from "@/app/constants/auth";
 import { Profile } from "@/app/types/profile";
 import { useLoader } from "@/app/context/LoaderContext";
 import { useNotification } from "@/app/context/NotificationContext";
@@ -19,8 +20,6 @@ interface EditProfileModalProps {
   onClose: () => void;
   onProfileUpdated: (profile: Profile) => void;
 }
-
-const MAX_FULL_NAME_LENGTH = 100;
 
 export function EditProfileModal({
   isOpen,

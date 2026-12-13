@@ -10,6 +10,7 @@ interface UserTableProps {
   startIndex: number;
   handleRoleChange: (userId: string, newRole: string) => Promise<void>;
   onGetLoginLink: (user: Profile) => void;
+  onEditUser: (user: Profile) => void;
 }
 
 export default function UserTable({
@@ -17,6 +18,7 @@ export default function UserTable({
   startIndex,
   handleRoleChange,
   onGetLoginLink,
+  onEditUser,
 }: UserTableProps) {
   return (
     <div className="bg-polar-surface border border-polar-ink/20 rounded-sm overflow-x-auto shadow-xl">
@@ -49,7 +51,13 @@ export default function UserTable({
                 return (
                   <tr
                     key={user.id}
-                    className="border-b border-polar-ink/20 last:border-0 hover:bg-polar-ink/[0.04] transition-colors"
+                    tabIndex={0}
+                    aria-label={`Edit ${user.full_name || user.email || "user"}`}
+                    onClick={() => onEditUser(user)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && e.target === e.currentTarget) onEditUser(user);
+                    }}
+                    className="border-b border-polar-ink/20 last:border-0 hover:bg-polar-ink/[0.04] focus:bg-polar-ink/[0.04] focus:outline-none transition-colors cursor-pointer"
                   >
                     {/* Index */}
                     <td className="p-4 text-center font-bold text-polar-subtle">
@@ -72,7 +80,10 @@ export default function UserTable({
                     </td>
 
                     {/* System Role Dropdown */}
-                    <td className="p-4 text-center w-36 select-none">
+                    <td
+                      className="p-4 text-center w-36 select-none cursor-default"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       <div className="relative flex items-center w-full">
                         <select
                           value={userRole}
@@ -100,7 +111,10 @@ export default function UserTable({
                     </td>
 
                     {/* Login Link Actions */}
-                    <td className="p-4 text-center w-32 select-none">
+                    <td
+                      className="p-4 text-center w-32 select-none cursor-default"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       <div className="flex items-center justify-center gap-2">
                         <button
                           type="button"

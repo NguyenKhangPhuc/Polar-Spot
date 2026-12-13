@@ -3,6 +3,7 @@
 import { PROFILE_ROLE } from "../types/enum";
 import { Profile, ProfileUpdate } from "../types/profile";
 import { createClient } from "../utils/supabase/server";
+import { MAX_FULL_NAME_LENGTH } from "../constants/auth";
 
 /**
  * PURPOSE:
@@ -122,8 +123,6 @@ export async function getUserRole(userId: string) {
     }
     return data.role;
 }
-
-const MAX_FULL_NAME_LENGTH = 100;
 
 /**
  * PURPOSE:
