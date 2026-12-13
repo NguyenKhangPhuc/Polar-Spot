@@ -46,16 +46,18 @@ export function GroupCard({
         {/* Avatar, Title & Member Counter Badge */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="relative w-11 h-11 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md">
+            <div className="relative w-20 h-20 rounded-sm overflow-hidden bg-polar-page border border-polar-ink/25 shrink-0 flex items-center justify-center shadow-md">
               {imageUrl ? (
                 <Image
                   src={imageUrl}
                   alt={group.group_name || "Group Avatar"}
                   fill
+                  sizes="80px"
+                  unoptimized
                   className="object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-polar-sunken text-polar-accent-text font-black text-base flex items-center justify-center font-mono border border-polar-accent/30">
+                <div className="w-full h-full bg-polar-sunken text-polar-accent-text font-black text-3xl flex items-center justify-center font-mono border border-polar-accent/30">
                   {(group.group_name || "G").charAt(0).toUpperCase()}
                 </div>
               )}

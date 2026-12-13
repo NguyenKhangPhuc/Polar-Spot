@@ -386,6 +386,7 @@ export function FeedbacksManagementClient({
                               src={handleGetUrl(supabase, fb.groups.avatar_url)}
                               alt={groupName}
                               fill
+                              unoptimized
                               className="object-cover"
                             />
                           ) : (

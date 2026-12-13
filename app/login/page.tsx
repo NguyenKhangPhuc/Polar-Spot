@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { useRouter, unstable_rethrow } from "next/navigation";
 import { useNotification } from "../context/NotificationContext";
 import { AUTH_ERROR_CODE } from "../types/enum";
-import { useLoader } from "../context/LoaderContext";
 import { login, resendVerificationCode } from "../actions/authentication";
 import { LoginForm } from "../types/authentication";
 import LoginMainInfoSection from "./components/LoginMainInfo";
@@ -21,7 +20,7 @@ const Home = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<LoginForm>();
-  const { setIsOpenLoader } = useLoader();
+  const [isSigningIn, setIsSigningIn] = useState(false);
   const router = useRouter();
 
   // /auth/confirm redirects here when a one-time login link is used, expired or invalid.
@@ -39,7 +38,7 @@ const Home = () => {
   }, [showNotification, router]);
 
   const onSubmit = async (userInfo: LoginForm): Promise<void> => {
-    setIsOpenLoader(true);
+    setIsSigningIn(true);
     try {
       const res = await login(userInfo);
       if (res?.error) {
@@ -62,16 +61,16 @@ const Home = () => {
         } else {
           showNotification("Failed to login");
         }
-        setIsOpenLoader(false);
+        setIsSigningIn(false);
         return;
       }
 
-      // On success the server action redirects to "/", keeping the loader open until it loads.
+      // On success the server action redirects to "/"; the button stays disabled until it loads.
     } catch (error) {
       // The redirect rejects this await with a Next.js redirect error; let Next.js handle it.
       unstable_rethrow(error);
       showNotification("Failed to login");
-      setIsOpenLoader(false);
+      setIsSigningIn(false);
     }
   };
 
@@ -113,9 +112,10 @@ const Home = () => {
           {/* Primary Submit Button */}
           <button
             type="submit"
-            className="mt-2 w-full bg-polar-accent text-polar-on-accent font-mono font-bold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:brightness-110 transition-all cursor-pointer shadow-lg shadow-polar-accent/10"
+            disabled={isSigningIn}
+            className="mt-2 w-full bg-polar-accent text-polar-on-accent font-mono font-bold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:brightness-110 transition-all cursor-pointer shadow-lg shadow-polar-accent/10 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            SIGN IN
+            {isSigningIn ? "SIGNING IN..." : "SIGN IN"}
           </button>
 
         </form>

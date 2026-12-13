@@ -132,6 +132,7 @@ export function FeedbacksClient({ feedbacks, group }: FeedbacksClientProps) {
                   src={groupImageUrl}
                   alt={groupName}
                   fill
+                  unoptimized
                   className="object-cover"
                 />
               ) : (
