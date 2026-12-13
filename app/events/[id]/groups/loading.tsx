@@ -43,7 +43,7 @@ export default function EventGroupsLoading() {
             </div>
           </div>
 
-          {/* Right Column: Groups Grid Skeleton */}
+          {/* Right Column: Groups List Skeleton */}
           <div className="w-full lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
             {/* Metric Bar Skeleton */}
             <div className="flex items-center justify-between">
@@ -51,49 +51,32 @@ export default function EventGroupsLoading() {
               <div className="w-24 h-3.5 rounded-sm bg-polar-surface" />
             </div>
 
-            {/* 4 Card Skeletons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6 w-full">
-              {[1, 2, 3, 4].map((idx) => (
+            {/* 6 Row Skeletons (matches the default row view) */}
+            <div className="flex flex-col gap-4 w-full">
+              {[1, 2, 3, 4, 5, 6].map((idx) => (
                 <div
                   key={idx}
-                  className="bg-polar-surface border border-polar-ink/20 rounded-sm p-6 flex flex-col justify-between gap-5 shadow-xl h-96"
+                  className="bg-polar-surface border border-polar-ink/20 rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl"
                 >
-                  <div className="space-y-4">
-                    {/* Top Avatar & Title */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3.5">
-                        <div className="w-11 h-11 rounded-sm bg-polar-page border border-polar-ink/20 shrink-0" />
-                        <div className="space-y-1.5">
-                          <div className="w-32 h-5 rounded-sm bg-polar-page" />
-                          <div className="w-20 h-2.5 rounded-sm bg-polar-page" />
-                        </div>
-                      </div>
-                      <div className="w-16 h-5 rounded-sm bg-polar-page" />
-                    </div>
-
-                    {/* Short Description */}
-                    <div className="w-full h-14 rounded-sm bg-polar-page border border-polar-ink/20" />
-
-                    {/* Date Bar */}
-                    <div className="w-36 h-3 rounded-sm bg-polar-page pt-1" />
-                  </div>
-
-                  {/* Team Members */}
-                  <div className="pt-3 border-t border-polar-ink/20 space-y-2">
-                    <div className="w-24 h-2.5 rounded-sm bg-polar-page" />
-                    <div className="space-y-1.5">
-                      <div className="w-full h-8 rounded-sm bg-polar-page" />
-                      <div className="w-full h-8 rounded-sm bg-polar-page" />
+                  {/* Left: Image, Title & Meta */}
+                  <div className="flex items-center gap-3.5 min-w-0 md:w-1/3">
+                    <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-sm bg-polar-page border border-polar-ink/20 shrink-0" />
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="w-32 h-5 rounded-sm bg-polar-page" />
+                      <div className="w-24 h-2.5 rounded-sm bg-polar-page" />
                     </div>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="pt-3 border-t border-polar-ink/20 space-y-2">
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div className="w-full h-8 rounded-sm bg-polar-page" />
-                      <div className="w-full h-8 rounded-sm bg-polar-page" />
-                    </div>
-                    <div className="w-full h-8 rounded-sm bg-polar-page" />
+                  {/* Middle: Description */}
+                  <div className="min-w-0 flex-1 md:px-4">
+                    <div className="w-full h-3 rounded-sm bg-polar-page" />
+                  </div>
+
+                  {/* Right: Actions */}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <div className="w-16 h-8 rounded-sm bg-polar-page" />
+                    <div className="w-20 h-8 rounded-sm bg-polar-page" />
+                    <div className="w-20 h-8 rounded-sm bg-polar-page" />
                   </div>
                 </div>
               ))}
